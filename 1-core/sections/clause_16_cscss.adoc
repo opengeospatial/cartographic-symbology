@@ -115,6 +115,32 @@ evaluated as true or false, but can return any type of values such as numerical,
 
 A text literal is enclosed within single quotes (`'`). It can be split into several quoted parts separated by whitespace, for example to spread a long description over several lines. The parts are joined as they are, with nothing added between them: `'a' 'b'` is the text `ab`, and `'a ' 'b'` is the text `a b`.
 
+[[cscss-operator-priority]]
+==== Operator priority
+
+The operators of an expression are applied in the following order, from the highest priority to the lowest.
+Operators of the same priority are applied from left to right, except `? :`, which groups to the right.
+Parentheses change the order.
+
+[cols="1,4,2"]
+|===
+|Priority |Operators |Notes
+
+|1 |member access `.`, indexing `[ ]` |
+|2 |`^` |
+|3 |negation `-` |`-a ^ 2` is `-(a ^ 2)`, and `-2 ^ 2` is -4 (see <<cscss-tuples-sign,below>>)
+|4 |`*`, `/`, `div`, `%` |
+|5 |`+`, `-` (addition, subtraction) |
+|6 |`=`, `<>`, `<`, `+<=+`, `>`, `>=`, `in`, `not in`, `like`, `not like`, `is`, `is not` |All the comparisons have the same priority
+|7 |`between`, `not between` |The bounds are arithmetic expressions
+|8 |`not` |
+|9 |`and` |
+|10 |`or` |
+|11 |`? :` |Groups to the right
+|===
+
+For example, `a is not null and b = 1` is `(a is not null) and (b = 1)`, and `a + 1 > 2 * b or c` is `((a + 1) > (2 * b)) or c`.
+
 ==== Instance expressions
 
 The concept of an object instance is introduced, with the grammar:
@@ -212,6 +238,7 @@ The following are some equivalent examples of valid definitions where a polygon 
 
 Each element of a tuple is an identifier, a variable (as in `position: @dx @dy`), a hexadecimal color such as `#ff0000`, or a number, which can have a sign and a unit, as in `-50 pc`.
 
+[[cscss-tuples-sign]]
 A `+` or `-` directly before a number, where a value is expected, is the sign of that number: `-1` is one constant, the number -1, and not an operation on 1. So `[a=-1]` compares `a` with the number -1, which is `-1` in CartoSym-JSON, and `position:-4 2` is the point (-4, 2). A `-` that follows whitespace and comes directly before a number is also the sign of that number, which then starts a new element of the tuple, as in CSS: `position: 10 -4` is the point (10, -4). With whitespace after the `-`, as in `10 - 4`, or none before it, as in `10-4`, the `-` is a subtraction. In the grammar, the token `NEGATIVE_NUMERIC_LITERAL` makes this distinction. A `+` is only allowed as the sign of a number, as in CQL2: `+1` is the number 1, while `+x` and `+(1)` are not valid.
 
 When the base of `^` is a number with a `-` sign, the sign applies to the result, as a negation would: `-2 ^ 2` is -4, just as `-b ^ 2` is -4 when `b` is 2. A converter writes it to CartoSym-JSON as `{"op": "-", "args": [{"op": "^", "args": [2, 2]}]}`. To raise a negative number to a power, write it in parentheses: `(-2) ^ 2` is 4.
