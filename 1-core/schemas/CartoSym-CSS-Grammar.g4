@@ -86,14 +86,12 @@ expression:
    | <assoc=right> expression QUESTION expression COLON expression
    ;
 
-// Operands of "between": arithmetic expressions only (no and / or / comparison),
-// so that the "and" separating the bounds is never part of a bound.
+// Operands of "between": numeric primary expressions and arithmetic on them
+// (no and / or / comparison), so that the "and" separating the bounds is never
+// part of a bound. A parenthesized expression can still hold anything.
 betweenBound:
      idOrConstant
-   | expString
    | expCall
-   | expArray
-   | expInstance
    | variable
    | LPAR expression RPAR
    | betweenBound DOT identifier
