@@ -15,14 +15,10 @@ include::../requirements/rc-vector.adoc[tag=class]
 ....
 @startuml
 class Symbolizer <<extended>>
-Symbolizer : fill: Fill [0..1]
-Symbolizer : stroke: Stroke [0..1]
-Symbolizer : marker: Marker [0..1]
-Symbolizer : font: Font [0..1]
-Symbolizer *-- Fill
-Symbolizer *-- Stroke
-Symbolizer *-- Marker
-Symbolizer *-- Font
+Symbolizer "1" *-- "0..1" Fill : fill
+Symbolizer "1" *-- "0..1" Stroke : stroke
+Symbolizer "1" *-- "0..1" Marker : marker
+Symbolizer "1" *-- "0..1" Font : font
 @enduml
 ....
 
@@ -57,7 +53,7 @@ Feature : geometryDimension: integer
 Feature : pass: integer
 
 DataLayer : featuresGeometryDimension: integer
-DataLayer *-- "0..*" Feature : features
+DataLayer "1" *-- "*" Feature : features
 @enduml
 ....
 
@@ -112,9 +108,8 @@ The red, green and blue components of a Color express a color in the https://en.
 [plantuml, target=diagram-classes, format=png]
 ....
 @startuml
-Fill : color: Color
 Fill : opacity: number
-Fill *-- Color
+Fill *-- Color : color
 @enduml
 ....
 
@@ -141,13 +136,10 @@ include::../requirements/rc-vector.adoc[tag=fill]
 Stroke --|> StrokeStyling
 Stroke *-- StrokeStyling
 
-StrokeStyling : color: Color
 StrokeStyling : opacity: number
-StrokeStyling : width: UnitValue
-StrokeStyling : cap: StrokeCap [0..1]
-StrokeStyling *-- Color
-StrokeStyling *-- UnitValue
-StrokeStyling *-- StrokeCap
+StrokeStyling *-- Color : color
+StrokeStyling *-- UnitValue : width
+StrokeStyling "1" *-- "0..1" StrokeCap : cap
 
 enum StrokeCap
 StrokeCap : butt
@@ -263,10 +255,8 @@ enum MarkerPlace {
   centroids
 }
 
-MultiGraphic : elements: Graphic [0..*]
-MultiGraphic : font: Font [0..1]
-MultiGraphic *-- Graphic
-MultiGraphic *-- Font
+MultiGraphic "1" *-- "0..*" Graphic : elements
+MultiGraphic "1" *-- "0..1" Font : font
 
 Graphic : position: UnitPoint
 Graphic : opacity: number
@@ -362,16 +352,13 @@ include::../requirements/rc-vector.adoc[tag=graphics]
 ....
 @startuml
 Dot --|> Shape
-Dot : point: UnitPoint
 Dot : size: UnitValue
-Dot : color: Color
-Dot *-- UnitPoint
-Dot *-- Color
+Dot *-- UnitPoint : point
+Dot *-- Color : color
 
 abstract class Shape
 Shape --|> Graphic
-Shape : stroke: Stroke [0..1]
-Shape *-- Stroke
+Shape "1" *-- "0..1" Stroke : stroke
 @enduml
 ....
 
@@ -404,15 +391,12 @@ include::../requirements/rc-vector.adoc[tag=dot]
 ....
 @startuml
 Image --|> Graphic
-Image  : image: Resource
-Image  : hotSpot: UnitPoint
 Image  : size: UnitPoint
-Image  : tint: Color
-Image  : blackTint: Color
 Image  : alphaThreshold: number
-Image *-- Resource
-Image *-- Color
-Image *-- UnitPoint
+Image *-- Resource : image
+Image *-- UnitPoint : hotSpot
+Image *-- Color : tint
+Image *-- Color : blackTint
 
 Resource : path: string[0..1]
 Resource : url: string[0..1]
@@ -462,10 +446,8 @@ include::../requirements/rc-vector.adoc[tag=image]
 @startuml
 Text --|> Graphic
 Text : text: string -- IdentifierExpression
-Text : font: Font
-Text : alignment: TextAlignment
-Text *-- Font
-Text *-- TextAlignment
+Text *-- Font : font
+Text *-- TextAlignment : alignment
 Text --> IdentifierExpressions
 
 Font : face: string
@@ -473,14 +455,11 @@ Font : size: UnitValue
 Font : bold: boolean
 Font : italic: boolean
 Font : underline: boolean
-Font : color: Color
 Font : opacity: number
-Font *-- Color
+Font *-- Color : color
 
-TextAlignment : horizontal: HAlignment
-TextAlignment : vertical: VAlignment
-TextAlignment *-- HAlignment
-TextAlignment *-- VAlignment
+TextAlignment *-- HAlignment : horizontal
+TextAlignment *-- VAlignment : vertical
 
 enum HAlignment
 HAlignment : left
