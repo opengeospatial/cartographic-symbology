@@ -1,7 +1,7 @@
 {
   "stylingRules": [
     {
-      "$comment": "/req/labels/placement (minSpacing): road numbers repeated along the road, at least 150 pixels apart",
+      "$comment": "/req/labels/placement (minSpacing): road numbers repeated along the road, at least 80 pixels apart",
       "selector": {
         "op": "=",
         "args": [
@@ -94,7 +94,7 @@
                 }
               ],
               "placement": {
-                "minSpacing": 150.0
+                "minSpacing": 80.0
               }
             }
           }

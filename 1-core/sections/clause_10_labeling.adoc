@@ -20,13 +20,15 @@ Label *-- LabelPlacement
 LabelPlacement : priority: number
 LabelPlacement : minSpacing: number
 LabelPlacement : maxSpacing: number
+LabelPlacement : curvesWithLine: boolean
+LabelPlacement : alternate: boolean
 @enduml
 ....
 
 This requirements class adds support for labels that are placed using a placement algorithm (and may not always be placed)
 drawn as a separate pass on top of styled vector features and coverages.
 Like Markers, Labels inherit from the MultiGraphic class and may contain multiple graphical elements.
-A label on a line is placed along the line, with its text following the curve of the line.
+A label on a line is placed along the line, with its text following the curve of the line unless `curvesWithLine` is `false`, and with its graphical elements together, or one at each repetition with `alternate`.
 
 .Extended Symbolizer Class
 [width="90%",options="header"]
