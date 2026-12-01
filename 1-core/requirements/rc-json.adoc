@@ -54,9 +54,20 @@ part:: A Renderer SHALL support preserving the values of the properties not spec
 ====
 [%metadata]
 identifier:: /req/json/array-element-update
-part:: A Consumer SHALL support parsing an update to a single element of an array property, represented by an object with an `index` property set to the zero-based index of the array element, and a `value` property set to the new value of that element.
-part:: A Renderer SHALL support updating only the array element identified by `index`, preserving the other elements of the array.
+part:: A Consumer SHALL support parsing updates to elements of an array property, represented by an array of updates: objects each with an `index` property set to the zero-based index of an element of the array property, and a `value` property set to the new value of that element.
+part:: A Producer SHALL NOT mix updates and new elements in the same array: either every element of the array is an update, or none is.
+part:: A Renderer SHALL support updating only the array elements identified by `index`, preserving the other elements of the array, and applying the updates in the order of the array, so that when two updates have the same `index`, the later one applies.
 ====
+
+[[rec-json-array-element-update-same-index]]
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/json/array-element-update-same-index
+part:: A Consumer SHOULD report a warning when two updates in the same array have the same `index`.
+====
+
+NOTE: Updates of the same array element in different styling rules, nested or not, apply in the order of the rules like any other property, and are no reason for a warning.
 
 [[req-json-dot-size-color]]
 ==== Dot `size` and `color`

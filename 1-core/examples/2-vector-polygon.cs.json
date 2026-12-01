@@ -270,34 +270,36 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": {
-                        "index": 1,
-                        "value": {
-                          "type": "Image",
-                          "image": {
-                            "uri": "http://example.com/icons/bog.svg",
-                            "path": "icons/bog.svg",
-                            "id": "bog",
-                            "type": "image/svg+xml",
-                            "ext": "svg"
-                          },
-                          "hotSpot": [
-                            {
-                              "pc": 50
+                      "elements": [
+                        {
+                          "index": 1,
+                          "value": {
+                            "type": "Image",
+                            "image": {
+                              "uri": "http://example.com/icons/bog.svg",
+                              "path": "icons/bog.svg",
+                              "id": "bog",
+                              "type": "image/svg+xml",
+                              "ext": "svg"
                             },
-                            {
-                              "pc": 50
-                            }
-                          ],
-                          "tint": "white",
-                          "blackTint": [
-                            107,
-                            95,
-                            42
-                          ],
-                          "alphaThreshold": 0.1
+                            "hotSpot": [
+                              {
+                                "pc": 50
+                              },
+                              {
+                                "pc": 50
+                              }
+                            ],
+                            "tint": "white",
+                            "blackTint": [
+                              107,
+                              95,
+                              42
+                            ],
+                            "alphaThreshold": 0.1
+                          }
                         }
-                      }
+                      ]
                     }
                   }
                 },
@@ -314,34 +316,36 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": {
-                        "index": 1,
-                        "value": {
-                          "type": "Image",
-                          "image": {
-                            "uri": "http://example.com/icons/forest.svg",
-                            "path": "icons/forest.svg",
-                            "id": "forest",
-                            "type": "image/svg+xml",
-                            "ext": "svg"
-                          },
-                          "hotSpot": [
-                            {
-                              "pc": 50
+                      "elements": [
+                        {
+                          "index": 1,
+                          "value": {
+                            "type": "Image",
+                            "image": {
+                              "uri": "http://example.com/icons/forest.svg",
+                              "path": "icons/forest.svg",
+                              "id": "forest",
+                              "type": "image/svg+xml",
+                              "ext": "svg"
                             },
-                            {
-                              "pc": 50
-                            }
-                          ],
-                          "tint": "white",
-                          "blackTint": [
-                            47,
-                            93,
-                            42
-                          ],
-                          "alphaThreshold": 0.1
+                            "hotSpot": [
+                              {
+                                "pc": 50
+                              },
+                              {
+                                "pc": 50
+                              }
+                            ],
+                            "tint": "white",
+                            "blackTint": [
+                              47,
+                              93,
+                              42
+                            ],
+                            "alphaThreshold": 0.1
+                          }
                         }
-                      }
+                      ]
                     }
                   }
                 },
@@ -358,34 +362,36 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": {
-                        "index": 1,
-                        "value": {
-                          "type": "Image",
-                          "image": {
-                            "uri": "http://example.com/icons/lake.svg",
-                            "path": "icons/lake.svg",
-                            "id": "lake",
-                            "type": "image/svg+xml",
-                            "ext": "svg"
-                          },
-                          "hotSpot": [
-                            {
-                              "pc": 50
+                      "elements": [
+                        {
+                          "index": 1,
+                          "value": {
+                            "type": "Image",
+                            "image": {
+                              "uri": "http://example.com/icons/lake.svg",
+                              "path": "icons/lake.svg",
+                              "id": "lake",
+                              "type": "image/svg+xml",
+                              "ext": "svg"
                             },
-                            {
-                              "pc": 50
-                            }
-                          ],
-                          "tint": "white",
-                          "blackTint": [
-                            31,
-                            78,
-                            121
-                          ],
-                          "alphaThreshold": 0.1
+                            "hotSpot": [
+                              {
+                                "pc": 50
+                              },
+                              {
+                                "pc": 50
+                              }
+                            ],
+                            "tint": "white",
+                            "blackTint": [
+                              31,
+                              78,
+                              121
+                            ],
+                            "alphaThreshold": 0.1
+                          }
                         }
-                      }
+                      ]
                     }
                   }
                 }
