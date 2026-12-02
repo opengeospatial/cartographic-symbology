@@ -251,6 +251,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
 | ColorChannels                | `<ChannelSelection>` with `<RedChannel>`, `<GreenChannel>` or `<BlueChannel>` for RasterSymbolizer
 | AlphaChannel                 | N/A
 | SingleChannel                | `<ChannelSelection>` with `<GrayChannel>` for RasterSymbolizer
+| ColorChannels and SingleChannel not set (default channels) | `<RasterSymbolizer>` without `<ChannelSelection>`
 | ColorMap                     | `<ColorMap>`
 | OpacityMap                   | `<ColorMap>` with `<ColorMapEntry>` elements carrying an `opacity` attribute for SLD 1.0.0; N/A for SE 1.1.0 (`<ColorMap>` only holds `<Categorize>` or `<Interpolate>`, with no per-entry opacity)
 | Color                        | `<Value>` inside `<ColorMap>`
@@ -265,6 +266,8 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
 |*Contrast Enhancement*        |
 | contrastEnhancement          | `<ContrastEnhancement>`
 |===
+
+NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSymbolizer>` (in a `<CoverageStyle>` for SE 1.1.0), also when it only sets `opacity` and the coverage is drawn with the default channels. A rule that only sets `opacity` and does not select `dataLayer.type = coverage` has no `<RasterSymbolizer>`. Reading SLD/SE, a `<RasterSymbolizer>` or a `<CoverageStyle>` gives `dataLayer.type = coverage`.
 
 .SLD Example encoding style rendering DEM with a color map using "Basic Coverage Styling" requirements class
 ====
