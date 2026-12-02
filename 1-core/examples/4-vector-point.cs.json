@@ -33,7 +33,7 @@
                 "op": "=",
                 "args": [
                   {
-                    "sysId": "dataLayer.featuresGeometryDimensions"
+                    "sysId": "dataLayer.featuresGeometryDimension"
                   },
                   0
                 ]
@@ -187,7 +187,9 @@
                             ],
                             "font": {
                               "face": "Arial",
-                              "size": 12,
+                              "size": {
+                                "pt": 12
+                              },
                               "bold": true,
                               "italic": false,
                               "opacity": 1.0,

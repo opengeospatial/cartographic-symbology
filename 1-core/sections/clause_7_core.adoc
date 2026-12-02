@@ -18,10 +18,8 @@ The requirements described in this section define the symbology core requirement
 [plantuml, target=diagram-classes, format=png]
 ....
 @startuml
-Style : stylingRules: StylingRule[0..*]
-Style *-- StylingRule
-Style : metadata: Metadata[0..1]
-Style *-- Metadata
+Style "1" *-- "0..*" StylingRule : stylingRules
+Style "1" *-- "0..1" Metadata : metadata
 
 Metadata : identifier: string[0..1]
 Metadata : title: string[0..1]
@@ -31,16 +29,13 @@ Metadata : keywords: string[0..*]
 Metadata : geoDataClasses: string[0..*]
 
 StylingRule : name: string[0..1]
-StylingRule : symbolizer: Symbolizer[0..1]
-StylingRule : selector: Expression[0..1]
-StylingRule : nestedRules: StylingRule[0..*]
-StylingRule *-- StylingRule
-StylingRule *-- Expression : selector
+StylingRule "1" *-- "0..*" StylingRule : nestedRules
+StylingRule "1" *-- "0..1" Expression : selector
 
 Symbolizer : visibility: boolean[0..1]
 Symbolizer : opacity: number[0..1]
 Symbolizer : zOrder: integer[0..1]
-Symbolizer --* StylingRule
+StylingRule "1" *-- "0..1" Symbolizer : symbolizer
 Symbolizer --> Expression : parameter values
 
 /'Note: zOrder needs discussion on whether it should be relative or float
@@ -67,7 +62,7 @@ Metadata is a container for descriptive information about a Style. It might incl
 
 === Styles
 
-A Style is the root concept of the Styles and Symbology Conceptual Model and consists of an ordered list of StylingRules.
+A Style is the root concept of the Cartographic Symbology Conceptual Model and consists of an ordered list of StylingRules.
 The StylingRules are to be applied in order so that rules selected later override earlier ones.
 This allows to compose styles in a cascading manner by inheriting from a base style then overriding some specific portrayal behaviors.
 
@@ -353,10 +348,10 @@ include::../examples/requirements/core-z-order.adoc[]
 === Expressions
 
 Expressions are a syntactic entity that may be evaluated to determine its value (from https://en.wikipedia.org/wiki/Expression_(computer_science)[Wikipedia]).
-The concept has similar meaning to Expressions as defined in the OGC Filter Encoding 2.0 standard, and can also be implemented with the OGC Common Query Language (CQL2),
+The concept has similar meaning to Expressions as defined in the OGC Filter Encoding 2.0 standard, and can also be implemented with the https://docs.ogc.org/is/21-065r2/21-065r2.html[OGC Common Query Language (CQL2)],
 with the caveat that the Expressions defined here are not restricted to evaluate to a boolean value as is the case for the first version of CQL2.
 
-Expressions can be used in two places according to this Styles & Symbology conceptual model: as a Selector defining the condition whether to apply a StylingRule or not, as well
+Expressions can be used in two places according to this Cartographic Symbology conceptual model: as a Selector defining the condition whether to apply a StylingRule or not, as well
 as to define the values of Symbolizer properties.
 
 [#img-uml-class-expressions]
@@ -380,15 +375,12 @@ InstanceExpression : members: map < string, Expression >
 InstanceExpression *-- Expression
 
 ArrayExpression --|> Expression
-ArrayExpression : elements: Expression[0..*]
-ArrayExpression *-- Expression
+ArrayExpression "1" *-- "0..*" Expression : elements
 
 OperationExpression --|> Expression
-OperationExpression : operand1: Expression[0..1]
-OperationExpression : operator: Operator
-OperationExpression : operand2: Expression
-OperationExpression *-- Operator
-OperationExpression *-- Expression
+OperationExpression *-- Operator : operator
+OperationExpression "1" *-- "0..1" Expression : operand1
+OperationExpression "1" *-- "1" Expression : operand2
 
 'class SubExpression
 'SubExpression --|> Expression -- Parentheses could be purely an encoding concept based on the need to maintain priority...
@@ -465,20 +457,15 @@ SystemIdentifierExpression --> Visualization
 SystemIdentifierExpression --> DataLayer
 
 Visualization : scaleDenominator: number
-Visualization : dateTime: TimeInstant
-Visualization : date: Date
-Visualization : timeOfDay: TimeOfDay
-Visualization : timeInterval: TimeInterval
 Visualization : pass: integer
-Visualization *-- TimeInstant
-Visualization *-- TimeInterval
-Visualization --o Date
-Visualization --o TimeOfDay
+Visualization *-- TimeInstant : dateTime
+Visualization *-- TimeInterval : timeInterval
+Visualization --o Date : date
+Visualization --o TimeOfDay : timeOfDay
 
 class DataLayer
 DataLayer : identifier: string
-DataLayer : type: DataLayerType
-DataLayer *-- DataLayerType
+DataLayer *-- DataLayerType : type
 
 enum DataLayerType
 DataLayerType : map
@@ -486,20 +473,16 @@ DataLayerType : vector
 DataLayerType : coverage
 
 class TimeInstant
-TimeInstant : date: Date
-TimeInstant : time: TimeOfDay
-TimeInstant *-- Date
-TimeInstant *-- TimeOfDay
+TimeInstant *-- Date : date
+TimeInstant *-- TimeOfDay : time
 
-TimeInterval : start: TimeInstant
-TimeInterval : end: TimeInstant
-TimeInterval *-- TimeInstant
+TimeInterval *-- TimeInstant : start
+TimeInterval *-- TimeInstant : end
 
 class Date
 Date : year: integer
-Date : month: Month
 Date : day: integer
-Date *-- Month
+Date *-- Month : month
 
 class TimeOfDay
 TimeOfDay : hour: integer
@@ -640,7 +623,7 @@ See also the _feature pass_ introduced in
 with different symbolizers before rendering the next feature.
 
 ////
-   Styles & Symbology Painter's algorithm
+   Cartographic Symbology Painter's algorithm
 
       For each viz.pass:
          For each distinct zOrder:
@@ -651,7 +634,7 @@ with different symbolizers before rendering the next feature.
                         Render feature symbolizer
 ////
 
-.Styles & Symbology Visual Ordering Constructs
+.Cartographic Symbology Visual Ordering Constructs
 [width="90%",options="header"]
 |===
 | Construct          | Construct type                   | Data type |Behavior description
@@ -970,6 +953,8 @@ This requirements class defines the following Logical Operators :
 | or                       | `or`            | binary | True if and only if either or both of the operands is true
 |===
 
+With a NULL operand, the logical operators follow CQL2: `false and null` is false, `true or null` is true, and `not null`, `true and null`, `false or null` and `null and null` are NULL.
+
 This requirements class defines the following Relational Operators:
 
 .Relational Operators
@@ -1026,6 +1011,8 @@ include::../examples/requirements/core-operations.adoc[]
 
 NOTE: The value of a Symbolizer property whose expression evaluates to null is specified by the <<rc-parameter-values,Parameter Values>> requirements class.
 
+NOTE: An operation whose result is not defined for its operands, such as a division by zero or the square root of a negative number, also evaluates to NULL, as specified in the <<rc-arithmetic,Arithmetic Operators>> and <<rc-math,Math Functions>> requirements classes.
+
 [[req-core-logical]]
 [requirement]
 ====
@@ -1048,6 +1035,9 @@ include::../examples/requirements/core-logical.adoc[]
 identifier:: /req/core/relational
 part:: An Encoding SHALL support defining operation expressions using the relational operators `equal`, `notEqual`, `is`, `isNot`, `lesser`, `greater`, `lesserEqual`, `greaterEqual`, `in`, `notIn`, `between` and `notBetween`.
 part:: A Renderer SHALL support evaluating the relational operators as defined in the Relational Operators table.
+part:: A Renderer SHALL support evaluating an `in` operation expression whose array has no elements to false, including when the first operand is NULL.
+part:: A Renderer SHALL support evaluating an `in` operation expression whose array has an element that is NULL to NULL, unless the first operand is equal to another element of the array.
+part:: A Renderer SHALL support evaluating a `notIn` operation expression as the negation (`not`) of the corresponding `in` operation expression.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -1055,6 +1045,8 @@ part:: A Renderer SHALL support evaluating the relational operators as defined i
 ====
 include::../examples/requirements/core-relational.adoc[]
 ====
+
+NOTE: An `in` operation expression with an empty array, such as `x in ()`, extends CQL2, whose grammar requires at least one element in the list. An unknown value cannot be one of no elements, so the result is false even for NULL. As in SQL, `5 in (1, null)` is NULL, since the NULL element could be 5, while `1 in (1, null)` is true.
 
 NOTE: The operands of a relational operator can be boolean expressions, e.g., `(a = 5) <> (b = 6)`. This extends CQL2, where an operand of a comparison can be a boolean literal but not a boolean expression (see https://github.com/opengeospatial/ogcapi-features/issues/914[OGC API - Features issue 914]).
 
@@ -1231,7 +1223,7 @@ include::../examples/requirements/core-default-values.adoc[]
 
 <<fig-example-1-core>> in the CartoSym-CSS clause shows the default values applied to land cover polygons.
 
-NOTE: The default Marker applies to features of every geometry type, so that every feature is visible by default. A style that sets no marker therefore draws a Dot at each point, at each vertex of a line and at the centroid of each polygon. A typical base style unsets the marker for lines and polygons, unless it wants this default behavior, for example with `[dataLayer.featuresGeometryDimensions > 0] { marker: null; }` in CSCSS. An empty list of elements (`marker: { elements: [] }`) also unsets it, while an empty `marker: { }` still yields the default Dot.
+NOTE: The default Marker applies to features of every geometry type, so that every feature is visible by default. A style that sets no marker therefore draws a Dot at each point, at each vertex of a line and at the centroid of each polygon. A typical base style unsets the marker for lines and polygons, unless it wants this default behavior, for example with `[dataLayer.featuresGeometryDimension > 0] { marker: null; }` in CSCSS. An empty list of elements (`marker: { elements: [] }`) also unsets it, while an empty `marker: { }` still yields the default Dot.
 
 === Vendor Extensions
 

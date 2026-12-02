@@ -396,6 +396,10 @@
                 "type": { "type": "string", "enum": [ "Image" ] },
                 "image": { "$ref": "#/$defs/resource" },
                 "hotSpot": { "$ref": "#/$defs/unitPoint" },
+                "size": {
+                   "$comment": "A single value sets the width and the height; a point sets the width (x) and the height (y), either of which can be left out.",
+                   "anyOf": [ { "$ref": "#/$defs/unitValue" }, { "$ref": "#/$defs/unitPoint" } ]
+                },
                 "tint": { "$ref": "#/$defs/color" },
                 "blackTint": { "$ref": "#/$defs/color" },
                 "alphaThreshold": { "$ref": "#/$defs/zeroToOne" }
@@ -437,8 +441,8 @@
                 "type": "object",
                 "properties":
                 {
-                  "hAlignment": { "$ref": "#/$defs/hAlignment" },
-                  "vAlignment": { "$ref": "#/$defs/vAlignment" },
+                  "horizontal": { "$ref": "#/$defs/hAlignment" },
+                  "vertical": { "$ref": "#/$defs/vAlignment" },
                   "alter": { "type": "boolean" }
                 }
              }
@@ -471,7 +475,7 @@
           "properties": {
              "alter": { "type": "boolean" },
              "face": { "$ref": "#/$defs/characterExpression" },
-             "size": { "$ref": "#/$defs/numericExpression" },
+             "size": { "$ref": "#/$defs/unitValue" },
              "bold": { "$ref": "#/$defs/boolExpression" },
              "italic": { "$ref": "#/$defs/boolExpression" },
              "underline": { "$ref": "#/$defs/boolExpression" },
@@ -1000,11 +1004,11 @@
                "dataLayer.type",
                "dataLayer.features",
                "dataLayer.featuresGeometry",
-               "dataLayer.featuresGeometryDimensions",
+               "dataLayer.featuresGeometryDimension",
                "feature",
                "feature.id",
                "feature.geometry",
-               "feature.geometryDimensions",
+               "feature.geometryDimension",
                "feature.pass",
                "viz",
                "viz.sd",
