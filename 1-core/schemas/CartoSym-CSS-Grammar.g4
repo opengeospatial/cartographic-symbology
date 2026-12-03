@@ -41,12 +41,17 @@ idOrConstant:
      IDENTIFIER
    | expConstant;
 
+tupleElement:
+     idOrConstant
+   | variable;
+
 tuple:
-     idOrConstant idOrConstant
-   | tuple idOrConstant;
+     tupleElement tupleElement
+   | tuple tupleElement;
 
 expression:
      idOrConstant
+   | variable   // Above tuple, so that `@x - 4` is a subtraction, as `x - 4` is
 
    | expression DOT IDENTIFIER   // Member access
 
@@ -74,8 +79,6 @@ expression:
    | expression AND expression
    | expression OR expression
    | <assoc=right> expression QUESTION expression COLON expression
-
-   | variable
    ;
 
 // Operands of "between": arithmetic expressions only (no and / or / comparison),
@@ -97,7 +100,7 @@ betweenBound:
    ;
 
 // A sign directly before a number is part of the constant: `-1` is the number -1, not an operation on 1.
-expConstant: unaryArithmeticOperator? NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
+expConstant: (PLUS | MINUS)? NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
 
 expString: CHARACTER_LITERAL;
 
@@ -162,7 +165,7 @@ arguments:
 
 unaryLogicalOperator: NOT ;
 
-unaryArithmeticOperator: PLUS | MINUS;
+unaryArithmeticOperator: MINUS;
 
 arithmeticOperatorExp:
    POW;
