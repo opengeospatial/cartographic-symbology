@@ -210,9 +210,9 @@ The following are some equivalent examples of valid definitions where a polygon 
    POINT(coordinates: 0 40)
   ) )`
 
-The element of tuples can be either numeric literals or identifiers.
+Each element of a tuple is an identifier, a hexadecimal color such as `#ff0000`, or a number, which can have a sign and a unit, as in `-50 pc`.
 
-A `-` that follows whitespace and comes directly before a number is the sign of that number, which then starts a new element of the tuple, as in CSS: `position: 10 -4` is the point (10, -4). With whitespace after the `-`, as in `10 - 4`, or none before it, as in `10-4`, the `-` is a subtraction. In the grammar, the token `NEGATIVE_NUMERIC_LITERAL` makes this distinction.
+A `+` or `-` directly before a number, where a value is expected, is the sign of that number: `-1` is one constant, the number -1, and not an operation on 1. So `[a=-1]` compares `a` with the number -1, which is `-1` in CartoSym-JSON, and `position:-4 2` is the point (-4, 2). A `-` that follows whitespace and comes directly before a number is also the sign of that number, which then starts a new element of the tuple, as in CSS: `position: 10 -4` is the point (10, -4). With whitespace after the `-`, as in `10 - 4`, or none before it, as in `10-4`, the `-` is a subtraction. In the grammar, the token `NEGATIVE_NUMERIC_LITERAL` makes this distinction.
 
 The classes defined in this Standard that can be encoded as tuples are:
 

@@ -60,6 +60,9 @@ expression:
 
    | expression LSBR expConstant RSBR  // Indexing
 
+   // Above the unary operator, so that in `-4 2` the sign belongs to the first element
+   | tuple
+
    // Operations
    | unaryArithmeticOperator expression
    | expression arithmeticOperatorExp expression
@@ -71,8 +74,6 @@ expression:
    | expression AND expression
    | expression OR expression
    | <assoc=right> expression QUESTION expression COLON expression
-
-   | tuple
 
    | variable
    ;
@@ -95,7 +96,8 @@ betweenBound:
    | betweenBound arithmeticOperatorAdd betweenBound
    ;
 
-expConstant: NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
+// A sign directly before a number is part of the constant: `-1` is the number -1, not an operation on 1.
+expConstant: unaryArithmeticOperator? NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
 
 expString: CHARACTER_LITERAL;
 
