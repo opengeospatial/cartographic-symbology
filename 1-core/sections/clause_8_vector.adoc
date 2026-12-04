@@ -151,12 +151,19 @@ StrokeStyling : color: Color
 StrokeStyling : opacity: number
 StrokeStyling : width: number
 StrokeStyling : widthUnit: GraphicalUnit
+StrokeStyling : cap: StrokeCap [0..1]
 StrokeStyling *-- Color
 StrokeStyling *-- GraphicalUnit
+StrokeStyling *-- StrokeCap
+
+enum StrokeCap
+StrokeCap : butt
+StrokeCap : round
+StrokeCap : square
 @enduml
 ....
 
-A Stroke defines the graphical symbolizing parameters for drawing an outline (e.g., for linear geometries or the exterior of a polygon geometry). As an abstract class and part of the base of the core graphical concepts, StrokeClass is a global point of extension to specify concrete ways to draw outlines. The StrokeClass properties are documented in the following table. The ends of open lines are drawn with round caps, and their vertices with round joins (the Joins and Caps requirements class of Part 2 adds properties to choose other caps and joins).
+A Stroke defines the graphical symbolizing parameters for drawing an outline (e.g., for linear geometries or the exterior of a polygon geometry). As an abstract class and part of the base of the core graphical concepts, StrokeClass is a global point of extension to specify concrete ways to draw outlines. The StrokeClass properties are documented in the following table. The ends of open lines are drawn with the cap given by the `cap` property, round by default, and the vertices with round joins (the Joins requirements class of Part 2 adds a property to choose other joins).
 
 A Stroke object inherits from a base _StrokeStyling_ class, which is re-used in a separate requirements class for defining more complex strokes:
 
@@ -167,6 +174,16 @@ A Stroke object inherits from a base _StrokeStyling_ class, which is re-used in 
 | color     | Color of the stroke                  | Color                 | 0..1
 | opacity   | Opacity of the stroke                | number                | 0..1
 | width     | Width of the stroke                  | number (uom-qualified) | 0..1
+| cap       | Cap at the ends of open lines        | StrokeCap             | 0..1
+|===
+
+.StrokeCap enumeration
+[width="90%",options="header"]
+|===
+| Name       | Definition
+| butt       | The stroke ends at the end of the line
+| round      | A half circle whose diameter is the width of the stroke is added at the end of the line (the default)
+| square     | The stroke is extended beyond the end of the line by half its width
 |===
 
 [[graphical-units-of-measure]]

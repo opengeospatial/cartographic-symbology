@@ -58,8 +58,7 @@
          { "$ref":  "#/$defs/stroke" },
          {
             "properties": {
-               "join": { "$ref": "#/$defs/strokeJoin" },
-               "cap": { "$ref": "#/$defs/strokeCap" }
+               "join": { "$ref": "#/$defs/strokeJoin" }
             }
          }
       ]
@@ -69,13 +68,6 @@
         "oneOf": [
           { "$ref": "#/$defs/idOrFnExpression" },
           { "type": "string", "enum": [ "miter", "round", "bevel" ] }
-        ]
-     },
-     "strokeCap":
-     {
-        "oneOf": [
-          { "$ref": "#/$defs/idOrFnExpression" },
-          { "type": "string", "enum": [ "butt", "round", "square" ] }
         ]
      },
      "patternStroke": {

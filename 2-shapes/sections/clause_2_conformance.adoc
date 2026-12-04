@@ -34,9 +34,9 @@ The Vector Geometry Properties Requirements Class specifies requirements for usi
 
 === Requirements classes for advanced stroke and fills
 
-*<<rc-joins-caps,Requirements Class "Joins and Caps">>* (http://www.opengis.net/spec/cartosym-2/1.0/req/joins-caps)
+*<<rc-joins,Requirements Class "Joins">>* (http://www.opengis.net/spec/cartosym-2/1.0/req/joins)
 
-The Joins and Caps Requirements Class specifies requirements for defining  a particular type of join and/or cap on strokes.
+The Joins Requirements Class specifies requirements for defining a particular type of join on strokes. The cap of a stroke is defined in Part 1 (Basic Vector Features Styling).
 
 *<<rc-pattern-strokes,Requirements Class "Pattern Strokes">>* (http://www.opengis.net/spec/cartosym-2/1.0/req/pattern-strokes)
 
@@ -88,7 +88,7 @@ is declared by appending `-partial-concept` to the conformance URI.
 |<<rc-shape-graphics,Shape Graphics>>                              |http://www.opengis.net/spec/cartosym-2/1.0/conf/shape-graphics
 |<<rc-shape-outlines,Shape Outlines>>                              |http://www.opengis.net/spec/cartosym-2/1.0/conf/shape-outlines
 |<<rc-graphical-hierarchy,Multi Graphics and Transforms>>                  |http://www.opengis.net/spec/cartosym-2/1.0/conf/graphical-hierarchy
-|<<rc-joins-caps,Joins and Caps>>                                  |http://www.opengis.net/spec/cartosym-2/1.0/conf/joins-caps
+|<<rc-joins,Joins>>                                               |http://www.opengis.net/spec/cartosym-2/1.0/conf/joins
 |<<rc-pattern-strokes,Pattern Strokes>>                            |http://www.opengis.net/spec/cartosym-2/1.0/conf/pattern-strokes
 |<<rc-pattern-fills,Pattern Fills>>                                |http://www.opengis.net/spec/cartosym-2/1.0/conf/pattern-fills
 |<<rc-gradients,Gradients Fills>>                                |http://www.opengis.net/spec/cartosym-2/1.0/conf/gradients

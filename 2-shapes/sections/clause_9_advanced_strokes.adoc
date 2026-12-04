@@ -1,38 +1,30 @@
 == Requirements Classes for Advanced strokes
 
-[[rc-joins-caps]]
-=== Requirements Class "Joins and Caps"
+[[rc-joins]]
+=== Requirements Class "Joins"
 ==== Overview
 
-[#img-uml-class-joins-caps]
-.Joins and Caps classes UML diagram
+[#img-uml-class-joins]
+.Joins classes UML diagram
 [plantuml, target=diagram-classes, format=png]
 ....
 class Stroke <<extended>>
 Stroke : join: StrokeJoin [0..1]
-Stroke : cap: StrokeCap [0..1]
 Stroke *-- StrokeJoin
-Stroke *-- StrokeCap
 
 enum StrokeJoin
 StrokeJoin : miter
 StrokeJoin : round
 StrokeJoin : bevel
-
-enum StrokeCap
-StrokeCap : butt
-StrokeCap : round
-StrokeCap : square
 ....
 
-This requirements class adds support for Strokes rendered with additional join and cap types.
+This requirements class adds support for Strokes rendered with additional join types. The cap at the ends of open lines is chosen with the `cap` property of Part 1 (Basic Vector Features Styling).
 
 .Extended Stroke class
 [width="90%",options="header"]
 |===
 | Name      | Definition         | Type         | Multiplicity
 | join      | Join               | StrokeJoin   | 0..1
-| cap       | Cap                | StrokeCap    | 0..1
 |===
 
 .StrokeJoin enumeration
@@ -44,18 +36,9 @@ This requirements class adds support for Strokes rendered with additional join a
 | bevel      | Bevel join
 |===
 
-.StrokeCap enumeration
-[width="90%",options="header"]
-|===
-| Name       | Definition
-| butt       | Butt cap
-| round      | Round cap
-| square     | Square cap
-|===
-
 ==== Requirements
 
-include::../requirements/rc-joins-caps.adoc[]
+include::../requirements/rc-joins.adoc[]
 
 [[rc-pattern-strokes]]
 === Requirements Class "Pattern Strokes"
