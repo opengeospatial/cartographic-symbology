@@ -61,11 +61,12 @@ expression:
 
    | expString
    | expCall
+   // Above expArray, so that an expression in parentheses is grouping, as in CQL2-Text;
+   // with a comma or empty, as in `(1, 2)` or `()`, the parentheses make an array
+   | LPAR expression RPAR
    | expArray
 
    | expInstance
-
-   | LPAR expression RPAR
 
    | expression LSBR expression RSBR  // Indexing
 
@@ -102,7 +103,8 @@ betweenBound:
    | betweenBound arithmeticOperatorAdd betweenBound
    ;
 
-// A sign directly before a number is part of the constant: `-1` is the number -1, not an operation on 1.
+// A sign before a number is part of the constant, also with whitespace between them: `-1` is the number -1,
+// not an operation on 1. So `-2 ^ 2` is read as `(-2) ^ 2` here; clause 16 makes it -4.
 expConstant: (PLUS | MINUS)? NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
 
 expString: CHARACTER_LITERAL;
