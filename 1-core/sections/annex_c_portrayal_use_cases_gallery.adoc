@@ -84,18 +84,18 @@ image::figures/gallery-thermokarst1.jpg[]
 
 === Visualization passes
 
-Each `z_order` level is drawn in four visualization passes (outer lines, the white of the railway bridges, the railway, inner lines), so that each level is drawn whole after the levels below it.
+Roads and railways crossing on several levels, as in the https://docs-archive.geoserver.org/2.23.x/en/user/styling/sld/extensions/z-order/example.html[z-order example of the GeoServer documentation]. Each `z_order` level is drawn in four visualization passes (outer lines, the white of the railway bridges, the railways, inner lines), so that each level is drawn whole after the levels below it. As in GeoServer's style, the outer lines, the white of the railway bridges and the railways have butt caps, and only the inner road lines have round caps (the default, <<req-vector-stroke-cap>>), so that the outer line of a road stops square where the road changes level, under the round end of its inner line.
 
-.Example style for roads and the railway in visualization passes, ordered by `z_order`, in CartoSym-CSS
+.Example style for roads and railways in visualization passes, ordered by `z_order`, in CartoSym-CSS
 ====
 include::../examples/12-visualization-passes.adoc[]
 ====
 
 === Z-ordering and feature rendering passes
 
-The same roads and railway with built-in casings, ordered by `zOrder`. The railway bridges get a wider white line with a dark casing in feature pass -1, before the railway itself is drawn in pass 0. As all the casings of a `zOrder` are drawn before its main strokes (<<rc-casing>>), the dark casing of the railway is beneath the white line of the bridge, and the railway's white dashes on that white line do not show: on the bridges, the railway is not visible.
+The same roads and railways with built-in casings, ordered by `zOrder`, drawn as in the previous example. The railway bridges get a wider white line with a dark casing in feature pass -1, before the railway itself is drawn in pass 0. As all the casings of a `zOrder` are drawn before its main strokes (<<rc-casing>>), the white line of a bridge would cover the dark casing of the railway if both had the same `zOrder`, and the railway's white dashes would not show on it. And as <<req-core-z-order>> doesn't order features with the same `zOrder`, a road and a railway that cross on the same level need different values too, for the road to be drawn over the railway as in the previous example. So each `z_order` level takes three `zOrder` values: the white line of the railway bridges, in feature pass -1, then the railways, then the roads. Where a road crosses a railway on the same level, the road's casing is drawn over the railway, while in the previous example the railway covers the road's outer line.
 
-.Example style for roads and the railway with built-in casings and a feature pass, in CartoSym-CSS
+.Example style for roads and railways with built-in casings and a feature pass, in CartoSym-CSS
 ====
 include::../examples/13-feature-passes.adoc[]
 ====

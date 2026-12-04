@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Roads and railway with casings and a feature pass",
-    "abstract": "Roads and the railway around Otta with built-in casings, ordered by z_order (0 in a tunnel, 1 on the ground, 2 on a bridge). Railway bridges get a wider white line with a dark casing in feature pass -1, drawn before the railway itself in pass 0."
+    "title": "Roads and railways with casings and a feature pass",
+    "abstract": "Roads and railways at Oslo S and Kværner, Oslo, with built-in casings, ordered by z_order (0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes three zOrder values: the white line of the railway bridges in feature pass -1, the railways, then the roads."
   },
   "stylingRules": [
     {
@@ -17,7 +17,19 @@
       "symbolizer": {
         "visibility": false,
         "zOrder": {
-          "property": "z_order"
+          "op": "+",
+          "args": [
+            {
+              "op": "*",
+              "args": [
+                3,
+                {
+                  "property": "z_order"
+                }
+              ]
+            },
+            2
+          ]
         },
         "marker": null
       },
@@ -65,7 +77,8 @@
                 ],
                 "width": {
                   "px": 0.75
-                }
+                },
+                "cap": "butt"
               }
             }
           }
@@ -99,7 +112,8 @@
                 ],
                 "width": {
                   "px": 0.5
-                }
+                },
+                "cap": "butt"
               }
             }
           }
@@ -147,7 +161,8 @@
                 ],
                 "width": {
                   "px": 1.0
-                }
+                },
+                "cap": "butt"
               }
             }
           }
@@ -164,6 +179,21 @@
           },
           "symbolizer": {
             "visibility": true,
+            "zOrder": {
+              "op": "+",
+              "args": [
+                {
+                  "op": "*",
+                  "args": [
+                    3,
+                    {
+                      "property": "z_order"
+                    }
+                  ]
+                },
+                1
+              ]
+            },
             "stroke": {
               "color": [
                 255,
@@ -190,12 +220,13 @@
                 {
                   "px": 5.0
                 }
-              ]
+              ],
+              "cap": "butt"
             }
           }
         },
         {
-          "$comment": "After the railway rule, so that it overrides the railway's stroke in pass -1",
+          "$comment": "Below the railway, so that the railway's casing is drawn on the white line, not beneath it",
           "selector": {
             "op": "and",
             "args": [
@@ -234,6 +265,16 @@
             ]
           },
           "symbolizer": {
+            "visibility": true,
+            "zOrder": {
+              "op": "*",
+              "args": [
+                3,
+                {
+                  "property": "z_order"
+                }
+              ]
+            },
             "stroke": {
               "color": [
                 255,
@@ -252,7 +293,8 @@
                 "width": {
                   "px": 1.0
                 }
-              }
+              },
+              "cap": "butt"
             }
           }
         }
