@@ -185,16 +185,20 @@
        "oneOf": [
          { "$ref": "#/$defs/idOrFnExpression" },
          {
+            "$comment": "An array of lengths, or an array of updates of elements given by their index (see /req/json/array-element-update).",
             "type": "array",
-            "items": { "$ref": "#/$defs/unitValue" }
-         },
-         {
-            "type": "object",
-            "required": [ "index", "value" ],
-            "properties": {
-               "index": { "type": "integer", "minimum": 0 },
-               "value": { "$ref": "#/$defs/unitValue" }
-            }
+            "if": { "contains": { "type": "object", "required": [ "index" ] } },
+            "then": {
+               "items": {
+                  "type": "object",
+                  "required": [ "index", "value" ],
+                  "properties": {
+                     "index": { "type": "integer", "minimum": 0 },
+                     "value": { "$ref": "#/$defs/unitValue" }
+                  }
+               }
+            },
+            "else": { "items": { "$ref": "#/$defs/unitValue" } }
          }
        ]
     },
@@ -244,17 +248,20 @@
        ]
     },
     "graphicArray": {
-       "$comment": "An array of graphics, or one element given by its index (see clause 16).",
-       "if": { "type": "array" },
-       "then": { "items": { "$ref": "#/$defs/graphic" } },
-       "else": {
-          "type": "object",
-          "required": [ "index", "value" ],
-          "properties": {
-             "index": { "type": "integer", "minimum": 0 },
-             "value": { "$ref": "#/$defs/graphic" }
+       "$comment": "An array of graphics, or an array of updates of elements given by their index (see /req/json/array-element-update).",
+       "type": "array",
+       "if": { "contains": { "type": "object", "required": [ "index" ] } },
+       "then": {
+          "items": {
+             "type": "object",
+             "required": [ "index", "value" ],
+             "properties": {
+                "index": { "type": "integer", "minimum": 0 },
+                "value": { "$ref": "#/$defs/graphic" }
+             }
           }
-       }
+       },
+       "else": { "items": { "$ref": "#/$defs/graphic" } }
     },
     "abstractGraphic": {
        "type": "object",

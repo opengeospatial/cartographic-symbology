@@ -34,12 +34,11 @@
                 "alter": { "type": "boolean" },
                 "type": { "type": "string", "enum": [ "linear", "radial" ] },
                 "keys": {
-                   "oneOf": [
-                      {
-                         "type": "array",
-                         "items": { "$ref": "#/$defs/colorKey" }
-                      },
-                      {
+                   "$comment": "An array of keys, or an array of updates of elements given by their index (see /req/json/array-element-update in Part 1).",
+                   "type": "array",
+                   "if": { "contains": { "type": "object", "required": [ "index" ] } },
+                   "then": {
+                      "items": {
                          "type": "object",
                          "required": [ "index", "value" ],
                          "properties": {
@@ -47,7 +46,8 @@
                             "value": { "$ref": "#/$defs/colorKey" }
                          }
                       }
-                   ]
+                   },
+                   "else": { "items": { "$ref": "#/$defs/colorKey" } }
                 }
              }
           }
@@ -379,16 +379,20 @@
                                "anyOf": [
                                  { "$ref": "#/$defs/arrayExpression" },
                                  {
+                                    "$comment": "An array of node lists, or an array of updates of elements given by their index (see /req/json/array-element-update in Part 1).",
                                     "type": "array",
-                                    "items": { "$ref": "#/$defs/pathNodes" }
-                                 },
-                                 {
-                                    "type": "object",
-                                    "required": [ "index", "value" ],
-                                    "properties": {
-                                       "index": { "type": "integer", "minimum": 0 },
-                                       "value": { "$ref": "#/$defs/pathNodes" }
-                                    }
+                                    "if": { "contains": { "type": "object", "required": [ "index" ] } },
+                                    "then": {
+                                       "items": {
+                                          "type": "object",
+                                          "required": [ "index", "value" ],
+                                          "properties": {
+                                             "index": { "type": "integer", "minimum": 0 },
+                                             "value": { "$ref": "#/$defs/pathNodes" }
+                                          }
+                                       }
+                                    },
+                                    "else": { "items": { "$ref": "#/$defs/pathNodes" } }
                                  }
                                ]
                             }
@@ -417,17 +421,21 @@
                      "oneOf": [
                         { "$ref": "#/$defs/arrayExpression" },
                         {
+                           "$comment": "An array of points, or an array of updates of elements given by their index (see /req/json/array-element-update in Part 1).",
                            "type": "array",
                            "minItems": 1,
-                           "items": { "$ref": "#/$defs/unitPoint" }
-                        },
-                        {
-                           "type": "object",
-                           "required": [ "index", "value" ],
-                           "properties": {
-                              "index": { "type": "integer", "minimum": 0 },
-                              "value": { "$ref": "#/$defs/unitPoint" }
-                           }
+                           "if": { "contains": { "type": "object", "required": [ "index" ] } },
+                           "then": {
+                              "items": {
+                                 "type": "object",
+                                 "required": [ "index", "value" ],
+                                 "properties": {
+                                    "index": { "type": "integer", "minimum": 0 },
+                                    "value": { "$ref": "#/$defs/unitPoint" }
+                                 }
+                              }
+                           },
+                           "else": { "items": { "$ref": "#/$defs/unitPoint" } }
                         }
                      ]
       },

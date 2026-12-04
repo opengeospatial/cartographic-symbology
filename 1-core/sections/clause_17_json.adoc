@@ -24,19 +24,27 @@ specified, as well as setting the `"alter"` property to `true`. For example, the
 }
 ```
 
-A similar mechanism is also defined to modify only some elements of an array by using an object with `"index"` set to the zero-based array index,
-and `"value"` set to new value with which to update that array element. This mechanism can be combined with the partial update of objects
+A similar mechanism is also defined to modify only some elements of an array by using an array of updates, each an object with `"index"` set
+to the zero-based index of the element to modify, and `"value"` set to the new value of that element. Either every element of such an array is an update,
+or none is. All the updates of one array within a styling rule are written in the same array of updates, in the order in which they apply.
+This mechanism can be combined with the partial update of objects
 to only modify some properties of an object array element, or to partially modify an array inside of an object property.
 For example, the following is equivalent to the _CartoSym CSS_ representation of
-`marker.elements[1]: Text { text: "Marker" }`:
+`marker.elements[1]: Text { text: "Marker" }; marker.elements[2]: Text { text: "Marker2" };`:
 
 ```json
 "marker": {
    "alter": true,
-   "elements": {
-      "index": 1,
-      "value": { "type": "Text", "text": "Marker" }
-   }
+   "elements": [
+      {
+         "index": 1,
+         "value": { "type": "Text", "text": "Marker" }
+      },
+      {
+         "index": 2,
+         "value": { "type": "Text", "text": "Marker2" }
+      }
+   ]
 }
 ```
 
