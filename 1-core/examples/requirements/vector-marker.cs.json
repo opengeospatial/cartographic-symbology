@@ -118,13 +118,7 @@
                 ]
               },
               {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "marked"
-                  },
-                  true
-                ]
+                "property": "marked"
               }
             ]
           },

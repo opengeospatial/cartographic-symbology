@@ -1,4 +1,4 @@
-// /req/labels/placement (minSpacing): road numbers repeated along the road, at least 150 pixels apart
+// /req/labels/placement (minSpacing): road numbers repeated along the road, at least 80 pixels apart
 Roads
 {
    marker: null;
@@ -9,6 +9,6 @@ Roads
       stroke: { color: #d0483a; width: 2 px };
       label: { elements: [ Text { text: number, alignment: center middle, font: { face: 'Arial', size: 8 pt, bold: true, color: #b8322a,
                                                          outline: { size: 2, color: white } } } ],
-               placement: { minSpacing: 150 } };
+               placement: { minSpacing: 80 } };
    }
 }

@@ -103,7 +103,7 @@ Roads
       visibility: true;
       stroke: { width: 0.5, color : gray };
    }
-   [class = 'path'][marked = true]
+   [class = 'path'][marked]
    {
       visibility: true;
       stroke: { width: 0.5, color : #c42e31, dashPattern: [ 3, 2 ] };

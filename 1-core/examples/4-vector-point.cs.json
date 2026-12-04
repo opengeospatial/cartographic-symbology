@@ -33,7 +33,7 @@
                 "op": "=",
                 "args": [
                   {
-                    "sysId": "dataLayer.featuresGeometryDimensions"
+                    "sysId": "dataLayer.featuresGeometryDimension"
                   },
                   0
                 ]
@@ -169,37 +169,39 @@
                     "$comment": "Add a Text graphic to Marker at 1:5000",
                     "marker": {
                       "alter": true,
-                      "elements": {
-                        "index": 2,
-                        "value": {
-                          "type": "Text",
-                          "position": {
-                            "x": 12.0,
-                            "y": 0.0
-                          },
-                          "text": {
-                            "property": "name"
-                          },
-                          "alignment": [
-                            "left",
-                            "middle"
-                          ],
-                          "font": {
-                            "face": "Arial",
-                            "size": {
-                              "pt": 12
+                      "elements": [
+                        {
+                          "index": 2,
+                          "value": {
+                            "type": "Text",
+                            "position": {
+                              "x": 12.0,
+                              "y": 0.0
                             },
-                            "bold": true,
-                            "italic": false,
-                            "opacity": 1.0,
-                            "color": [
-                              43,
-                              43,
-                              43
-                            ]
+                            "text": {
+                              "property": "name"
+                            },
+                            "alignment": [
+                              "left",
+                              "middle"
+                            ],
+                            "font": {
+                              "face": "Arial",
+                              "size": {
+                                "pt": 12
+                              },
+                              "bold": true,
+                              "italic": false,
+                              "opacity": 1.0,
+                              "color": [
+                                43,
+                                43,
+                                43
+                              ]
+                            }
                           }
                         }
-                      }
+                      ]
                     }
                   }
                 }

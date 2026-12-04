@@ -186,16 +186,20 @@
        "oneOf": [
          { "$ref": "#/$defs/idOrFnExpression" },
          {
+            "$comment": "An array of lengths, or an array of updates of elements given by their index (see /req/json/array-element-update).",
             "type": "array",
-            "items": { "$ref": "#/$defs/unitValue" }
-         },
-         {
-            "type": "object",
-            "required": [ "index", "value" ],
-            "properties": {
-               "index": { "type": "integer", "minimum": 0 },
-               "value": { "$ref": "#/$defs/unitValue" }
-            }
+            "if": { "contains": { "type": "object", "required": [ "index" ] } },
+            "then": {
+               "items": {
+                  "type": "object",
+                  "required": [ "index", "value" ],
+                  "properties": {
+                     "index": { "type": "integer", "minimum": 0 },
+                     "value": { "$ref": "#/$defs/unitValue" }
+                  }
+               }
+            },
+            "else": { "items": { "$ref": "#/$defs/unitValue" } }
          }
        ]
     },
@@ -246,17 +250,20 @@
        ]
     },
     "graphicArray": {
-       "$comment": "An array of graphics, or one element given by its index (see clause 16).",
-       "if": { "type": "array" },
-       "then": { "items": { "$ref": "#/$defs/graphic" } },
-       "else": {
-          "type": "object",
-          "required": [ "index", "value" ],
-          "properties": {
-             "index": { "type": "integer", "minimum": 0 },
-             "value": { "$ref": "#/$defs/graphic" }
+       "$comment": "An array of graphics, or an array of updates of elements given by their index (see /req/json/array-element-update).",
+       "type": "array",
+       "if": { "contains": { "type": "object", "required": [ "index" ] } },
+       "then": {
+          "items": {
+             "type": "object",
+             "required": [ "index", "value" ],
+             "properties": {
+                "index": { "type": "integer", "minimum": 0 },
+                "value": { "$ref": "#/$defs/graphic" }
+             }
           }
-       }
+       },
+       "else": { "items": { "$ref": "#/$defs/graphic" } }
     },
     "abstractGraphic": {
        "type": "object",
@@ -359,14 +366,22 @@
           "if": { "type": "object", "required": [ "elements" ] },
           "then": { "$ref": "#/$defs/multiGraphicObject" },
           "else": {
-             "type": "object",
-             "required": [ "type" ],
-             "properties": { "type": { "enum": [ "Image", "Text", "Dot" ] } },
-             "allOf": [
-                { "if": { "required": [ "type" ], "properties": { "type": { "const": "Image" } } }, "then": { "$ref": "#/$defs/image" } },
-                { "if": { "required": [ "type" ], "properties": { "type": { "const": "Text" } } }, "then": { "$ref": "#/$defs/text" } },
-                { "if": { "required": [ "type" ], "properties": { "type": { "const": "Dot" } } }, "then": { "$ref": "#/$defs/shape" } }
-             ]
+             "$comment": "A partial update (alter: true) changes only the members it lists: its type and the members required by its type are those of the graphic it alters, so they are not required again.",
+             "if": { "type": "object", "required": [ "alter" ], "properties": { "alter": { "const": true } } },
+             "then": {
+                "allOf": [ { "$ref": "#/$defs/abstractGraphic" } ],
+                "properties": { "type": { "enum": [ "Image", "Text", "Dot" ] } }
+             },
+             "else": {
+                "type": "object",
+                "required": [ "type" ],
+                "properties": { "type": { "enum": [ "Image", "Text", "Dot" ] } },
+                "allOf": [
+                   { "if": { "required": [ "type" ], "properties": { "type": { "const": "Image" } } }, "then": { "$ref": "#/$defs/image" } },
+                   { "if": { "required": [ "type" ], "properties": { "type": { "const": "Text" } } }, "then": { "$ref": "#/$defs/text" } },
+                   { "if": { "required": [ "type" ], "properties": { "type": { "const": "Dot" } } }, "then": { "$ref": "#/$defs/shape" } }
+                ]
+             }
           }
        }
     },
@@ -391,6 +406,10 @@
                 "type": { "type": "string", "enum": [ "Image" ] },
                 "image": { "$ref": "#/$defs/resource" },
                 "hotSpot": { "$ref": "#/$defs/unitPoint" },
+                "size": {
+                   "$comment": "A single value sets the width and the height; a point sets the width (x) and the height (y), either of which can be left out.",
+                   "anyOf": [ { "$ref": "#/$defs/unitValue" }, { "$ref": "#/$defs/unitPoint" } ]
+                },
                 "tint": { "$ref": "#/$defs/color" },
                 "blackTint": { "$ref": "#/$defs/color" },
                 "alphaThreshold": { "$ref": "#/$defs/zeroToOne" }
@@ -432,8 +451,8 @@
                 "type": "object",
                 "properties":
                 {
-                  "hAlignment": { "$ref": "#/$defs/hAlignment" },
-                  "vAlignment": { "$ref": "#/$defs/vAlignment" },
+                  "horizontal": { "$ref": "#/$defs/hAlignment" },
+                  "vertical": { "$ref": "#/$defs/vAlignment" },
                   "alter": { "type": "boolean" }
                 }
              }
@@ -565,7 +584,9 @@
              "alter": { "type": "boolean" },
              "priority": { "$ref": "#/$defs/numericExpression" },
              "minSpacing": { "$ref": "#/$defs/numericExpression" },
-             "maxSpacing": { "$ref": "#/$defs/numericExpression" }
+             "maxSpacing": { "$ref": "#/$defs/numericExpression" },
+             "curvesWithLine": { "$ref": "#/$defs/boolExpression" },
+             "alternate": { "$ref": "#/$defs/boolExpression" }
           }
        }
     },
@@ -995,11 +1016,11 @@
                "dataLayer.type",
                "dataLayer.features",
                "dataLayer.featuresGeometry",
-               "dataLayer.featuresGeometryDimensions",
+               "dataLayer.featuresGeometryDimension",
                "feature",
                "feature.id",
                "feature.geometry",
-               "feature.geometryDimensions",
+               "feature.geometryDimension",
                "feature.pass",
                "viz",
                "viz.sd",
@@ -1461,11 +1482,15 @@
         "args": {
           "$ref": "#/$defs/arithmeticOperands"
         }
-      }
+      },
+      "$comment": "A - with one argument is a negation; every other arithmetic operator takes two arguments.",
+      "if": { "properties": { "op": { "const": "-" } } },
+      "then": { "properties": { "args": { "minItems": 1 } } },
+      "else": { "properties": { "args": { "minItems": 2 } } }
     },
     "arithmeticOperands": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 1,
       "maxItems": 2,
       "items": { "$ref": "#/$defs/numericExpression" }
     },
