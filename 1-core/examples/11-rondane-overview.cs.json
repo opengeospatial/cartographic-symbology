@@ -37,7 +37,9 @@
               ],
               "font": {
                 "face": "Tahoma",
-                "size": 14,
+                "size": {
+                  "pt": 14
+                },
                 "outline": {
                   "size": 3,
                   "opacity": 0.75,
@@ -235,7 +237,6 @@
         ]
       },
       "symbolizer": {
-        "visibility": true,
         "stroke": {
           "width": 0.0
         },
@@ -267,6 +268,7 @@
             ]
           },
           "symbolizer": {
+            "visibility": true,
             "zOrder": 67,
             "fill": {
               "color": [
@@ -288,53 +290,12 @@
             ]
           },
           "symbolizer": {
+            "visibility": true,
             "opacity": 0.4235294,
             "zOrder": 65,
             "fill": {
               "color": "burlyWood"
             }
-          }
-        },
-        {
-          "selector": {
-            "op": "and",
-            "args": [
-              {
-                "op": "and",
-                "args": [
-                  {
-                    "op": "<>",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "lake"
-                    ]
-                  },
-                  {
-                    "op": "<>",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "river"
-                    ]
-                  }
-                ]
-              },
-              {
-                "op": "<>",
-                "args": [
-                  {
-                    "property": "class"
-                  },
-                  "bog"
-                ]
-              }
-            ]
-          },
-          "symbolizer": {
-            "visibility": false
           }
         }
       ]
@@ -374,7 +335,6 @@
         ]
       },
       "symbolizer": {
-        "visibility": true,
         "zOrder": 86,
         "marker": null
       },
@@ -418,6 +378,7 @@
             ]
           },
           "symbolizer": {
+            "visibility": true,
             "stroke": {
               "color": [
                 196,
@@ -453,6 +414,7 @@
             ]
           },
           "symbolizer": {
+            "visibility": true,
             "stroke": {
               "color": "gray",
               "width": 0.5
@@ -473,17 +435,12 @@
                 ]
               },
               {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "marked"
-                  },
-                  true
-                ]
+                "property": "marked"
               }
             ]
           },
           "symbolizer": {
+            "visibility": true,
             "stroke": {
               "color": [
                 196,
@@ -496,62 +453,6 @@
                 2
               ]
             }
-          }
-        },
-        {
-          "selector": {
-            "op": "or",
-            "args": [
-              {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "class"
-                  },
-                  "tractor"
-                ]
-              },
-              {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "class"
-                  },
-                  "cycleway"
-                ]
-              }
-            ]
-          },
-          "symbolizer": {
-            "visibility": false
-          }
-        },
-        {
-          "selector": {
-            "op": "and",
-            "args": [
-              {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "class"
-                  },
-                  "path"
-                ]
-              },
-              {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "marked"
-                  },
-                  false
-                ]
-              }
-            ]
-          },
-          "symbolizer": {
-            "visibility": false
           }
         }
       ]
@@ -603,7 +504,9 @@
                   },
                   "font": {
                     "face": "Times New Roman",
-                    "size": 12,
+                    "size": {
+                      "pt": 12
+                    },
                     "italic": true,
                     "color": "papayaWhip",
                     "outline": {
@@ -687,7 +590,9 @@
                   },
                   "font": {
                     "face": "Tahoma",
-                    "size": 12,
+                    "size": {
+                      "pt": 12
+                    },
                     "outline": {
                       "color": "white",
                       "size": 3.5,

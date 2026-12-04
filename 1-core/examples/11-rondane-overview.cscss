@@ -13,7 +13,7 @@ Municipalities
    label: { elements: [ Text { text: name,
                                alignment: center middle,
                                font: { face: 'Tahoma',
-                                       size: 14,
+                                       size: 14 pt,
                                        outline: { size: 3,
                                                   opacity: 0.75,
                                                   color: white }
@@ -62,26 +62,22 @@ Elevation
 
 Landcover
 {
-   visibility: true;
    marker: null;
    stroke: { width: 0 };
 
    [class = 'lake' or class = 'river']
    {
+      visibility: true;
       fill: { color: #7fb2d8 };
       zOrder: 67;
    }
 
    [class = 'bog']
    {
+      visibility: true;
       opacity: 0.4235294;
       fill: { color: burlyWood };
       zOrder: 65;
-   }
-
-   [class <> 'lake' and class <> 'river' and class <> 'bog']
-   {
-      visibility: false;
    }
 }
 
@@ -95,28 +91,22 @@ Rivers
 
 Roads
 {
-   visibility: true;
    marker: null;
    zOrder: 86;
    [class = 'european' or class = 'national' or class = 'county']
    {
+      visibility: true;
       stroke: { width: 0.66, color : #c42e31 };
    }
    [class = 'municipal' or class = 'private']
    {
+      visibility: true;
       stroke: { width: 0.5, color : gray };
    }
-   [class = 'path' and marked = true]
+   [class = 'path'][marked]
    {
+      visibility: true;
       stroke: { width: 0.5, color : #c42e31, dashPattern: [ 3, 2 ] };
-   }
-   [class = 'tractor' or class = 'cycleway']
-   {
-      visibility: false;
-   }
-   [class = 'path' and marked = false]
-   {
-      visibility: false;
    }
 }
 
@@ -132,7 +122,7 @@ ProtectedAreas
       label: { elements: [ Text {
                      text: name,
                      font: { face: 'Times New Roman',
-                     size: 12,
+                     size: 12 pt,
                      italic: true,
                      color: papayaWhip,
                      outline: { size: 3,
@@ -159,7 +149,7 @@ Places
          Text { text: name,
                 position: 10 4,
                 font: { face: 'Tahoma',
-                        size: 12,
+                        size: 12 pt,
                         outline: { color: white,
                                    size: 3.5,
                                    opacity: 0.75 }

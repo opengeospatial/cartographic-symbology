@@ -7,7 +7,11 @@ options { tokenVocab=CartoSymCSSLexer; }
 
 styleSheet: metadata* variableDef* stylingRuleList?;
 
-variable: AT_SIGN IDENTIFIER;
+// A unit name (px, m, mm...) is a unit only after a number (see expConstant);
+// anywhere else it is an identifier, as any other name.
+identifier: IDENTIFIER | UNIT;
+
+variable: AT_SIGN identifier;
 
 variableDef: variable EQ expression SEMI;
 
@@ -31,24 +35,29 @@ stylingRule:
    RCBR;
 
 selector:
-     IDENTIFIER
+     identifier
    | LSBR expression RSBR ;
 
 ///////////////////////////////
 // Expressions
 
 idOrConstant:
-     IDENTIFIER
+     identifier
    | expConstant;
 
+tupleElement:
+     idOrConstant
+   | variable;
+
 tuple:
-     idOrConstant idOrConstant
-   | tuple idOrConstant;
+     tupleElement tupleElement
+   | tuple tupleElement;
 
 expression:
      idOrConstant
+   | variable   // Above tuple, so that `@x - 4` is a subtraction, as `x - 4` is
 
-   | expression DOT IDENTIFIER   // Member access
+   | expression DOT identifier   // Member access
 
    | expString
    | expCall
@@ -58,11 +67,15 @@ expression:
 
    | LPAR expression RPAR
 
-   | expression LSBR expConstant RSBR  // Indexing
+   | expression LSBR expression RSBR  // Indexing
+
+   // Above the unary operator, so that in `-4 2` the sign belongs to the first element
+   | tuple
 
    // Operations
-   | unaryArithmeticOperator expression
    | expression arithmeticOperatorExp expression
+   // Below ^, so that `-a ^ 2` is `-(a ^ 2)`, as in mathematics
+   | unaryArithmeticOperator expression
    | expression arithmeticOperatorMul expression
    | expression arithmeticOperatorAdd expression
    | expression relationalOperator expression
@@ -71,10 +84,6 @@ expression:
    | expression AND expression
    | expression OR expression
    | <assoc=right> expression QUESTION expression COLON expression
-
-   | tuple
-
-   | variable
    ;
 
 // Operands of "between": arithmetic expressions only (no and / or / comparison),
@@ -87,15 +96,16 @@ betweenBound:
    | expInstance
    | variable
    | LPAR expression RPAR
-   | betweenBound DOT IDENTIFIER
-   | betweenBound LSBR expConstant RSBR
-   | unaryArithmeticOperator betweenBound
+   | betweenBound DOT identifier
+   | betweenBound LSBR expression RSBR
    | betweenBound arithmeticOperatorExp betweenBound
+   | unaryArithmeticOperator betweenBound   // Below ^, as in expression
    | betweenBound arithmeticOperatorMul betweenBound
    | betweenBound arithmeticOperatorAdd betweenBound
    ;
 
-expConstant: NUMERIC_LITERAL UNIT? | HEX_LITERAL;
+// A sign directly before a number is part of the constant: `-1` is the number -1, not an operation on 1.
+expConstant: (PLUS | MINUS)? NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
 
 expString: CHARACTER_LITERAL;
 
@@ -103,12 +113,12 @@ expString: CHARACTER_LITERAL;
 // Expressions: Instances
 
 expInstance:
-   IDENTIFIER?
+   identifier?
    LCBR
       propertyAssignmentInferredList?
       SEMI?
    RCBR |
-   IDENTIFIER
+   identifier
    LPAR
       propertyAssignmentInferredList?
       SEMI?
@@ -116,8 +126,8 @@ expInstance:
    ;
 
 lhValue:
-     IDENTIFIER
-   | lhValue DOT IDENTIFIER
+     identifier
+   | lhValue DOT identifier
    | lhValue LSBR expConstant RSBR ;
 
 propertyAssignment:
@@ -152,7 +162,7 @@ arrayElements:
 ///////////////////////////////
 // Expressions: Function calls
 
-expCall: IDENTIFIER LPAR arguments? RPAR ;
+expCall: identifier LPAR arguments? RPAR ;
 
 arguments:
    expression
@@ -160,7 +170,7 @@ arguments:
 
 unaryLogicalOperator: NOT ;
 
-unaryArithmeticOperator: PLUS | MINUS;
+unaryArithmeticOperator: MINUS;
 
 arithmeticOperatorExp:
    POW;

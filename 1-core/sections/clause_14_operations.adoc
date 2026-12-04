@@ -6,6 +6,8 @@
 
 This requirements class adds support for arithmetic operations.
 
+The negation (`neg`) is written `-a` in CartoSym-CSS and `{"op": "-", "args": [a]}` in CartoSym-JSON, the `-` with one argument. It is applied after `pow` and before the other arithmetic operators: `-a ^ 2` is `-(a ^ 2)`, as in mathematics, and `-a * 2` is `(-a) * 2`.
+
 [#img-uml-class-arithmetic]
 .Arithmetic Operators UML Diagram
 [plantuml, target=diagram-classes, format=png]
@@ -15,6 +17,7 @@ enum ArithmeticOperator
 ArithmeticOperator --|> Operator
 ArithmeticOperator : add
 ArithmeticOperator : sub
+ArithmeticOperator : neg
 ArithmeticOperator : mul
 ArithmeticOperator : div
 ArithmeticOperator : intDiv
@@ -29,6 +32,7 @@ ArithmeticOperator : pow
 | Name     | Definition       | Data type and value  | Multiplicity
 | add      | Addition         | number               | 1..1
 | sub      | Subtraction      | number               | 1..1
+| neg      | Arithmetic negation | number            | 1..1
 | mul      | Multiplication   | number               | 1..1
 | div      | Division         | number               | 1..1
 | intDiv   | Integer Division | number               | 1..1

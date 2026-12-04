@@ -1,0 +1,14 @@
+// /req/labels/line (curvesWithLine): road numbers along the roads, turned to the road but not bent with it
+Roads
+{
+   marker: null;
+   visibility: false;
+   [class = 'european' or class = 'national' or class = 'county']
+   {
+      visibility: true;
+      stroke: { color: #d0483a; width: 2 px };
+      label: { elements: [ Text { text: concatenate('Road ', number), alignment: center middle,
+                                  font: { face: 'Arial', size: 8, bold: true, color: #b8322a, outline: { size: 3, color: white } } } ],
+               placement: { minSpacing: 80, curvesWithLine: false } };
+   }
+}
