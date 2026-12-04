@@ -7,7 +7,11 @@ options { tokenVocab=CartoSymCSSLexer; }
 
 styleSheet: metadata* variableDef* stylingRuleList?;
 
-variable: AT_SIGN IDENTIFIER;
+// A unit name (px, m, mm...) is a unit only after a number (see expConstant);
+// anywhere else it is an identifier, as any other name.
+identifier: IDENTIFIER | UNIT;
+
+variable: AT_SIGN identifier;
 
 variableDef: variable EQ expression SEMI;
 
@@ -31,14 +35,14 @@ stylingRule:
    RCBR;
 
 selector:
-     IDENTIFIER
+     identifier
    | LSBR expression RSBR ;
 
 ///////////////////////////////
 // Expressions
 
 idOrConstant:
-     IDENTIFIER
+     identifier
    | expConstant;
 
 tupleElement:
@@ -53,7 +57,7 @@ expression:
      idOrConstant
    | variable   // Above tuple, so that `@x - 4` is a subtraction, as `x - 4` is
 
-   | expression DOT IDENTIFIER   // Member access
+   | expression DOT identifier   // Member access
 
    | expString
    | expCall
@@ -63,7 +67,7 @@ expression:
 
    | LPAR expression RPAR
 
-   | expression LSBR expConstant RSBR  // Indexing
+   | expression LSBR expression RSBR  // Indexing
 
    // Above the unary operator, so that in `-4 2` the sign belongs to the first element
    | tuple
@@ -92,8 +96,8 @@ betweenBound:
    | expInstance
    | variable
    | LPAR expression RPAR
-   | betweenBound DOT IDENTIFIER
-   | betweenBound LSBR expConstant RSBR
+   | betweenBound DOT identifier
+   | betweenBound LSBR expression RSBR
    | betweenBound arithmeticOperatorExp betweenBound
    | unaryArithmeticOperator betweenBound   // Below ^, as in expression
    | betweenBound arithmeticOperatorMul betweenBound
@@ -109,12 +113,12 @@ expString: CHARACTER_LITERAL;
 // Expressions: Instances
 
 expInstance:
-   IDENTIFIER?
+   identifier?
    LCBR
       propertyAssignmentInferredList?
       SEMI?
    RCBR |
-   IDENTIFIER
+   identifier
    LPAR
       propertyAssignmentInferredList?
       SEMI?
@@ -122,8 +126,8 @@ expInstance:
    ;
 
 lhValue:
-     IDENTIFIER
-   | lhValue DOT IDENTIFIER
+     identifier
+   | lhValue DOT identifier
    | lhValue LSBR expConstant RSBR ;
 
 propertyAssignment:
@@ -158,7 +162,7 @@ arrayElements:
 ///////////////////////////////
 // Expressions: Function calls
 
-expCall: IDENTIFIER LPAR arguments? RPAR ;
+expCall: identifier LPAR arguments? RPAR ;
 
 arguments:
    expression

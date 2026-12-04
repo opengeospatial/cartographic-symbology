@@ -1,7 +1,7 @@
 [[rc-cscss]]
 == Requirements Class "Cartographic Symbology Cascading Style Sheets"
 
-This requirements class defines an encoding for the Styles and Symbology Logical Model inspired from Web Cascading Style Sheets (CSS) and other CSS-like cartographic symbology encodings.
+This requirements class defines an encoding for the Cartographic Symbology Logical Model inspired from Web Cascading Style Sheets (CSS) and other CSS-like cartographic symbology encodings.
 The primary objective of this encoding is expressiveness so as to facilitate hand-edition by cartographers.
 Parsing this encoding requires a custom parser.
 
@@ -248,6 +248,10 @@ The following are equivalent example definitions where a _TextAligment_ is expec
 The following abbreviations are used, following a value, to qualify it with a unit of measure.
 These are mainly used for _UnitPoint_ coordinates, as well as with distance value such as those specified for Shape graphics e.g., the radius of a circle.
 
+An abbreviation is a unit only when it follows a number (`10 m`, `2 px`).
+Elsewhere it is an identifier like any other, so a property or a data layer can be named `m`, `mm` or `pt` without quotes.
+The CQL2-Text keywords, such as `in`, remain reserved: a property with such a name is written between double quotes.
+
 .Units of measure abbreviations
 [width="90%",options="header"]
 |===
@@ -257,7 +261,7 @@ These are mainly used for _UnitPoint_ coordinates, as well as with distance valu
 | feet         | ft            | Real-world unit (0.3048 m)
 | percent      | pc            | Relative value whose meaning depends on context e.g., Image's _hotSpot_, _scaling_.
 | points       | pt            | One point is equal to 1/72 inch (0.3528 mm).
-| em           | em            | One em is equal to the target's selected or default font point size.
+| em           | em            | One em is equal to the target's selected or default font size.
 | screenInches | inch          | Display unit (25.4 mm); see http://docs.ogc.org/DRAFTS/20-058.html#rc_display-resolution[OGC _API - Maps_ "Display Resolution" requirements class] (`mm-per-pixel`) which defaults to 0.28 mm/pixel (~90.7142857 pixels/inch).
 | screenCM     | cm            | Display unit (10 mm); see http://docs.ogc.org/DRAFTS/20-058.html#rc_display-resolution[OGC _API - Maps_ "Display Resolution" requirements class] (`mm-per-pixel`) which defaults to 0.28 mm/pixel (0.028 cm/pixel).
 | screenMM     | mm            | Display unit; see http://docs.ogc.org/DRAFTS/20-058.html#rc_display-resolution[OGC _API - Maps_ "Display Resolution" requirements class] (`mm-per-pixel`) which defaults to 0.28 mm/pixel.
