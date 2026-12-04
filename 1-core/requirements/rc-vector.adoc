@@ -218,11 +218,11 @@ include::../examples/requirements/vector-fonts.adoc[]
 [%metadata]
 identifier:: /req/vector/font-inheritance
 part:: An Encoding SHALL support defining a `font` on a MultiGraphic (such as a Marker or a Label) and on the Symbolizer.
-part:: A Renderer SHALL support taking the default value of each property of the `font` of a Text Graphic from the `font` of the Marker or Label it is in, the default value of each property of that `font` from the `font` of the Symbolizer, and the default value of each property of the Symbolizer's `font` from the default font, whose `size` is 16 px.
-part:: A Renderer SHALL support lengths in `em` in any Graphic, one em being the `size` of the font in effect there as given by this order: for a Text or a MultiGraphic, its own font; for another Graphic, the font of the MultiGraphic it is in; for a Font `size` in `em`, the font of the place next in this order.
+part:: A Renderer SHALL support font inheritance, property by property, in the Symbolizer that results from the cascade of the selected styling rules: the `font` of a Text Graphic inherits each property it does not set from the `font` of the Marker or Label it is in, that `font` from the `font` of the Symbolizer, and the Symbolizer's `font` from the default font, whose `size` is 16 px.
+part:: A Renderer SHALL support lengths in `em`, one em being the `size` of the font in effect where the length is used: for a Font `size`, the font that this Font inherits from; for another length in a Text or a MultiGraphic, its own font; in another Graphic, the font of the MultiGraphic it is in; elsewhere, such as for a Stroke `width`, the font of the Symbolizer.
 ====
 
-NOTE: Each level can set some properties of the font and leave the others to the next one: a Symbolizer can set the `face` of all the Text Graphics of its `marker` and `label`, and a MultiGraphic only change their `size`. This holds however the font is written: on a Text, `font: { size: 8 pt }` and `font.size: 8 pt` both take `face`, `bold` and `italic` from the next level. The two forms differ only in the cascade, as for any object property: `font: { size: 8 pt }` replaces a `font` that an earlier rule set on the same Text, while `font.size: 8 pt` changes only its `size`.
+NOTE: Each level can set some properties of the font and leave the others to the next one: a Symbolizer can set the `face` of all the Text Graphics of its `marker` and `label`, and a MultiGraphic only change their `size`. This holds however the font is written: on a Text, `font: { size: 8 pt }` and `font.size: 8 pt` both inherit `face`, `bold` and `italic` from the next level. The two forms differ only in the cascade, as for any object property: `font: { size: 8 pt }` replaces a `font` that an earlier rule set on the same Text, while `font.size: 8 pt` changes only its `size`.
 
 ////
 Below are the old requirements from SymCore 1.0 for the Core conformance class.
