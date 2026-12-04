@@ -45,12 +45,17 @@ idOrConstant:
      identifier
    | expConstant;
 
+tupleElement:
+     idOrConstant
+   | variable;
+
 tuple:
-     idOrConstant idOrConstant
-   | tuple idOrConstant;
+     tupleElement tupleElement
+   | tuple tupleElement;
 
 expression:
      idOrConstant
+   | variable   // Above tuple, so that `@x - 4` is a subtraction, as `x - 4` is
 
    | expression DOT identifier   // Member access
 
@@ -64,9 +69,13 @@ expression:
 
    | expression LSBR expression RSBR  // Indexing
 
+   // Above the unary operator, so that in `-4 2` the sign belongs to the first element
+   | tuple
+
    // Operations
-   | unaryArithmeticOperator expression
    | expression arithmeticOperatorExp expression
+   // Below ^, so that `-a ^ 2` is `-(a ^ 2)`, as in mathematics
+   | unaryArithmeticOperator expression
    | expression arithmeticOperatorMul expression
    | expression arithmeticOperatorAdd expression
    | expression relationalOperator expression
@@ -75,10 +84,6 @@ expression:
    | expression AND expression
    | expression OR expression
    | <assoc=right> expression QUESTION expression COLON expression
-
-   | tuple
-
-   | variable
    ;
 
 // Operands of "between": arithmetic expressions only (no and / or / comparison),
@@ -93,13 +98,14 @@ betweenBound:
    | LPAR expression RPAR
    | betweenBound DOT identifier
    | betweenBound LSBR expression RSBR
-   | unaryArithmeticOperator betweenBound
    | betweenBound arithmeticOperatorExp betweenBound
+   | unaryArithmeticOperator betweenBound   // Below ^, as in expression
    | betweenBound arithmeticOperatorMul betweenBound
    | betweenBound arithmeticOperatorAdd betweenBound
    ;
 
-expConstant: NUMERIC_LITERAL UNIT? | HEX_LITERAL;
+// A sign directly before a number is part of the constant: `-1` is the number -1, not an operation on 1.
+expConstant: (PLUS | MINUS)? NUMERIC_LITERAL UNIT? | NEGATIVE_NUMERIC_LITERAL UNIT? | HEX_LITERAL;
 
 expString: CHARACTER_LITERAL;
 
@@ -164,7 +170,7 @@ arguments:
 
 unaryLogicalOperator: NOT ;
 
-unaryArithmeticOperator: PLUS | MINUS;
+unaryArithmeticOperator: MINUS;
 
 arithmeticOperatorExp:
    POW;

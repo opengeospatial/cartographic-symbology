@@ -34,6 +34,17 @@ part:: An Encoding SHALL support defining a `sub` operation expression taking tw
 part:: A Renderer SHALL support evaluating a `sub` operation expression as the first operand minus the second operand.
 ====
 
+[[req-arithmetic-neg]]
+===== Arithmetic `neg` operator
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/arithmetic/neg
+part:: An Encoding SHALL support defining a `neg` operation expression taking one numeric operand.
+part:: A Renderer SHALL support evaluating a `neg` operation expression as its operand with the sign changed.
+====
+
 [[req-arithmetic-mul]]
 ===== Arithmetic `mul` operator
 
