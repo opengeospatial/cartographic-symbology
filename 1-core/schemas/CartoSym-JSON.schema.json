@@ -567,7 +567,9 @@
              "alter": { "type": "boolean" },
              "priority": { "$ref": "#/$defs/numericExpression" },
              "minSpacing": { "$ref": "#/$defs/numericExpression" },
-             "maxSpacing": { "$ref": "#/$defs/numericExpression" }
+             "maxSpacing": { "$ref": "#/$defs/numericExpression" },
+             "curvesWithLine": { "$ref": "#/$defs/boolExpression" },
+             "alternate": { "$ref": "#/$defs/boolExpression" }
           }
        }
     },

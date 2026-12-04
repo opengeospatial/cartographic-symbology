@@ -342,6 +342,10 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
 | Text (inside Label)          | `<Label>` inside `<TextSymbolizer>`
 | Label                        | `<Label>` inside `<TextSymbolizer>` (no support for image or shape labels in SLD 1.0.0)
 | LabelPlacement               | `<LabelPlacement>`
+| Label on a line geometry (`/req/labels/line`) | `<LinePlacement>` inside `<LabelPlacement>` inside `<TextSymbolizer>`, with `<IsAligned>true</IsAligned>` for SE 1.1.0; `<LinePlacement>` for SLD 1.0.0, which has no element for following the line
+| LabelPlacement minSpacing on a line geometry | `<IsRepeated>true</IsRepeated>` and `<Gap>` inside `<LinePlacement>` for SE 1.1.0 (SE's `Gap` is the distance between two labels, as `minSpacing` measured between the labels' bounds is); N/A for SLD 1.0.0
+| LabelPlacement curvesWithLine | N/A
+| LabelPlacement alternate     | N/A
 | ImageOutline                 | N/A
 | Font                         | `<Font>` with `<SvgParameter name="font-family">`, `<SvgParameter name="font-size">` (in pixels, as a Font `size` without a unit), `<SvgParameter name="font-style">`, `<SvgParameter name="font-weight">`
 | FontOutline                  | `<Halo>`
