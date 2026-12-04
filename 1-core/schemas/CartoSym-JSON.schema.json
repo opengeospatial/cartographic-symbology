@@ -1459,11 +1459,15 @@
         "args": {
           "$ref": "#/$defs/arithmeticOperands"
         }
-      }
+      },
+      "$comment": "A - with one argument is a negation; every other arithmetic operator takes two arguments.",
+      "if": { "properties": { "op": { "const": "-" } } },
+      "then": { "properties": { "args": { "minItems": 1 } } },
+      "else": { "properties": { "args": { "minItems": 2 } } }
     },
     "arithmeticOperands": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 1,
       "maxItems": 2,
       "items": { "$ref": "#/$defs/numericExpression" }
     },

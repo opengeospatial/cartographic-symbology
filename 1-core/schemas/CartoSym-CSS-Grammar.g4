@@ -69,8 +69,9 @@ expression:
    | tuple
 
    // Operations
-   | unaryArithmeticOperator expression
    | expression arithmeticOperatorExp expression
+   // Below ^, so that `-a ^ 2` is `-(a ^ 2)`, as in mathematics
+   | unaryArithmeticOperator expression
    | expression arithmeticOperatorMul expression
    | expression arithmeticOperatorAdd expression
    | expression relationalOperator expression
@@ -93,8 +94,8 @@ betweenBound:
    | LPAR expression RPAR
    | betweenBound DOT IDENTIFIER
    | betweenBound LSBR expConstant RSBR
-   | unaryArithmeticOperator betweenBound
    | betweenBound arithmeticOperatorExp betweenBound
+   | unaryArithmeticOperator betweenBound   // Below ^, as in expression
    | betweenBound arithmeticOperatorMul betweenBound
    | betweenBound arithmeticOperatorAdd betweenBound
    ;

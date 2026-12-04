@@ -730,7 +730,8 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | **ArithmeticOperator**       |
 | add                          | `<ogc:Add>`
 | sub                          | `<ogc:Sub>`
-| mul                          | `<ogc:Mul>`
+| neg                          | `<ogc:Sub>` with `<ogc:Literal>0</ogc:Literal>` as the first operand
+| mul                         | `<ogc:Mul>`
 | div                          | `<ogc:Div>`
 | intDiv                       | `<ogc:Function>`
 | mod                          | `<ogc:Function>`
