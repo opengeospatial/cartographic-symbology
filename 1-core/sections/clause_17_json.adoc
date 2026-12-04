@@ -68,6 +68,32 @@ include::../examples/2-vector-polygon.cs.json[]
 
 The following JSON Schema describes the encoding.
 
+The schema accepts any System Identifier of identifier form in a `sysId`, and checks it against the identifiers it knows (`$defs/knownSysId`): those of this Part, and vendor identifiers written `vendor.<vendor name>.<identifier>`, so that a misspelled identifier is rejected. The root of the schema combines `$defs/openStyle`, the structure of a style, with `$defs/checkSysIds`, which checks every `sysId` of the style against `knownSysId`. A later Part or an extension lists its own identifiers in its own `knownSysId`. A schema that combines this Part with others uses `openStyle` and its own check of every `sysId` against `anyOf` the `knownSysId` of each Part it uses. For example, with a Part 4 schema:
+
+[source,json,options="unnumbered"]
+----
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    { "$ref": "<Part 1 schema>#/$defs/openStyle" },
+    { "$ref": "#/$defs/checkSysIds" }
+  ],
+  "$defs": {
+    "knownSysId": {
+      "anyOf": [
+        { "$ref": "<Part 1 schema>#/$defs/knownSysId" },
+        { "$ref": "<Part 4 schema>#/$defs/knownSysId" }
+      ]
+    },
+    "checkSysIds": {
+      "properties": { "sysId": { "$ref": "#/$defs/knownSysId" } },
+      "additionalProperties": { "$ref": "#/$defs/checkSysIds" },
+      "items": { "$ref": "#/$defs/checkSysIds" }
+    }
+  }
+}
+----
+
 [source,json,options="unnumbered"]
 ----
 include::../schemas/CartoSym-JSON.schema.json[]

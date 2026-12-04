@@ -1000,7 +1000,7 @@
       ]
     },
     "knownSysId": {
-      "$comment": "The System Identifiers defined by this Part. A later Part lists its own and checks a sysId against anyOf of its list and this one.",
+      "$comment": "The System Identifiers defined by this Part. A later Part or an extension lists its own in its knownSysId; a schema combining Parts checks a sysId against anyOf the knownSysId of each Part it uses (see the JSON Schema section of the JSON encoding clause).",
       "type": "string",
       "anyOf": [
                { "pattern": "^(capabilities\\.)?vendor\\.[^.]+\\..+$" },
@@ -1056,6 +1056,7 @@
                "viz.timeOfDay.minutes",
                "viz.timeOfDay.seconds",
                "capabilities",
+               "vendor",
                "capabilities.vector",
                "capabilities.coverage",
                "capabilities.labels",
@@ -1080,7 +1081,7 @@
              ]
     },
     "checkSysIds": {
-      "$comment": "Walks a style and checks every sysId against knownSysId. Part 1 uses it in the root; a Part that extends the identifiers references openStyle and defines its own checkSysIds.",
+      "$comment": "Walks a style and checks every sysId against knownSysId. Part 1 uses it in the root; a schema combining Parts references openStyle and defines its own checkSysIds against its own knownSysId.",
       "properties": { "sysId": { "$ref": "#/$defs/knownSysId" } },
       "additionalProperties": { "$ref": "#/$defs/checkSysIds" },
       "items": { "$ref": "#/$defs/checkSysIds" }
