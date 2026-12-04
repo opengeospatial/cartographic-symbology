@@ -558,7 +558,7 @@ The following grammar for ANTLR4 can be used to generate a parser for the encodi
 
 [source,options="unnumbered"]
 ----
-include::../schemas/CartoSymCSSGrammar.g4[]
+include::../schemas/CartoSymCSSParser.g4[]
 ----
 
 include::../requirements/rc-cscss.adoc[]

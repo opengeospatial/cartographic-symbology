@@ -1,4 +1,4 @@
-parser grammar CartoSymCSSGrammar;
+parser grammar CartoSymCSSParser;
 options { tokenVocab=CartoSymCSSLexer; }
 
 ///////////////////////////////
