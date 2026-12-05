@@ -83,10 +83,8 @@ NOTE: The method of portraying cells on the map is not prescribed: a coverage ca
 ====
 [%metadata]
 identifier:: /req/coverage/color-map
-part:: An Encoding SHALL support defining a `colorMap` Symbolizer property as an array of `value` (number) and `color` (Color) pairs which can be tagged with a `name`.
-part:: A Renderer SHALL support portraying each coverage cell with the color mapped from its `singleChannel` value by the `colorMap`, using the color of an entry for a value equal to that entry's `value`, interpolating between the colors of the two closest entries for other values within the range of the map, and using the color of the first or last entry for values outside the range of the map.
-part:: An Encoding SHALL support two consecutive entries of a `colorMap` with the same `value`, marking a break; no more than two entries SHALL have the same `value`.
-part:: A Renderer SHALL support a break in a `colorMap`: values below the break are interpolated towards the color of the first of the two entries, and the value of the break and the values above it start from the color of the second.
+part:: An Encoding SHALL support defining a `colorMap` Symbolizer property as an array of `value` (number) and `color` (Color) pairs which can be tagged with a `name`, where two consecutive entries (but not more) can have the same `value`, marking a break.
+part:: A Renderer SHALL support portraying each coverage cell with the color mapped from its `singleChannel` value by the `colorMap`, using the color of an entry for a value equal to that entry's `value` (of the second entry at a break), interpolating between the colors of the two closest entries for other values within the range of the map, and using the color of the first or last entry for values outside the range of the map.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -102,10 +100,8 @@ include::../examples/requirements/coverage-color-map.adoc[]
 ====
 [%metadata]
 identifier:: /req/coverage/opacity-map
-part:: An Encoding SHALL support defining a `opacityMap` Symbolizer property as an array of `value` (number) and `opacity` (number) pairs which can be tagged with a `name`.
-part:: A Renderer SHALL support portraying each coverage cell with the opacity mapped from its `singleChannel` value by the `opacityMap`, using the opacity of an entry for a value equal to that entry's `value`, interpolating between the opacities of the two closest entries for other values within the range of the map, and using the opacity of the first or last entry for values outside the range of the map.
-part:: An Encoding SHALL support two consecutive entries of an `opacityMap` with the same `value`, marking a break; no more than two entries SHALL have the same `value`.
-part:: A Renderer SHALL support a break in an `opacityMap`: values below the break are interpolated towards the opacity of the first of the two entries, and the value of the break and the values above it start from the opacity of the second.
+part:: An Encoding SHALL support defining a `opacityMap` Symbolizer property as an array of `value` (number) and `opacity` (number) pairs which can be tagged with a `name`, where two consecutive entries (but not more) can have the same `value`, marking a break.
+part:: A Renderer SHALL support portraying each coverage cell with the opacity mapped from its `singleChannel` value by the `opacityMap`, using the opacity of an entry for a value equal to that entry's `value` (of the second entry at a break), interpolating between the opacities of the two closest entries for other values within the range of the map, and using the opacity of the first or last entry for values outside the range of the map.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
