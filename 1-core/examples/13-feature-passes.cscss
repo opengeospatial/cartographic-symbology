@@ -3,20 +3,23 @@
           '(0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes three zOrder values: '
           'the white line of the railway bridges in feature pass -1, the railways, then the roads.'
 
+// Roads in tunnels are faded
 Transport
 {
    visibility: false;
    marker: null;
+   opacity: tunnel = true ? 0.4 : 1;
    zOrder: 3 * z_order + 2;
 
-   [class = 'municipal' or class = 'private']  { visibility: true; stroke: { color: #ffffff; width: 2.5 px; casing: { color: #a69269; width: 0.75 px; cap: butt } }; }
-   [class = 'county']                          { visibility: true; stroke: { color: #ff9999; width: 4 px;   casing: { color: #ff0000; width: 0.5 px; cap: butt } }; }
-   [class = 'european' or class = 'national']  { visibility: true; stroke: { color: #ff6666; width: 6 px;   casing: { color: #990000; width: 1 px; cap: butt } }; }
+   [class = 'municipal' or class = 'private']  { visibility: true; stroke: { color: #ffffff; width: 3 px;   casing: { color: #b3a998; width: 0.75 px; cap: butt } }; }
+   [class = 'county']                          { visibility: true; stroke: { color: #fde7a0; width: 4.5 px; casing: { color: #c49a3c; width: 0.75 px; cap: butt } }; }
+   [class = 'national']                        { visibility: true; stroke: { color: #f9bf63; width: 6.5 px; casing: { color: #b8742a; width: 0.75 px; cap: butt } }; }
+   [class = 'european']                        { visibility: true; stroke: { color: #f08a5d; width: 7.5 px; casing: { color: #a8452a; width: 0.75 px; cap: butt } }; }
    [class = 'railway']
    {
       visibility: true;
       zOrder: 3 * z_order + 1;
-      stroke: { color: #ffffff; width: 1.5 px; dashPattern: [ 5 px, 5 px ]; cap: butt; casing: { color: #333333; width: 0.75 px } };
+      stroke: { color: #ffffff; width: 1.5 px; dashPattern: [ 5 px, 5 px ]; cap: butt; casing: { color: #3d4450; width: 0.75 px } };
    }
 
    // Below the railway, so that the railway's casing is drawn on the white line, not beneath it
@@ -24,6 +27,6 @@ Transport
    {
       visibility: true;
       zOrder: 3 * z_order;
-      stroke: { color: #ffffff; width: 6 px; cap: butt; casing: { color: #333333; width: 1 px } };
+      stroke: { color: #ffffff; width: 6 px; cap: butt; casing: { color: #3d4450; width: 1 px } };
    }
 }

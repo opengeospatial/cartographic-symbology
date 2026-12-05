@@ -3,18 +3,21 @@
           'the outer lines, the white of the railway bridges, the railway, then the inner lines. '
           'z_order is 0 in a tunnel, 1 on the ground and 2 on a bridge.'
 
-// Nothing is drawn unless a pass selects it
+// Nothing is drawn unless a pass selects it; roads in tunnels are faded
 Transport
 {
    visibility: false;
    marker: null;
+   opacity: tunnel = true ? 0.4 : 1;
 
+   // Within a pass, larger roads are drawn over smaller ones (zOrder)
    [viz.pass = 4 * z_order + 0]
    {
-      [class = 'railway' and bridge = true]       { visibility: true; stroke: { color: #333333; width: 8 px; cap: butt }; }
-      [class = 'municipal' or class = 'private']  { visibility: true; stroke: { color: #a69269; width: 4 px; cap: butt }; }
-      [class = 'county']                          { visibility: true; stroke: { color: #ff0000; width: 5 px; cap: butt }; }
-      [class = 'european' or class = 'national']  { visibility: true; stroke: { color: #990000; width: 8 px; cap: butt }; }
+      [class = 'railway' and bridge = true]       { visibility: true; stroke: { color: #3d4450; width: 8 px; cap: butt }; }
+      [class = 'municipal' or class = 'private']  { visibility: true; zOrder: 1; stroke: { color: #b3a998; width: 4.5 px; cap: butt }; }
+      [class = 'county']                          { visibility: true; zOrder: 2; stroke: { color: #c49a3c; width: 6 px; cap: butt }; }
+      [class = 'national']                        { visibility: true; zOrder: 3; stroke: { color: #b8742a; width: 8 px; cap: butt }; }
+      [class = 'european']                        { visibility: true; zOrder: 4; stroke: { color: #a8452a; width: 9 px; cap: butt }; }
    }
 
    [viz.pass = 4 * z_order + 1]
@@ -24,14 +27,15 @@ Transport
 
    [viz.pass = 4 * z_order + 2]
    {
-      [class = 'railway']                         { visibility: true; stroke: { color: #333333; width: 3 px; cap: butt }; }
+      [class = 'railway']                         { visibility: true; stroke: { color: #3d4450; width: 3 px; cap: butt }; }
    }
 
    [viz.pass = 4 * z_order + 3]
    {
       [class = 'railway']                         { visibility: true; stroke: { color: #ffffff; width: 1.5 px; dashPattern: [ 5 px, 5 px ]; cap: butt }; }
-      [class = 'municipal' or class = 'private']  { visibility: true; stroke: { color: #ffffff; width: 2.5 px }; }
-      [class = 'county']                          { visibility: true; stroke: { color: #ff9999; width: 4 px }; }
-      [class = 'european' or class = 'national']  { visibility: true; stroke: { color: #ff6666; width: 6 px }; }
+      [class = 'municipal' or class = 'private']  { visibility: true; zOrder: 1; stroke: { color: #ffffff; width: 3 px }; }
+      [class = 'county']                          { visibility: true; zOrder: 2; stroke: { color: #fde7a0; width: 4.5 px }; }
+      [class = 'national']                        { visibility: true; zOrder: 3; stroke: { color: #f9bf63; width: 6.5 px }; }
+      [class = 'european']                        { visibility: true; zOrder: 4; stroke: { color: #f08a5d; width: 7.5 px }; }
    }
 }
