@@ -599,9 +599,17 @@
              "alter": { "type": "boolean" },
              "color": { "$ref": "#/$defs/color" },
              "opacity": { "$ref": "#/$defs/zeroToOne" },
-             "width": { "$ref": "#/$defs/unitValue" }
+             "width": { "$ref": "#/$defs/unitValue" },
+             "cap": { "$ref": "#/$defs/strokeCap" }
           }
        }
+    },
+    "strokeCap":
+    {
+       "oneOf": [
+         { "$ref": "#/$defs/idOrFnExpression" },
+         { "type": "string", "enum": [ "butt", "round", "square" ] }
+       ]
     },
     "angle":
     {

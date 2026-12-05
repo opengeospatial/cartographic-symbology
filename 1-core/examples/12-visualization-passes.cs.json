@@ -1,0 +1,519 @@
+{
+  "metadata": {
+    "title": "Roads and railways in visualization passes",
+    "abstract": "Roads and railways at Oslo S and Kværner, Oslo, drawn in four visualization passes per z_order level: the outer lines, the white of the railway bridges, the railway, then the inner lines. z_order is 0 in a tunnel, 1 on the ground and 2 on a bridge."
+  },
+  "stylingRules": [
+    {
+      "$comment": "Nothing is drawn unless a pass selects it; roads in tunnels are faded",
+      "selector": {
+        "op": "=",
+        "args": [
+          {
+            "sysId": "dataLayer.id"
+          },
+          "Transport"
+        ]
+      },
+      "symbolizer": {
+        "visibility": false,
+        "opacity": {
+          "op": "?:",
+          "args": [
+            {
+              "op": "=",
+              "args": [
+                {
+                  "property": "tunnel"
+                },
+                true
+              ]
+            },
+            0.4,
+            1
+          ]
+        },
+        "marker": null
+      },
+      "nestedRules": [
+        {
+          "$comment": "Within a pass, larger roads are drawn over smaller ones (zOrder)",
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "sysId": "viz.pass"
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "op": "*",
+                    "args": [
+                      4,
+                      {
+                        "property": "z_order"
+                      }
+                    ]
+                  },
+                  0
+                ]
+              }
+            ]
+          },
+          "nestedRules": [
+            {
+              "selector": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "railway"
+                    ]
+                  },
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "bridge"
+                      },
+                      true
+                    ]
+                  }
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "stroke": {
+                  "color": [
+                    61,
+                    68,
+                    80
+                  ],
+                  "width": {
+                    "px": 8.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "municipal"
+                    ]
+                  },
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "private"
+                    ]
+                  }
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 1,
+                "stroke": {
+                  "color": [
+                    179,
+                    169,
+                    152
+                  ],
+                  "width": {
+                    "px": 4.5
+                  },
+                  "cap": "butt"
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "county"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 2,
+                "stroke": {
+                  "color": [
+                    196,
+                    154,
+                    60
+                  ],
+                  "width": {
+                    "px": 6.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "national"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 3,
+                "stroke": {
+                  "color": [
+                    184,
+                    116,
+                    42
+                  ],
+                  "width": {
+                    "px": 8.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "european"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 4,
+                "stroke": {
+                  "color": [
+                    168,
+                    69,
+                    42
+                  ],
+                  "width": {
+                    "px": 9.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "sysId": "viz.pass"
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "op": "*",
+                    "args": [
+                      4,
+                      {
+                        "property": "z_order"
+                      }
+                    ]
+                  },
+                  1
+                ]
+              }
+            ]
+          },
+          "nestedRules": [
+            {
+              "selector": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "railway"
+                    ]
+                  },
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "bridge"
+                      },
+                      true
+                    ]
+                  }
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "stroke": {
+                  "color": [
+                    255,
+                    255,
+                    255
+                  ],
+                  "width": {
+                    "px": 6.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "sysId": "viz.pass"
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "op": "*",
+                    "args": [
+                      4,
+                      {
+                        "property": "z_order"
+                      }
+                    ]
+                  },
+                  2
+                ]
+              }
+            ]
+          },
+          "nestedRules": [
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "railway"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "stroke": {
+                  "color": [
+                    61,
+                    68,
+                    80
+                  ],
+                  "width": {
+                    "px": 3.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "sysId": "viz.pass"
+              },
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "op": "*",
+                    "args": [
+                      4,
+                      {
+                        "property": "z_order"
+                      }
+                    ]
+                  },
+                  3
+                ]
+              }
+            ]
+          },
+          "nestedRules": [
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "railway"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "stroke": {
+                  "color": [
+                    255,
+                    255,
+                    255
+                  ],
+                  "width": {
+                    "px": 1.5
+                  },
+                  "dashPattern": [
+                    {
+                      "px": 5.0
+                    },
+                    {
+                      "px": 5.0
+                    }
+                  ],
+                  "cap": "butt"
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "or",
+                "args": [
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "municipal"
+                    ]
+                  },
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "private"
+                    ]
+                  }
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 1,
+                "stroke": {
+                  "color": [
+                    255,
+                    255,
+                    255
+                  ],
+                  "width": {
+                    "px": 3.0
+                  }
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "county"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 2,
+                "stroke": {
+                  "color": [
+                    253,
+                    231,
+                    160
+                  ],
+                  "width": {
+                    "px": 4.5
+                  }
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "national"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 3,
+                "stroke": {
+                  "color": [
+                    249,
+                    191,
+                    99
+                  ],
+                  "width": {
+                    "px": 6.5
+                  }
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "european"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 4,
+                "stroke": {
+                  "color": [
+                    240,
+                    138,
+                    93
+                  ],
+                  "width": {
+                    "px": 7.5
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -200,6 +200,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
 | Stroke opacity              | `<SvgParameter name="stroke-opacity">` for SE 1.1.0, `<CssParameter name="stroke-opacity">` for SLD 1.0.0
 | Stroke color                | `<SvgParameter name="stroke">` for SE 1.1.0, `<CssParameter name="stroke">` for SLD 1.0.0
 | Stroke width                | `<SvgParameter name="stroke-width">` for SE 1.1.0, `<CssParameter name="stroke-width">` for SLD 1.0.0
+| Stroke cap                  | `<SvgParameter name="stroke-linecap">` for SE 1.1.0, `<CssParameter name="stroke-linecap">` for SLD 1.0.0 (whose default is `butt`, so a stroke without `cap` maps to `round`)
 | Fill                        | `<Fill>`
 | Fill opacity                | `<SvgParameter name="fill-opacity">` for SE 1.1.0, `<CssParameter name="fill-opacity">` for SLD 1.0.0
 | Fill color                  | `<SvgParameter name="fill">` for SE 1.1.0, `<CssParameter name="fill">` for SLD 1.0.0
