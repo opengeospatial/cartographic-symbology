@@ -5,7 +5,7 @@
   },
   "stylingRules": [
     {
-      "$comment": "Nothing is drawn unless a pass selects it",
+      "$comment": "Nothing is drawn unless a pass selects it; roads in tunnels are faded",
       "selector": {
         "op": "=",
         "args": [
@@ -17,10 +17,27 @@
       },
       "symbolizer": {
         "visibility": false,
+        "opacity": {
+          "op": "?:",
+          "args": [
+            {
+              "op": "=",
+              "args": [
+                {
+                  "property": "tunnel"
+                },
+                true
+              ]
+            },
+            0.4,
+            1
+          ]
+        },
         "marker": null
       },
       "nestedRules": [
         {
+          "$comment": "Within a pass, larger roads are drawn over smaller ones (zOrder)",
           "selector": {
             "op": "=",
             "args": [
@@ -73,9 +90,9 @@
                 "visibility": true,
                 "stroke": {
                   "color": [
-                    51,
-                    51,
-                    51
+                    61,
+                    68,
+                    80
                   ],
                   "width": {
                     "px": 8.0
@@ -110,14 +127,15 @@
               },
               "symbolizer": {
                 "visibility": true,
+                "zOrder": 1,
                 "stroke": {
                   "color": [
-                    166,
-                    146,
-                    105
+                    179,
+                    169,
+                    152
                   ],
                   "width": {
-                    "px": 4.0
+                    "px": 4.5
                   },
                   "cap": "butt"
                 }
@@ -135,14 +153,15 @@
               },
               "symbolizer": {
                 "visibility": true,
+                "zOrder": 2,
                 "stroke": {
                   "color": [
-                    255,
-                    0,
-                    0
+                    196,
+                    154,
+                    60
                   ],
                   "width": {
-                    "px": 5.0
+                    "px": 6.0
                   },
                   "cap": "butt"
                 }
@@ -150,38 +169,51 @@
             },
             {
               "selector": {
-                "op": "or",
+                "op": "=",
                 "args": [
                   {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "european"
-                    ]
+                    "property": "class"
                   },
-                  {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "national"
-                    ]
-                  }
+                  "national"
                 ]
               },
               "symbolizer": {
                 "visibility": true,
+                "zOrder": 3,
                 "stroke": {
                   "color": [
-                    153,
-                    0,
-                    0
+                    184,
+                    116,
+                    42
                   ],
                   "width": {
                     "px": 8.0
+                  },
+                  "cap": "butt"
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "european"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 4,
+                "stroke": {
+                  "color": [
+                    168,
+                    69,
+                    42
+                  ],
+                  "width": {
+                    "px": 9.0
                   },
                   "cap": "butt"
                 }
@@ -294,9 +326,9 @@
                 "visibility": true,
                 "stroke": {
                   "color": [
-                    51,
-                    51,
-                    51
+                    61,
+                    68,
+                    80
                   ],
                   "width": {
                     "px": 3.0
@@ -391,6 +423,7 @@
               },
               "symbolizer": {
                 "visibility": true,
+                "zOrder": 1,
                 "stroke": {
                   "color": [
                     255,
@@ -398,7 +431,7 @@
                     255
                   ],
                   "width": {
-                    "px": 2.5
+                    "px": 3.0
                   }
                 }
               }
@@ -415,52 +448,65 @@
               },
               "symbolizer": {
                 "visibility": true,
+                "zOrder": 2,
                 "stroke": {
                   "color": [
-                    255,
-                    153,
-                    153
+                    253,
+                    231,
+                    160
                   ],
                   "width": {
-                    "px": 4.0
+                    "px": 4.5
                   }
                 }
               }
             },
             {
               "selector": {
-                "op": "or",
+                "op": "=",
                 "args": [
                   {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "european"
-                    ]
+                    "property": "class"
                   },
-                  {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "national"
-                    ]
-                  }
+                  "national"
                 ]
               },
               "symbolizer": {
                 "visibility": true,
+                "zOrder": 3,
                 "stroke": {
                   "color": [
-                    255,
-                    102,
-                    102
+                    249,
+                    191,
+                    99
                   ],
                   "width": {
-                    "px": 6.0
+                    "px": 6.5
+                  }
+                }
+              }
+            },
+            {
+              "selector": {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "european"
+                ]
+              },
+              "symbolizer": {
+                "visibility": true,
+                "zOrder": 4,
+                "stroke": {
+                  "color": [
+                    240,
+                    138,
+                    93
+                  ],
+                  "width": {
+                    "px": 7.5
                   }
                 }
               }
