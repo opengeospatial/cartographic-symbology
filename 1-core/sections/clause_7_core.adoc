@@ -11,7 +11,11 @@ subject:: Style encodings and Renderers
 ====
 
 === Overview
-The requirements described in this section define the symbology core requirement class. The following UML diagram (<<img-uml-class-core>>) shows the fundamental concepts of the Symbology Conceptual and Logical Model:
+The requirements described in this section define the symbology core requirement class.
+
+The names used in this Standard for classes, properties, System Identifiers and enumeration values are those of CartoSym-CSS and CartoSym-JSON. Another encoding conforming to the conceptual model may name them differently, as long as the information can be stored and retrieved without loss, so that a transcoder can convert between encodings.
+
+The following UML diagram (<<img-uml-class-core>>) shows the fundamental concepts of the Symbology Conceptual and Logical Model:
 
 [#img-uml-class-core]
 .Symbology Core Classes UML Diagram
@@ -205,7 +209,7 @@ include::../examples/requirements/core-nested.adoc[]
 ====
 
 NOTE: A nested rule without a `selector` is the same as setting its Symbolizer properties directly in the parent rule (as if its curly brackets were removed), and several of them override one another, as do top-level rules with the same selector.
-Stacked drawing layers (e.g., a casing under a stroke, parallel strokes) are therefore not expressed with nested rules without a `selector`, but with the `casing` property of a stroke, or with the `feature.pass` and `visualization.pass` system identifiers (see <<rc-vector, Basic Vector Styling>> and the visualization rendering passes below).
+Stacked drawing layers (e.g., a casing under a stroke, parallel strokes) are therefore not expressed with nested rules without a `selector`, but with the `casing` property of a stroke, or with the `pass` property of the `feature` and `viz` System Identifiers (see <<rendering-order>>).
 
 .CartoSym-CSS example: nested rules without a selector override one another, while `feature.pass` draws both layers
 [source]
@@ -437,12 +441,9 @@ part:: A Renderer SHALL support resolving Parameter Values to the data type expe
 include::../examples/requirements/core-parameters.adoc[]
 ====
 
-==== Identifier Expressions
+==== Properties / Fields Identifiers
 
 An Identifier Expression is represented by a textual property that gets resolved at runtime.
-
-===== Properties / Fields Identifiers
-
 Typical example of identifier expressions include feature properties (e.g., `population`) and coverage range values (e.g., a particular imagery band `B8`).
 
 [[req-core-expressions-field-identifiers]]
@@ -460,28 +461,20 @@ part:: A Renderer SHALL support resolving an Identifier Expression to the value 
 include::../examples/requirements/core-expressions-field-identifiers.adoc[]
 ====
 
-===== System Identifiers
+==== System Identifiers
 
 [#img-uml-class-systemIDs]
 .System Identifiers UML Diagram
 [plantuml, target=diagram-classes, format=png]
 ....
 @startuml
-enum SystemIdentifierExpression
+class SystemIdentifierExpression
 SystemIdentifierExpression --|> IdentifierExpression
-SystemIdentifierExpression : visualization
-SystemIdentifierExpression : visualization.scaleDenominator
-SystemIdentifierExpression : visualization.dateTime
-SystemIdentifierExpression : visualization.date
-SystemIdentifierExpression : visualization.timeOfDay
-SystemIdentifierExpression : visualization.pass
-SystemIdentifierExpression : dataLayer
-SystemIdentifierExpression : dataLayer.identifier
-SystemIdentifierExpression : dataLayer.type
-SystemIdentifierExpression --> Visualization
-SystemIdentifierExpression --> DataLayer
+SystemIdentifierExpression --> Visualization : viz
+SystemIdentifierExpression --> DataLayer : dataLayer
+SystemIdentifierExpression --> Capabilities : capabilities
 
-Visualization : scaleDenominator: number
+Visualization : sd: number
 Visualization : pass: integer
 Visualization *-- TimeInstant : dateTime
 Visualization *-- TimeInterval : timeInterval
@@ -533,91 +526,30 @@ Month : december
 One specific type of identifier expressions use System Identifiers.
 A System Identifier refers to an internal state of the system, or a particular aspect of the data being portrayed.
 
-The following System Identifiers are defined by this conformance class:
+This requirements class defines three System Identifiers, each referring to an object: `viz`, the Visualization being rendered; `dataLayer`, the DataLayer being portrayed; and `capabilities`, the Capabilities of the Renderer. The properties of these objects are accessed with a dot, for example `viz.sd` or `dataLayer.id` in CartoSym-CSS and CartoSym-JSON. The subsections below describe each of them, with a table of the properties of its class.
 
-A capability System Identifier declares available capabilities of the rendering engine.
-
-[#img-uml-class-system-identifier-capabilities]
-.Capability System Identifiers UML Diagram
-[plantuml, target=diagram-classes, format=png]
-....
-@startuml
-Class Capabilities
-Capabilities   : vector: boolean
-Capabilities   : coverage: boolean
-Capabilities   : labels: boolean
-Capabilities   : hillshading: boolean
-Capabilities   : fontoutlines: boolean
-Capabilities   : hatches: boolean
-Capabilities   : stipples: boolean
-Capabilities   : dashes: boolean
-Capabilities   : casing: boolean
-Capabilities   : parametervalues: boolean
-Capabilities   : functions: boolean
-Capabilities   : math: boolean
-Capabilities   : arrayrelations: boolean
-Capabilities   : textmanipulation: boolean
-Capabilities   : arithmetic: boolean
-Capabilities   : textrelation: boolean
-Capabilities   : righthand: boolean
-Capabilities   : conditional: boolean
-Capabilities   : variables: boolean
-Capabilities   : vendor: VendorCapabilities
-@enduml
-....
-
-.System Identifier capabilities
-[width="90%",options="header"]
-|===
-| Name                                          | Definition                                                      | Data type and value
-| capabilities                                  | Supported capabilities of the rendering engine                  | Capabilities
-| capabilities.vector                           | Support for <<rc-vector,Basic Vector Features Styling>>         | boolean (true if supported, false otherwise)
-| capabilities.coverage                         | Support for <<rc-coverage,Basic Coverage Styling>>              | boolean (true if supported, false otherwise)
-| capabilities.labels                           | Support for <<rc-labels,Basic Labeling>>                        | boolean (true if supported, false otherwise)
-| capabilities.hillshading                      | Support for <<rc-hill-shading,Hill Shading>>                     | boolean (true if supported, false otherwise)
-| capabilities.fontoutlines                     | Support for <<rc-font-outlines,Font Outlines>>                   | boolean (true if supported, false otherwise)
-| capabilities.hatches                          | Support for <<rc-hatches,Hatch Fills>>                          | boolean (true if supported, false otherwise)
-| capabilities.stipples                         | Support for <<rc-stipples, Stipple Fills>>                      | boolean (true if supported, false otherwise)
-| capabilities.dashes                           | Support for <<rc-dashes,Dashed Strokes>>                        | boolean (true if supported, false otherwise)
-| capabilities.casing                           | Support for <<rc-casing,Casing and Centerline>>                 | boolean (true if supported, false otherwise)
-| capabilities.parametervalues                  | Support for <<rc-parameter-values,Parameter Values>>             | boolean (true if supported, false otherwise)
-| capabilities.functions                        | Support for <<rc-functions,Function Expressions>>               | boolean (true if supported, false otherwise)
-| capabilities.math                             | Support for <<rc-math,Math Functions>>                          | boolean (true if supported, false otherwise)
-| capabilities.arrayrelations                   | Support for <<rc-array-relations,Array Relation Functions>>      | boolean (true if supported, false otherwise)
-| capabilities.textmanipulation                 | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
-| capabilities.arithmetic                       | Support for <<rc-arithmetic,Arithmetic Operators>>              | boolean (true if supported, false otherwise)
-| capabilities.textrelation                     | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
-| capabilities.righthand                        | Support for <<rc-right-hand,Any right-hand operands>>            | boolean (true if supported, false otherwise)
-| capabilities.conditional                      | Support for <<rc-conditional,Conditional Expressions>>          | boolean (true if supported, false otherwise)
-| capabilities.variables                        | Support for <<rc-variables,Variables>>                          | boolean (true if supported, false otherwise)
-| capabilities.vendor.<vendorName>.<capability> | Support for a capability defined by a vendor extension          | boolean (true if supported, false otherwise)
-|===
-
-.CSCSS Example showcasing the use of a capability System Identifier with a fallback Styling Rule
+[[req-core-expressions-system-identifiers]]
+[requirement]
 ====
-[source,cscss]
-----
-{
-   stroke: { color: gray, width: 1, opacity: 0.5 }; // Thinner translucent gray stroke fallback if we don't have dashes
-   [capabilities.dashes]
-   {
-      stroke: { color: black, width: 2, dashPattern: [ 2,1 ], opacity: 1 };
-   }
-}
-----
+[%metadata]
+identifier:: /req/core/expressions-system-identifiers
+part:: An Encoding SHALL support defining System Identifier Expressions referring to the System Identifiers defined in this requirements class, including the `capabilities` System Identifiers.
+part:: A Renderer SHALL support resolving System Identifier Expressions to the corresponding state of the system, with each `capabilities` System Identifier resolving to true if and only if the Renderer supports the corresponding requirements class.
 ====
 
-.Visualization System Identifiers
-[width="90%",options="header"]
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/core/expressions-system-identifiers`, in CartoSym-CSS
+====
+include::../examples/requirements/core-expressions-system-identifiers.adoc[]
+====
+
+===== Visualization scale denominator
+
+.Visualization scale denominator
+[cols="3,4,3",width="90%",options="header"]
 |===
-| Name                             | Definition                              | Data type and value
-| visualization                    | Current visualization state             | Visualization
-| visualization.scaleDenominator   | Current visualization scale denominator | number
-| visualization.dateTime           | Current visualization date and time     | DateTime
-| visualization.date               | Current visualization date              | Date
-| visualization.timeOfDay          | Current visualization time of day       | Time
-| visualization.timeInterval       | Current visualization time interval     | TimeInterval
-| visualization.pass               | Current visualization rendering pass    | integer
+| Name | Definition | Data type and value
+| sd | Current visualization scale denominator | number
 |===
 
 .CSCSS Example showcasing scale-dependent selector using system identifiers
@@ -636,39 +568,31 @@ Roads
 ----
 ====
 
-**Visualization Rendering Passes**
+[[req-core-scale]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/scale
+part:: An Encoding SHALL support defining expressions using the `sd` property of the `viz` System Identifier.
+part:: A Renderer SHALL support resolving the `sd` property of the `viz` System Identifier to the scale denominator of the map being rendered.
+====
 
-Setting up symbolization rules for a selector on a visualization pass allows to render all data of
-the map using different set of symbolizers.
-A later pass will only begin after all data layers and their features / coverage cells have been rendered
-with the symbolizers set for earlier visualization passes.
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/core/scale`, in CartoSym-CSS
+====
+include::../examples/requirements/core-scale.adoc[]
+====
 
-See also the _feature pass_ introduced in
-<<rc-vector, Basic Vector Styling>> requirements class, which allows to render the same feature multiple times
-with different symbolizers before rendering the next feature.
+===== Visualization time
 
-////
-   Cartographic Symbology Painter's algorithm
-
-      For each viz.pass:
-         For each distinct zOrder:
-            (if applicable, for each built-in Casing pass:)
-               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
-                  For each feature / cell: (of equal z order)
-                     For each feature.pass:
-                        Render feature symbolizer
-////
-
-.Cartographic Symbology Visual Ordering Constructs
-[width="90%",options="header"]
+.Visualization time properties
+[cols="3,4,3",width="90%",options="header"]
 |===
-| Construct          | Construct type                   | Data type |Behavior description
-| zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
-| visualization.pass | System identifier for selector   | integer   | Render all selected geometry features / coverage cells of data layers
-                                                                      more than once with different symbolization,
-                                                                      or after whole map drawn in previous pass
-| feature.pass    | System identifier for selector   | integer      | Render feature geometry / coverage cell more than once potentially with
-                                                                      different symbolization before rendering next data point.
+| Name | Definition | Data type and value
+| dateTime | Current visualization date and time | DateTime
+| date | Current visualization date | Date
+| timeOfDay | Current visualization time of day | Time
+| timeInterval | Current visualization time interval | TimeInterval
 |===
 
 .Month enumeration
@@ -740,12 +664,49 @@ Landuse
 ----
 ====
 
-.Layer System Identifiers
-[width="90%",options="header"]
+[[req-core-time]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/time
+part:: An Encoding SHALL support defining expressions using the `dateTime`, `date`, `timeOfDay` and `timeInterval` properties of the `viz` System Identifier.
+part:: A Renderer SHALL support resolving these properties to the time instant or interval of the map being rendered.
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/core/time`, in CartoSym-CSS
+====
+include::../examples/requirements/core-time.adoc[]
+====
+
+===== Visualization pass
+
+.Visualization pass
+[cols="3,4,3",width="90%",options="header"]
 |===
-| Name                                    | Definition                                               | Data type and value
-| dataLayer.identifier                    | Identifier of data layers                                | string
-| dataLayer.type                          | Data type of data layers                                 | enumeration: vector, coverage, ...
+| Name | Definition | Data type and value
+| pass | Current visualization rendering pass | integer
+|===
+
+Setting up symbolization rules for a selector on a visualization pass allows to render all data of
+the map using different set of symbolizers.
+A later pass will only begin after all data layers and their features / coverage cells have been rendered
+with the symbolizers set for earlier visualization passes.
+
+See also the _feature pass_ introduced in
+<<rc-vector, Basic Vector Styling>> requirements class, which allows to render the same feature multiple times
+with different symbolizers before rendering the next feature.
+
+The order in which `zOrder`, visualization passes and feature passes apply is described in <<rendering-order>>.
+
+===== Data Layer
+
+.DataLayer class
+[cols="3,4,3",width="90%",options="header"]
+|===
+| Name | Definition | Data type and value
+| id | Identifier of data layers | string
+| type | Data type of data layers | enumeration: vector, coverage, ...
 |===
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers
@@ -757,14 +718,14 @@ Landuse
    // Display vector layers at 60% opacity by default
    opacity: 0.6;
 
-   [dataLayer.identifier = 'Landuse']
+   [dataLayer.id = 'Landuse']
    {
       // Except for Landuse that should show at 80% opacity
       opacity: 0.8;
    }
 
    // In CSCSS, the <layerid> syntax is equivalent
-   // to [dataLayer.identifier = '<layerid>']
+   // to [dataLayer.id = '<layerid>']
    Roads
    {
       opacity = 1.0; // and roads at 100% opacity
@@ -784,51 +745,6 @@ TODO: In other req classes:
 * feature.geometry                      -- for spatial operators
 ////
 
-[[req-core-expressions-system-identifiers]]
-[requirement]
-====
-[%metadata]
-identifier:: /req/core/expressions-system-identifiers
-part:: An Encoding SHALL support defining System Identifier Expressions referring to the System Identifiers defined in this requirements class, including the `capabilities` System Identifiers.
-part:: A Renderer SHALL support resolving System Identifier Expressions to the corresponding state of the system, with each `capabilities` System Identifier resolving to true if and only if the Renderer supports the corresponding requirements class.
-====
-
-// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
-.Example style for `/req/core/expressions-system-identifiers`, in CartoSym-CSS
-====
-include::../examples/requirements/core-expressions-system-identifiers.adoc[]
-====
-
-[[req-core-scale]]
-[requirement]
-====
-[%metadata]
-identifier:: /req/core/scale
-part:: An Encoding SHALL support defining expressions using the `visualization.scaleDenominator` System Identifier.
-part:: A Renderer SHALL support resolving the `visualization.scaleDenominator` System Identifier to the scale denominator of the map being rendered.
-====
-
-// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
-.Example style for `/req/core/scale`, in CartoSym-CSS
-====
-include::../examples/requirements/core-scale.adoc[]
-====
-
-[[req-core-time]]
-[requirement]
-====
-[%metadata]
-identifier:: /req/core/time
-part:: An Encoding SHALL support defining expressions using the `visualization.dateTime`, `visualization.date`, `visualization.timeOfDay` and `visualization.timeInterval` System Identifiers.
-part:: A Renderer SHALL support resolving the visualization time System Identifiers to the time instant or interval of the map being rendered.
-====
-
-// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
-.Example style for `/req/core/time`, in CartoSym-CSS
-====
-include::../examples/requirements/core-time.adoc[]
-====
-
 [[req-core-layers]]
 [requirement]
 ====
@@ -843,6 +759,91 @@ part:: A Renderer SHALL support resolving the `id` property of the `dataLayer` S
 ====
 include::../examples/requirements/core-layers.adoc[]
 ====
+
+===== Capabilities
+
+A capability System Identifier declares available capabilities of the rendering engine.
+
+[#img-uml-class-system-identifier-capabilities]
+.Capability System Identifiers UML Diagram
+[plantuml, target=diagram-classes, format=png]
+....
+@startuml
+Class Capabilities
+Capabilities   : vector: boolean
+Capabilities   : coverage: boolean
+Capabilities   : labels: boolean
+Capabilities   : hillshading: boolean
+Capabilities   : fontoutlines: boolean
+Capabilities   : hatches: boolean
+Capabilities   : stipples: boolean
+Capabilities   : dashes: boolean
+Capabilities   : casing: boolean
+Capabilities   : parametervalues: boolean
+Capabilities   : functions: boolean
+Capabilities   : math: boolean
+Capabilities   : arrayrelations: boolean
+Capabilities   : textmanipulation: boolean
+Capabilities   : arithmetic: boolean
+Capabilities   : textrelation: boolean
+Capabilities   : righthand: boolean
+Capabilities   : conditional: boolean
+Capabilities   : variables: boolean
+Capabilities   : vendor: VendorCapabilities
+@enduml
+....
+
+.Capabilities class
+[cols="3,4,3",width="90%",options="header"]
+|===
+| Name | Definition | Data type and value
+| vector | Support for <<rc-vector,Basic Vector Features Styling>> | boolean (true if supported, false otherwise)
+| coverage | Support for <<rc-coverage,Basic Coverage Styling>> | boolean (true if supported, false otherwise)
+| labels | Support for <<rc-labels,Basic Labeling>> | boolean (true if supported, false otherwise)
+| hillshading | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
+| fontoutlines | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
+| hatches | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
+| stipples | Support for <<rc-stipples, Stipple Fills>> | boolean (true if supported, false otherwise)
+| dashes | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
+| casing | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
+| parametervalues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
+| functions | Support for <<rc-functions,Function Expressions>> | boolean (true if supported, false otherwise)
+| math | Support for <<rc-math,Math Functions>> | boolean (true if supported, false otherwise)
+| arrayrelations | Support for <<rc-array-relations,Array Relation Functions>> | boolean (true if supported, false otherwise)
+| textmanipulation | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
+| arithmetic | Support for <<rc-arithmetic,Arithmetic Operators>> | boolean (true if supported, false otherwise)
+| textrelation | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
+| righthand | Support for <<rc-right-hand,Any right-hand operands>> | boolean (true if supported, false otherwise)
+| conditional | Support for <<rc-conditional,Conditional Expressions>> | boolean (true if supported, false otherwise)
+| variables | Support for <<rc-variables,Variables>> | boolean (true if supported, false otherwise)
+|===
+
+.CSCSS Example showcasing the use of a capability System Identifier with a fallback Styling Rule
+====
+[source,cscss]
+----
+{
+   stroke: { color: gray, width: 1, opacity: 0.5 }; // Thinner translucent gray stroke fallback if we don't have dashes
+   [capabilities.dashes]
+   {
+      stroke: { color: black, width: 2, dashPattern: [ 2,1 ], opacity: 1 };
+   }
+}
+----
+====
+
+===== Vendor extensions
+
+A vendor extension can define its own System Identifiers, written `vendor.<vendorName>.<identifier>`, and its own capabilities, which are properties of the `vendor` property of Capabilities, written `capabilities.vendor.<vendorName>.<capability>` (see <<vendor-extensions>>).
+
+.Capabilities defined by vendor extensions
+[cols="3,4,3",width="90%",options="header"]
+|===
+| Name | Definition | Data type and value
+| vendor | Capabilities defined by vendor extensions, each written `capabilities.vendor.<vendorName>.<capability>` | VendorCapabilities (true if supported, false otherwise, for each capability)
+|===
+
+If a vendor System Identifier is used in the selector of a styling rule, the entire rule should be ignored if the System Identifier is not understood.
 
 [[data-types]]
 ==== Data Types
@@ -1250,9 +1251,10 @@ include::../examples/requirements/core-default-values.adoc[]
 
 NOTE: The default Marker applies to features of every geometry type, so that every feature is visible by default. A style that sets no marker therefore draws a Dot at each point, at each vertex of a line and at the centroid of each polygon. A typical base style unsets the marker for lines and polygons, unless it wants this default behavior, for example with `[dataLayer.featuresGeometryDimension > 0] { marker: null; }` in CSCSS. An empty list of elements (`marker: { elements: [] }`) also unsets it, while an empty `marker: { }` still yields the default Dot.
 
+[[vendor-extensions]]
 === Vendor Extensions
 
-This core requirements class specifies two ways to extend the model to custom vendor extensions. First, new Symbolizer properties can be defined. Second, System Identifiers can be extended with new identifiers.
+This core requirements class specifies two ways to extend the model to custom vendor extensions. First, new Symbolizer properties can be defined. Second, System Identifiers can be extended with new identifiers and capabilities (see the Vendor extensions subsection of System Identifiers).
 
 In both cases, the vendor extension needs to be prefixed with: `vendor.<vendor name>` followed by the custom property or identifier name.
 
@@ -1260,12 +1262,37 @@ The datatype could be any of the existing types from the core model and standard
 
 Consumers should ignore any vendor extensions they do not understand.
 
-If a custom Sytem Identifier is used in the Selector of a Rule, the entire Rule should be ignored if the System Identifier is not understood.
-
-For new vendor extensions, these new capabilities can be identified using a System Identifier of the form `capabilities.vendor.<vendorName>.<foo>`.
-
 If a custom property is used in the Parameter Value of a Symbolizer property, that property should be left set to the last Parameter Value that was understood.
 
 The same principle applies for requirements clases that are not understood, whether defined in this core standard or additional extensions.
 
 NOTE: For this reason, the same property might be assigned different Parameter Values in the same Rule to provide for a fallback mechanism.
+
+[[rendering-order]]
+=== Rendering Order
+
+Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
+
+////
+   Cartographic Symbology Painter's algorithm
+
+      For each viz.pass:
+         For each distinct zOrder:
+            (if applicable, for each built-in Casing pass:)
+               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
+                  For each feature / cell: (of equal z order)
+                     For each feature.pass:
+                        Render feature symbolizer
+////
+
+.Cartographic Symbology Visual Ordering Constructs
+[width="90%",options="header"]
+|===
+| Construct          | Construct type                   | Data type |Behavior description
+| zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
+| pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of data layers
+                                                                      more than once with different symbolization,
+                                                                      or after whole map drawn in previous pass
+| pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
+                                                                      different symbolization before rendering next data point.
+|===
