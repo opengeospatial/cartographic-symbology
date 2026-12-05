@@ -49,34 +49,33 @@ An encoding must support an escaping mechanism in cases where the name of a feat
 ....
 @startuml
 class SystemIdentifierExpression <<extended>>
-SystemIdentifierExpression : feature
-SystemIdentifierExpression : feature.identifier
-SystemIdentifierExpression : feature.geometryDimension
-SystemIdentifierExpression : feature.pass
-SystemIdentifierExpression : dataLayer.features
-SystemIdentifierExpression : dataLayer.featuresGeometryDimension
-SystemIdentifierExpression --> Feature
-SystemIdentifierExpression --> DataLayer
+SystemIdentifierExpression --> Feature : feature
 
 Feature : id: string
 Feature : geometryDimension: integer
+Feature : pass: integer
 
-DataLayer : features: Feature[*]
 DataLayer : featuresGeometryDimension: integer
-DataLayer *-- Feature
+DataLayer *-- "0..*" Feature : features
 @enduml
 ....
 
-In addition, the following new System Identifiers are defined by this requirements class:
+In addition, this requirements class defines the `feature` System Identifier, which refers to the Feature being portrayed (for example `feature.id`), and adds properties to the DataLayer class:
 
-.System identifiers for vector features
+.Feature class
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| `feature.id` | Identifier of a particular feature | string or number
-| `feature.geometryDimension` | Dimension of geometry for a particular feature | 0 (points), 1 (lines), 2 (polygons), 3 (polyhedrons)
-| `feature.pass` | Current rendering pass for the same feature | integer
-| `dataLayer.featuresGeometryDimension` | Dimension of feature geometry (if same for all features) | 0 (points), 1 (lines), 2 (polygons), 3 (polyhedrons), `null` (mixed)
+| id | Identifier of a particular feature | string or number
+| geometryDimension | Dimension of geometry for a particular feature | 0 (points), 1 (lines), 2 (polygons), 3 (polyhedrons)
+| pass | Current rendering pass for the same feature | integer
+|===
+
+.DataLayer properties added by this requirements class
+[cols="3,4,3",width="90%",options="header"]
+|===
+| Name | Definition | Data type and value
+| featuresGeometryDimension | Dimension of feature geometry (if same for all features) | 0 (points), 1 (lines), 2 (polygons), 3 (polyhedrons), `null` (mixed)
 |===
 
 ====== Feature Rendering Passes

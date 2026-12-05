@@ -209,7 +209,7 @@ include::../examples/requirements/core-nested.adoc[]
 ====
 
 NOTE: A nested rule without a `selector` is the same as setting its Symbolizer properties directly in the parent rule (as if its curly brackets were removed), and several of them override one another, as do top-level rules with the same selector.
-Stacked drawing layers (e.g., a casing under a stroke, parallel strokes) are therefore not expressed with nested rules without a `selector`, but with the `casing` property of a stroke, or with the `feature.pass` and `visualization.pass` system identifiers (see <<rc-vector, Basic Vector Styling>> and the visualization rendering passes below).
+Stacked drawing layers (e.g., a casing under a stroke, parallel strokes) are therefore not expressed with nested rules without a `selector`, but with the `casing` property of a stroke, or with the `pass` property of the `feature` and `viz` System Identifiers (see <<rc-vector, Basic Vector Styling>> and the visualization rendering passes below).
 
 .CartoSym-CSS example: nested rules without a selector override one another, while `feature.pass` draws both layers
 [source]
@@ -471,21 +471,13 @@ include::../examples/requirements/core-expressions-field-identifiers.adoc[]
 [plantuml, target=diagram-classes, format=png]
 ....
 @startuml
-enum SystemIdentifierExpression
+class SystemIdentifierExpression
 SystemIdentifierExpression --|> IdentifierExpression
-SystemIdentifierExpression : visualization
-SystemIdentifierExpression : visualization.scaleDenominator
-SystemIdentifierExpression : visualization.dateTime
-SystemIdentifierExpression : visualization.date
-SystemIdentifierExpression : visualization.timeOfDay
-SystemIdentifierExpression : visualization.pass
-SystemIdentifierExpression : dataLayer
-SystemIdentifierExpression : dataLayer.identifier
-SystemIdentifierExpression : dataLayer.type
-SystemIdentifierExpression --> Visualization
-SystemIdentifierExpression --> DataLayer
+SystemIdentifierExpression --> Visualization : viz
+SystemIdentifierExpression --> DataLayer : dataLayer
+SystemIdentifierExpression --> Capabilities : capabilities
 
-Visualization : scaleDenominator: number
+Visualization : sd: number
 Visualization : pass: integer
 Visualization *-- TimeInstant : dateTime
 Visualization *-- TimeInterval : timeInterval
@@ -537,7 +529,7 @@ Month : december
 One specific type of identifier expressions use System Identifiers.
 A System Identifier refers to an internal state of the system, or a particular aspect of the data being portrayed.
 
-The following System Identifiers are defined by this conformance class:
+This requirements class defines three System Identifiers, each referring to an object: `viz`, the Visualization being rendered; `dataLayer`, the DataLayer being portrayed; and `capabilities`, the Capabilities of the Renderer. The properties of these objects are accessed with a dot, for example `viz.sd` or `dataLayer.id` in CartoSym-CSS and CartoSym-JSON. The tables below list the properties of each class.
 
 A capability System Identifier declares available capabilities of the rendering engine.
 
@@ -570,30 +562,30 @@ Capabilities   : vendor: VendorCapabilities
 @enduml
 ....
 
-.System Identifier capabilities
+.Capabilities class
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| `capabilities.vector` | Support for <<rc-vector,Basic Vector Features Styling>> | boolean (true if supported, false otherwise)
-| `capabilities.coverage` | Support for <<rc-coverage,Basic Coverage Styling>> | boolean (true if supported, false otherwise)
-| `capabilities.labels` | Support for <<rc-labels,Basic Labeling>> | boolean (true if supported, false otherwise)
-| `capabilities.hillshading` | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
-| `capabilities.fontoutlines` | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
-| `capabilities.hatches` | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
-| `capabilities.stipples` | Support for <<rc-stipples, Stipple Fills>> | boolean (true if supported, false otherwise)
-| `capabilities.dashes` | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
-| `capabilities.casing` | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
-| `capabilities.parametervalues` | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
-| `capabilities.functions` | Support for <<rc-functions,Function Expressions>> | boolean (true if supported, false otherwise)
-| `capabilities.math` | Support for <<rc-math,Math Functions>> | boolean (true if supported, false otherwise)
-| `capabilities.arrayrelations` | Support for <<rc-array-relations,Array Relation Functions>> | boolean (true if supported, false otherwise)
-| `capabilities.textmanipulation` | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
-| `capabilities.arithmetic` | Support for <<rc-arithmetic,Arithmetic Operators>> | boolean (true if supported, false otherwise)
-| `capabilities.textrelation` | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
-| `capabilities.righthand` | Support for <<rc-right-hand,Any right-hand operands>> | boolean (true if supported, false otherwise)
-| `capabilities.conditional` | Support for <<rc-conditional,Conditional Expressions>> | boolean (true if supported, false otherwise)
-| `capabilities.variables` | Support for <<rc-variables,Variables>> | boolean (true if supported, false otherwise)
-| `capabilities.vendor.<vendorName>.<capability>` | Support for a capability defined by a vendor extension | boolean (true if supported, false otherwise)
+| vector | Support for <<rc-vector,Basic Vector Features Styling>> | boolean (true if supported, false otherwise)
+| coverage | Support for <<rc-coverage,Basic Coverage Styling>> | boolean (true if supported, false otherwise)
+| labels | Support for <<rc-labels,Basic Labeling>> | boolean (true if supported, false otherwise)
+| hillshading | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
+| fontoutlines | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
+| hatches | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
+| stipples | Support for <<rc-stipples, Stipple Fills>> | boolean (true if supported, false otherwise)
+| dashes | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
+| casing | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
+| parametervalues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
+| functions | Support for <<rc-functions,Function Expressions>> | boolean (true if supported, false otherwise)
+| math | Support for <<rc-math,Math Functions>> | boolean (true if supported, false otherwise)
+| arrayrelations | Support for <<rc-array-relations,Array Relation Functions>> | boolean (true if supported, false otherwise)
+| textmanipulation | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
+| arithmetic | Support for <<rc-arithmetic,Arithmetic Operators>> | boolean (true if supported, false otherwise)
+| textrelation | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
+| righthand | Support for <<rc-right-hand,Any right-hand operands>> | boolean (true if supported, false otherwise)
+| conditional | Support for <<rc-conditional,Conditional Expressions>> | boolean (true if supported, false otherwise)
+| variables | Support for <<rc-variables,Variables>> | boolean (true if supported, false otherwise)
+| vendor | Capabilities defined by vendor extensions, each written `capabilities.vendor.<vendorName>.<capability>` | VendorCapabilities (true if supported, false otherwise, for each capability)
 |===
 
 .CSCSS Example showcasing the use of a capability System Identifier with a fallback Styling Rule
@@ -610,16 +602,16 @@ Capabilities   : vendor: VendorCapabilities
 ----
 ====
 
-.Visualization System Identifiers
+.Visualization class
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| `viz.sd` | Current visualization scale denominator | number
-| `viz.dateTime` | Current visualization date and time | DateTime
-| `viz.date` | Current visualization date | Date
-| `viz.timeOfDay` | Current visualization time of day | Time
-| `viz.timeInterval` | Current visualization time interval | TimeInterval
-| `viz.pass` | Current visualization rendering pass | integer
+| sd | Current visualization scale denominator | number
+| dateTime | Current visualization date and time | DateTime
+| date | Current visualization date | Date
+| timeOfDay | Current visualization time of day | Time
+| timeInterval | Current visualization time interval | TimeInterval
+| pass | Current visualization rendering pass | integer
 |===
 
 .CSCSS Example showcasing scale-dependent selector using system identifiers
@@ -666,10 +658,10 @@ with different symbolizers before rendering the next feature.
 |===
 | Construct          | Construct type                   | Data type |Behavior description
 | zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
-| visualization.pass | System identifier for selector   | integer   | Render all selected geometry features / coverage cells of data layers
+| pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of data layers
                                                                       more than once with different symbolization,
                                                                       or after whole map drawn in previous pass
-| feature.pass    | System identifier for selector   | integer      | Render feature geometry / coverage cell more than once potentially with
+| pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
                                                                       different symbolization before rendering next data point.
 |===
 
@@ -742,12 +734,12 @@ Landuse
 ----
 ====
 
-.Layer System Identifiers
+.DataLayer class
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| `dataLayer.id` | Identifier of data layers | string
-| `dataLayer.type` | Data type of data layers | enumeration: vector, coverage, ...
+| id | Identifier of data layers | string
+| type | Data type of data layers | enumeration: vector, coverage, ...
 |===
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers
@@ -806,8 +798,8 @@ include::../examples/requirements/core-expressions-system-identifiers.adoc[]
 ====
 [%metadata]
 identifier:: /req/core/scale
-part:: An Encoding SHALL support defining expressions using the `visualization.scaleDenominator` System Identifier.
-part:: A Renderer SHALL support resolving the `visualization.scaleDenominator` System Identifier to the scale denominator of the map being rendered.
+part:: An Encoding SHALL support defining expressions using the `sd` property of the `viz` System Identifier.
+part:: A Renderer SHALL support resolving the `sd` property of the `viz` System Identifier to the scale denominator of the map being rendered.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -821,8 +813,8 @@ include::../examples/requirements/core-scale.adoc[]
 ====
 [%metadata]
 identifier:: /req/core/time
-part:: An Encoding SHALL support defining expressions using the `visualization.dateTime`, `visualization.date`, `visualization.timeOfDay` and `visualization.timeInterval` System Identifiers.
-part:: A Renderer SHALL support resolving the visualization time System Identifiers to the time instant or interval of the map being rendered.
+part:: An Encoding SHALL support defining expressions using the `dateTime`, `date`, `timeOfDay` and `timeInterval` properties of the `viz` System Identifier.
+part:: A Renderer SHALL support resolving these properties to the time instant or interval of the map being rendered.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
