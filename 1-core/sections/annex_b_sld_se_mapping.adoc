@@ -873,6 +873,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | pow                          | N/A
 | random                       | N/A
 | round                        | N/A
+| seededRandom                 | N/A
 | sin                          | N/A
 | sinh                         | N/A
 | sqrt                         | N/A
