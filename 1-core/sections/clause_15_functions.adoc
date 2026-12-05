@@ -86,7 +86,7 @@ MathFunctions : min(x : number[1..*]) number
 MathFunctions : pow(x : number, y : number) number
 MathFunctions : random() number
 MathFunctions : round(x : number) integer
-MathFunctions : seededRandom(seed : number, n : number | string) number
+MathFunctions : seededRandom(seed : integer, n : integer) number
 MathFunctions : sin(x : number) number
 MathFunctions : sinh(x : number) number
 MathFunctions : sqrt(x : number) number
