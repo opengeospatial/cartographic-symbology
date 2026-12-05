@@ -374,35 +374,6 @@ part:: A Renderer SHALL support portraying features and coverage cells of a sing
 include::../examples/requirements/core-z-order.adoc[]
 ====
 
-[[rendering-order]]
-=== Rendering Order
-
-Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
-
-////
-   Cartographic Symbology Painter's algorithm
-
-      For each viz.pass:
-         For each distinct zOrder:
-            (if applicable, for each built-in Casing pass:)
-               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
-                  For each feature / cell: (of equal z order)
-                     For each feature.pass:
-                        Render feature symbolizer
-////
-
-.Cartographic Symbology Visual Ordering Constructs
-[width="90%",options="header"]
-|===
-| Construct          | Construct type                   | Data type |Behavior description
-| zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
-| pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of data layers
-                                                                      more than once with different symbolization,
-                                                                      or after whole map drawn in previous pass
-| pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
-                                                                      different symbolization before rendering next data point.
-|===
-
 === Expressions
 
 Expressions are a syntactic entity that may be evaluated to determine its value (from https://en.wikipedia.org/wiki/Expression_(computer_science)[Wikipedia]).
@@ -1296,3 +1267,32 @@ If a custom property is used in the Parameter Value of a Symbolizer property, th
 The same principle applies for requirements clases that are not understood, whether defined in this core standard or additional extensions.
 
 NOTE: For this reason, the same property might be assigned different Parameter Values in the same Rule to provide for a fallback mechanism.
+
+[[rendering-order]]
+=== Rendering Order
+
+Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
+
+////
+   Cartographic Symbology Painter's algorithm
+
+      For each viz.pass:
+         For each distinct zOrder:
+            (if applicable, for each built-in Casing pass:)
+               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
+                  For each feature / cell: (of equal z order)
+                     For each feature.pass:
+                        Render feature symbolizer
+////
+
+.Cartographic Symbology Visual Ordering Constructs
+[width="90%",options="header"]
+|===
+| Construct          | Construct type                   | Data type |Behavior description
+| zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
+| pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of data layers
+                                                                      more than once with different symbolization,
+                                                                      or after whole map drawn in previous pass
+| pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
+                                                                      different symbolization before rendering next data point.
+|===
