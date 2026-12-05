@@ -19,6 +19,7 @@
             "properties":
             {
                "$comment": { "type": "string" },
+               "id": { "type": "string" },
                "title": { "type": "string" },
                "description": { "type": "string" },
                "authors": { "type": "array", "items": { "type": "string" } },
