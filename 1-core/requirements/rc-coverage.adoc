@@ -83,8 +83,8 @@ NOTE: The method of portraying cells on the map is not prescribed: a coverage ca
 ====
 [%metadata]
 identifier:: /req/coverage/color-map
-part:: An Encoding SHALL support defining a `colorMap` Symbolizer property as an array of `value` (number) and `color` (Color) pairs which can be tagged with a `name`.
-part:: A Renderer SHALL support portraying each coverage cell with the color mapped from its `singleChannel` value by the `colorMap`, using the color of an entry for a value equal to that entry's `value`, interpolating between the colors of the two closest entries for other values within the range of the map, and using the color of the first or last entry for values outside the range of the map.
+part:: An Encoding SHALL support defining a `colorMap` Symbolizer property as an array of `value` (number) and `color` (Color) pairs which can be tagged with a `name`, where two consecutive entries (but not more) can have the same `value`, marking a break.
+part:: A Renderer SHALL support portraying each coverage cell with the color mapped from its `singleChannel` value by the `colorMap`, using the color of an entry for a value equal to that entry's `value` (of the second entry at a break), interpolating between the colors of the two closest entries for other values within the range of the map, and using the color of the first or last entry for values outside the range of the map.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -100,8 +100,8 @@ include::../examples/requirements/coverage-color-map.adoc[]
 ====
 [%metadata]
 identifier:: /req/coverage/opacity-map
-part:: An Encoding SHALL support defining a `opacityMap` Symbolizer property as an array of `value` (number) and `opacity` (number) pairs which can be tagged with a `name`.
-part:: A Renderer SHALL support portraying each coverage cell with the opacity mapped from its `singleChannel` value by the `opacityMap`, using the opacity of an entry for a value equal to that entry's `value`, interpolating between the opacities of the two closest entries for other values within the range of the map, and using the opacity of the first or last entry for values outside the range of the map.
+part:: An Encoding SHALL support defining a `opacityMap` Symbolizer property as an array of `value` (number) and `opacity` (number) pairs which can be tagged with a `name`, where two consecutive entries (but not more) can have the same `value`, marking a break.
+part:: A Renderer SHALL support portraying each coverage cell with the opacity mapped from its `singleChannel` value by the `opacityMap`, using the opacity of an entry for a value equal to that entry's `value` (of the second entry at a break), interpolating between the opacities of the two closest entries for other values within the range of the map, and using the opacity of the first or last entry for values outside the range of the map.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -128,4 +128,6 @@ identifier:: /per/coverage/linear-light
 part:: A Renderer MAY convert the sRGB colors of a `colorMap` to linear light, interpolate between them there, and convert the result back to sRGB for output.
 ====
 
-NOTE: A `colorMap` does not define stepped classes for continuous values (e.g., one color for all values from 0 to 10). Such classes can be written with chained conditional expressions using relational operators, e.g. `colorChannels: B04 < 10 ? green : (B04 < 20 ? yellow : red)`.
+NOTE: A break joins two ramps at one value, e.g. a blue ramp below 0 and a yellow to red one from 0: `colorMap: [ -0.25 #2171B5, 0 #C6DBEF, 0 #FFFFB2, 4 #BD0026 ]`. Breaks also define stepped classes for continuous values, one color for all values from 0 to 10 and another from 10 to 20: `colorMap: [ 0 green, 10 green, 10 yellow, 20 yellow ]`, where each class can be tagged with a `name` for a legend. Such classes can also be written with chained conditional expressions using relational operators, e.g. `colorChannels: B04 < 10 ? green : (B04 < 20 ? yellow : red)`, but without a `name`.
+
+NOTE: Some target encodings require the values of a color or opacity ramp to be strictly increasing (e.g., the `interpolate` expression of MapLibre styles). A converter to such an encoding can write a break as two entries a small distance apart.
