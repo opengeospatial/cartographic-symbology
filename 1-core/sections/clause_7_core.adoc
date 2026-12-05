@@ -21,7 +21,7 @@ The requirements described in this section define the symbology core requirement
 Style "1" *-- "0..*" StylingRule : stylingRules
 Style "1" *-- "0..1" Metadata : metadata
 
-Metadata : identifier: string[0..1]
+Metadata : id: string[0..1]
 Metadata : title: string[0..1]
 Metadata : description: string[0..1]
 Metadata : authors: string[0..*]
@@ -46,13 +46,13 @@ comes from the order of the rules.'/
 
 === Metadata
 
-Metadata is a container for descriptive information about a Style. It might include a title, a description, a list of authors, a list of keywords, and a list of geoDataClasses. All metadata elements are prefixed by a dot (`.`) as the first character of a line.
+Metadata is a container for descriptive information about a Style. It might include an identifier, a title, a description, a list of authors, a list of keywords, and a list of geoDataClasses. All metadata elements are prefixed by a dot (`.`) as the first character of a line.
 
 .Metadata class
 [width="90%",options="header"]
 |===
 | Name         | Definition                        | Data type and value | Multiplicity
-| identifier   | An identifier to reference the style | string              | 0..1
+| id           | An identifier to reference the style | string              | 0..1
 | title        | Short human-readable title for the style               | string              | 0..1
 | description  | Detailed description of the style         | string              | 0..1
 | authors      | Authors of the style                   | string              | 0..*
@@ -489,7 +489,7 @@ Visualization --o Date : date
 Visualization --o TimeOfDay : timeOfDay
 
 class DataLayer
-DataLayer : identifier: string
+DataLayer : id: string
 DataLayer *-- DataLayerType : type
 
 enum DataLayerType
@@ -834,8 +834,8 @@ include::../examples/requirements/core-time.adoc[]
 ====
 [%metadata]
 identifier:: /req/core/layers
-part:: An Encoding SHALL support defining expressions using the `dataLayer.identifier` and `dataLayer.type` System Identifiers.
-part:: A Renderer SHALL support resolving the `dataLayer.identifier` System Identifier to the identifier of the data layer being portrayed, and the `dataLayer.type` System Identifier to its type (`map`, `vector` or `coverage`).
+part:: An Encoding SHALL support defining expressions using the `dataLayer` System Identifier and its `id` and `type` properties.
+part:: A Renderer SHALL support resolving the `id` property of the `dataLayer` System Identifier to the identifier of the data layer being portrayed, and its `type` property to the type of that data layer (`map`, `vector` or `coverage`).
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)

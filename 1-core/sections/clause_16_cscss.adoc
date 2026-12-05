@@ -32,7 +32,7 @@ A style sheet can start with metadata lines, before its variables and styling ru
 [width="90%",options="header"]
 |===
 | Line            | Metadata property | Values
-| `.identifier`   | `identifier`      | One line
+| `.id`           | `id`              | One line
 | `.title`        | `title`           | One line
 | `.description`  | `description`     | One line
 | `.author`       | `authors`         | One line per author

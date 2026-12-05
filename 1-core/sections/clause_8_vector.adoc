@@ -58,7 +58,7 @@ SystemIdentifierExpression : dataLayer.featuresGeometryDimension
 SystemIdentifierExpression --> Feature
 SystemIdentifierExpression --> DataLayer
 
-Feature : identifier: string
+Feature : id: string
 Feature : geometryDimension: integer
 
 DataLayer : features: Feature[*]
