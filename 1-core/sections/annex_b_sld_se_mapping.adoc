@@ -115,7 +115,7 @@ Standard.
    <NamedLayer>
       <Name>Landuse</Name>
       <UserStyle>
-         <Name>landuse-style</Name>
+         <Name>Landuse</Name>
          <Title>Styling a land use layer</Title>
          <Abstract>Styling land use data with Style &amp; Symbology Core</Abstract>
          <FeatureTypeStyle>
@@ -159,7 +159,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
   <NamedLayer>
     <Name>Landuse</Name>
     <UserStyle>
-      <Name>landuse-style</Name>
+      <Name>Landuse</Name>
       <Title>Styling a land use layer</Title>
       <Abstract>Styling land use data with Style &amp; Symbology Parameter Values</Abstract>
       <FeatureTypeStyle>
@@ -225,7 +225,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
   <NamedLayer>
     <Name>Landuse</Name>
     <UserStyle>
-      <Name>landuse-style</Name>
+      <Name>Landuse</Name>
       <Title>Styling a land use layer</Title>
       <Abstract>Styling land use data with Style &amp; Symbology Parameter Values</Abstract>
       <FeatureTypeStyle>
@@ -372,7 +372,7 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Basic Labeling</se:Abstract>
@@ -439,7 +439,7 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Dashes</se:Abstract>
@@ -658,7 +658,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Conditional Expressions</se:Abstract>
@@ -729,7 +729,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Arithmetic Operators</se:Abstract>
@@ -784,7 +784,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Text Relation Operators</se:Abstract>
@@ -836,7 +836,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Function Expressions</se:Abstract>
@@ -908,7 +908,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Math Functions</se:Abstract>
@@ -961,7 +961,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Array Relation Functions</se:Abstract>
@@ -1018,7 +1018,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>landuse-style</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
             <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Text Manipulation Functions</se:Abstract>
