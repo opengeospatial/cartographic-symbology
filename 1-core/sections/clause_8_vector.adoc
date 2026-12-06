@@ -438,8 +438,8 @@ This allows to display the value of feature properties with a Text Marker.
 [width="90%",options="header"]
 |===
 | Name           | Definition            | Data type and value   | Multiplicity
-| horzAlignment  | Horizontal alignment  | HAlignment            | 0..1
-| vertAlignment  | Vertical alignment    | VAlignment            | 0..1
+| horizontal     | Horizontal alignment  | HAlignment            | 0..1
+| vertical       | Vertical alignment    | VAlignment            | 0..1
 |===
 
 .HAlignment enumeration

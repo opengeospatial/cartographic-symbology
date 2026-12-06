@@ -61,7 +61,7 @@ Metadata is a container for descriptive information about a Style. It might incl
 | description  | Detailed description of the style         | string              | 0..1
 | authors      | Authors of the style                   | string              | 0..*
 | keywords     | List of keywords                  | string              | 0..*
-| geoDataClasses | Comma-separated URIs of GeoDataClasses allowing to identify data sources for which the style is suitable         | string              | 0..*
+| geoDataClasses | URIs of GeoDataClasses allowing to identify data sources for which the style is suitable         | string              | 0..*
 |===
 
 === Styles
@@ -355,7 +355,7 @@ identifier:: /rec/core/opacity-together
 part:: A Renderer SHOULD apply the Symbolizer `opacity` to the fill, the stroke and the graphics of markers together, so that they do not show through each other where they overlap, either for each feature or for all features of a data layer with the same `zOrder` drawn at once.
 ====
 
-NOTE: Applying the opacity per feature lets overlapping features of the same data layer show through each other, but can be costly for many features; applying it to all features of a data layer and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `visualization.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
+NOTE: Applying the opacity per feature lets overlapping features of the same data layer show through each other, but can be costly for many features; applying it to all features of a data layer and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `viz.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
 
 [[req-core-z-order]]
 ==== Symbolizer `zOrder` property
@@ -589,9 +589,9 @@ include::../examples/requirements/core-scale.adoc[]
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| dateTime | Current visualization date and time | DateTime
+| dateTime | Current visualization date and time | TimeInstant
 | date | Current visualization date | Date
-| timeOfDay | Current visualization time of day | Time
+| timeOfDay | Current visualization time of day | TimeOfDay
 | timeInterval | Current visualization time interval | TimeInterval
 |===
 
@@ -706,7 +706,7 @@ The order in which `zOrder`, visualization passes and feature passes apply is de
 |===
 | Name | Definition | Data type and value
 | id | Identifier of data layers | string
-| type | Data type of data layers | enumeration: vector, coverage, ...
+| type | Data type of data layers | enumeration: map, vector, coverage
 |===
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers
