@@ -1,0 +1,10 @@
+.title 'Height above the river'
+.abstract 'A relative elevation model of Altaelva south of Alta: a color map on the height of the ground above the river'
+
+HeightAboveRiver[dataLayer.type = coverage]
+{
+   singleChannel: heightAboveRiver; // metres above the water surface of the river
+   // Persian indigo at the river, through violet and periwinkle to white, with most entries in the first metres.
+   // Values below 0 or above 18 take the color of the first or last entry.
+   colorMap: [ 0 #32127a, 0.3 #4426a2, 0.8 #6248c8, 1.5 #806ede, 2.5 #a094ea, 4 #c4bcf4, 7 #e0dcfa, 12 #f4f2fd, 18 #ffffff ];
+}

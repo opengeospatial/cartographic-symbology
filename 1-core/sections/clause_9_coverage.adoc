@@ -107,7 +107,7 @@ include::../requirements/rc-coverage.adoc[]
 
 ==== Examples
 
-<<fig-example-5-coverage-dem>>, <<fig-example-6-coverage-sentinel2>> and <<fig-example-7-coverage-ndvi>> in the CartoSym-CSS clause show `singleChannel`, `colorMap`, `colorChannels` and `alphaChannel`.
+<<fig-example-5-coverage-dem>>, <<fig-example-6-coverage-sentinel2>> and <<fig-example-7-coverage-ndvi>> in the CartoSym-CSS clause show `singleChannel`, `colorMap`, `colorChannels` and `alphaChannel`. <<fig-example-14-coverage-rem>> shows a `colorMap` with unevenly spaced entries, and values outside the range of the map taking the color of its first or last entry.
 
 [[rc-hill-shading]]
 === Requirements Class "Hill Shading"

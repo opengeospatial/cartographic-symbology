@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "title": "Height above the river",
+    "abstract": "A relative elevation model of Altaelva south of Alta: a color map on the height of the ground above the river"
+  },
+  "stylingRules": [
+    {
+      "selector": {
+        "op": "and",
+        "args": [
+          {
+            "op": "=",
+            "args": [
+              {
+                "sysId": "dataLayer.id"
+              },
+              "HeightAboveRiver"
+            ]
+          },
+          {
+            "op": "=",
+            "args": [
+              {
+                "sysId": "dataLayer.type"
+              },
+              "coverage"
+            ]
+          }
+        ]
+      },
+      "symbolizer": {
+        "$comment": "Persian indigo at the river, through violet and periwinkle to white, with most entries in the first metres.\nValues below 0 or above 18 take the color of the first or last entry.",
+        "singleChannel": {
+          "property": "heightAboveRiver"
+        },
+        "colorMap": [
+          [
+            0.0,
+            "#32127a"
+          ],
+          [
+            0.3,
+            "#4426a2"
+          ],
+          [
+            0.8,
+            "#6248c8"
+          ],
+          [
+            1.5,
+            "#806ede"
+          ],
+          [
+            2.5,
+            "#a094ea"
+          ],
+          [
+            4.0,
+            "#c4bcf4"
+          ],
+          [
+            7.0,
+            "#e0dcfa"
+          ],
+          [
+            12.0,
+            "#f4f2fd"
+          ],
+          [
+            18.0,
+            "#ffffff"
+          ]
+        ]
+      }
+    }
+  ]
+}
