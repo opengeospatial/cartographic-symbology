@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Styling polygon vector features",
-    "abstract": "Basic vector features styling (polygons): land cover in Rondane, Norway (N50 Kartdata)"
+    "description": "Basic vector features styling (polygons): land cover in Rondane, Norway (N50 Kartdata)"
   },
   "stylingRules": [
     {
@@ -278,7 +278,7 @@
                           "value": {
                             "type": "Image",
                             "image": {
-                              "uri": "http://example.com/icons/bog.svg",
+                              "url": "http://example.com/icons/bog.svg",
                               "path": "icons/bog.svg",
                               "id": "bog",
                               "type": "image/svg+xml",
@@ -324,7 +324,7 @@
                           "value": {
                             "type": "Image",
                             "image": {
-                              "uri": "http://example.com/icons/forest.svg",
+                              "url": "http://example.com/icons/forest.svg",
                               "path": "icons/forest.svg",
                               "id": "forest",
                               "type": "image/svg+xml",
@@ -370,7 +370,7 @@
                           "value": {
                             "type": "Image",
                             "image": {
-                              "uri": "http://example.com/icons/lake.svg",
+                              "url": "http://example.com/icons/lake.svg",
                               "path": "icons/lake.svg",
                               "id": "lake",
                               "type": "image/svg+xml",

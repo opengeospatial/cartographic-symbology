@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "OGC Cartographic Symbology - Part 1: Core Model and Encodings - JSON Schema",
-  "$ref": "#/$defs/style",
+  "allOf": [ { "$ref": "#/$defs/openStyle" }, { "$ref": "#/$defs/checkSysIds" } ],
   "$defs": {
-    "style": {
+    "openStyle": {
       "type": "object",
       "required": [ "stylingRules" ],
       "properties": {
@@ -19,6 +19,7 @@
             "properties":
             {
                "$comment": { "type": "string" },
+               "id": { "type": "string" },
                "title": { "type": "string" },
                "description": { "type": "string" },
                "authors": { "type": "array", "items": { "type": "string" } },
@@ -566,7 +567,7 @@
        "properties":
        {
           "alter": { "type": "boolean" },
-          "uri": { "$ref": "#/$defs/characterExpression" },
+          "url": { "$ref": "#/$defs/characterExpression" },
           "path": { "$ref": "#/$defs/characterExpression" },
           "id": { "$ref": "#/$defs/characterExpression" },
           "type": { "$ref": "#/$defs/characterExpression" },
@@ -1001,15 +1002,11 @@
         { "type": "null" }
       ]
     },
-    "systemIdentifier": {
-       "type": "object",
-       "required": [ "sysId" ],
-       "properties":
-       {
-          "sysId": {
-             "type": "string",
-             "anyOf": [
-               { "pattern": "^capabilities\\.vendor\\.[^.]+\\..+$" },
+    "knownSysId": {
+      "$comment": "The System Identifiers defined by this Part. A later Part or an extension lists its own in its knownSysId; a schema combining Parts checks a sysId against anyOf the knownSysId of each Part it uses (see the JSON Schema section of the JSON encoding clause).",
+      "type": "string",
+      "anyOf": [
+               { "pattern": "^(capabilities\\.)?vendor\\.[^.]+\\..+$" },
                { "enum": [
                "dataLayer",
                "dataLayer.id",
@@ -1062,6 +1059,7 @@
                "viz.timeOfDay.minutes",
                "viz.timeOfDay.seconds",
                "capabilities",
+               "vendor",
                "capabilities.vector",
                "capabilities.coverage",
                "capabilities.labels",
@@ -1084,6 +1082,21 @@
                "capabilities.variables"
                ] }
              ]
+    },
+    "checkSysIds": {
+      "$comment": "Walks a style and checks every sysId against knownSysId. Part 1 uses it in the root; a schema combining Parts references openStyle and defines its own checkSysIds against its own knownSysId.",
+      "properties": { "sysId": { "$ref": "#/$defs/knownSysId" } },
+      "additionalProperties": { "$ref": "#/$defs/checkSysIds" },
+      "items": { "$ref": "#/$defs/checkSysIds" }
+    },
+    "systemIdentifier": {
+       "type": "object",
+       "required": [ "sysId" ],
+       "properties":
+       {
+          "sysId": {
+             "type": "string",
+             "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*$"
           }
        }
     },

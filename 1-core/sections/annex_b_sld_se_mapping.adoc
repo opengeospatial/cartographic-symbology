@@ -10,6 +10,15 @@ Standard.
 
 === Requirements Class "Core"
 
+.Mapping of Metadata to SLD/SE constructs
+[width="90%",options="header"]
+|===
+| Construct         | SE Equivalent
+| id                | `<Name>` of the `<UserStyle>` (OGC API - Styles recommends that it matches the identifier of the style)
+| title             | `<Title>` inside `<UserStyle>` (inside its `<se:Description>` in SE 1.1)
+| description       | `<Abstract>` inside `<UserStyle>` (inside its `<se:Description>` in SE 1.1)
+|===
+
 .Mapping of Styling Rules to SLD/SE constructs
 [width="90%",options="header"]
 |===
@@ -57,7 +66,7 @@ Standard.
 | visualization.pass             | Order of `<FeatureTypeStyles>` in a `<UserStyle>` (sortBy and sortByGroup vendor options in GeoServer for additional control)
 | feature.pass                   | Order of symbolizers in the `<Rule>`
 | dataLayer                      | N/A
-| dataLayer.identifier           | `<NamedLayer>` and `<Name>`
+| dataLayer.id                   | `<se:FeatureTypeName>` or `<se:CoverageName>`, in `<sld:LayerFeatureConstraints>` / `<sld:LayerCoverageConstraints>` or in the `<se:FeatureTypeStyle>` / `<se:CoverageStyle>` (`<FeatureTypeName>` in SLD 1.0); `<Name>` of the `<NamedLayer>` or `<UserLayer>` only as a fallback, for compatibility
 | dataLayer.type                 | N/A
 |===
 
@@ -875,6 +884,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | pow                          | N/A
 | random                       | N/A
 | round                        | N/A
+| seededRandom                 | N/A
 | sin                          | N/A
 | sinh                         | N/A
 | sqrt                         | N/A

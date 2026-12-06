@@ -190,7 +190,7 @@ part:: A Renderer SHALL support evaluating `pow(x, y)` to NULL when `x` is 0 and
 [%metadata]
 identifier:: /req/math/random
 part:: An Encoding SHALL support defining a call to the `random` standard function taking no argument.
-part:: A Renderer SHALL support evaluating `random()` as a pseudo-random real number greater than or equal to 0 and less than 1.
+part:: A Renderer SHALL support evaluating `random()` as a pseudo-random real number greater than or equal to 0 and less than 1, whose value may differ between evaluations, tiles and renderings.
 ====
 
 [[req-math-round]]
@@ -203,6 +203,19 @@ identifier:: /req/math/round
 part:: An Encoding SHALL support defining a call to the `round` standard function taking one numeric argument.
 part:: A Renderer SHALL support evaluating `round(x)` as the integer closest to `x`, rounding halfway cases away from zero.
 ====
+
+[[req-math-seeded-random]]
+===== Math `seededRandom` function
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/math/seeded-random
+part:: An Encoding SHALL support defining a call to the `seededRandom` standard function taking two integer arguments: a seed and an index.
+part:: A Renderer SHALL support evaluating `seededRandom(seed, n)` as a pseudo-random real number greater than or equal to 0 and less than 1 that depends only on `seed` and `n`, so that the same arguments give the same value in every evaluation, tile and rendering.
+====
+
+NOTE: `seededRandom(seed, n)` is the `n`-th value of a pseudo-random sequence determined by `seed`. It keeps no state: nothing is updated between calls, so a variable can be passed as the seed (for example `seededRandom(@seed, feature.id)`, one value per feature where feature identifiers are integers), and two independent values for the same feature can use two indexes or two seeds (`seededRandom(@seed, feature.id * 2)` and `seededRandom(@seed, feature.id * 2 + 1)`). The generator is not prescribed, so two Renderers can give different values for the same arguments; a counter-based generator, whose value is a function of a key and a counter, meets the requirement.
 
 [[req-math-sin]]
 ===== Math `sin` function
