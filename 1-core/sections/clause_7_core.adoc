@@ -267,16 +267,16 @@ Separate requirements classes and later parts will extend this Symbolizer class 
 
    Landuse
    {
-      opacity = 0.5;
-      zOrder = 1;
-      visibility = true;
+      opacity: 0.5;
+      zOrder: 1;
+      visibility: true;
    }
 
    Buildings
    {
-      opacity = 0.8;
-      zOrder = 2;
-      visibility = true;
+      opacity: 0.8;
+      zOrder: 2;
+      visibility: true;
    }
 }
 ----
@@ -728,7 +728,7 @@ The order in which `zOrder`, visualization passes and feature passes apply is de
    // to [dataLayer.id = '<layerid>']
    Roads
    {
-      opacity = 1.0; // and roads at 100% opacity
+      opacity: 1.0; // and roads at 100% opacity
    }
 }
 ----
@@ -1127,7 +1127,7 @@ Roads
       stroke.width: 5px; // inherit gray color, but modify the width to be 5 pixels.
 
       // For scales closer than 1:10,000, replace the stroke completely with a 5 meters blue stroke
-      [viz.sd < 10000] { stroke: { blue, width: 5m } }
+      [viz.sd < 10000] { stroke: { blue, width: 5m }; }
    }
 }
 ----

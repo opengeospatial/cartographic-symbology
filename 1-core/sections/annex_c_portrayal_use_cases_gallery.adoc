@@ -25,10 +25,10 @@ Data sources used
 ----
 {
   // Note: The following line is optional as 1 pixel black stroke is the default
-  stroke: { black; width: 1px }
-  [highVegetationFract between 0   and 0.2] { fill: { yellow }; };
-  [highVegetationFract between 0.2 and 0.5] { fill: { orange }; };
-  [highVegetationFract > 0.5]               { fill: { red } };
+  stroke: { black; width: 1px };
+  [highVegetationFract between 0   and 0.2] { fill: { yellow }; }
+  [highVegetationFract between 0.2 and 0.5] { fill: { orange }; }
+  [highVegetationFract > 0.5]               { fill: { red }; }
 }
 ----
 ====
@@ -115,7 +115,7 @@ image::figures/roads-group.png[]
 
    [viz.pass = 4 * z_order + 3]
    {
-      [class = 'railways]    { stroke: { color: #ffffff; width: 1.5; dashPattern: 5, 5; }; }
+      [class = 'railways']  { stroke: { color: #ffffff; width: 1.5; dashPattern: 5, 5; }; }
       [class = 'motorways']  { stroke: { color: #ff6666; width: 6;   cap: round; }; }
       [class = 'minorroads'] { stroke: { color: #ffffff; width: 2.5; cap: round; }; }
       [class = 'mainroads']  { stroke: { color: #ff9999; width: 4;   cap: round; }; }
