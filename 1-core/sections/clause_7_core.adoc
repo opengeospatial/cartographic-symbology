@@ -473,6 +473,7 @@ SystemIdentifierExpression --|> IdentifierExpression
 SystemIdentifierExpression --> Visualization : viz
 SystemIdentifierExpression --> DataLayer : dataLayer
 SystemIdentifierExpression --> Capabilities : capabilities
+SystemIdentifierExpression --> VendorIdentifiers : vendor
 
 Visualization : sd: number
 Visualization : pass: integer
@@ -480,6 +481,9 @@ Visualization *-- TimeInstant : dateTime
 Visualization *-- TimeInterval : timeInterval
 Visualization --o Date : date
 Visualization --o TimeOfDay : timeOfDay
+
+class VendorIdentifiers
+VendorIdentifiers : vendorName.identifier
 
 class DataLayer
 DataLayer : id: string
