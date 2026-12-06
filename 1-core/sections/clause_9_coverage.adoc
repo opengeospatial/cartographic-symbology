@@ -120,7 +120,7 @@ include::../requirements/rc-coverage.adoc[]
 @startuml
 AzimuthElevation : azimuth: Angle
 AzimuthElevation : elevation: Angle
-AzimuthElevation --* Angle
+AzimuthElevation *-- Angle
 
 HillShading : factor: number
 HillShading : sun: AzimuthElevation
