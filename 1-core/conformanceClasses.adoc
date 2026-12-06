@@ -22,7 +22,7 @@ Initial take at organizing the new Styling UML Model as conformance classes
 ==== Basic Vector Features Styling
 
 * Solid fills
-* Solid stroke
+* Solid stroke, with its cap
 * Markers (only translation transform)
 * Dot, Image & Text Graphic (only usable in Markers, only translation)
 * Fonts, Alignment, Colors
@@ -60,9 +60,9 @@ Initial take at organizing the new Styling UML Model as conformance classes
 
 Gradient fills are defined in Part 2 (see #86).
 
-==== Joins and Caps
+==== Joins
 
-* Custom Joins and Caps on Strokes
+* Custom Joins on Strokes
 
 ==== Casing and Centerline
 

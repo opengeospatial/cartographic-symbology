@@ -65,7 +65,7 @@ The following requirements classes are planned for the next parts of the standar
 
 ### Advanced Stroke and Fills
 
-- specific joins and caps for Strokes
+- specific joins for Strokes
 - Graphic pattern Strokes,
 - Graphic pattern Fills,
 - gradient fills
