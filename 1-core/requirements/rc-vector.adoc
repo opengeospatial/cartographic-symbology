@@ -223,7 +223,7 @@ include::../examples/requirements/vector-fonts.adoc[]
 [%metadata]
 identifier:: /req/vector/font-inheritance
 part:: An Encoding SHALL support defining a `font` on a MultiGraphic (such as a Marker or a Label) and on the Symbolizer.
-part:: A Renderer SHALL support font inheritance, property by property, in the Symbolizer that results from the cascade of the selected styling rules: the `font` of a Text Graphic inherits each property it does not set from the `font` of the Marker or Label it is in, that `font` from the `font` of the Symbolizer, and the Symbolizer's `font` from the default font, whose `size` is 16 px.
+part:: A Renderer SHALL support font inheritance, property by property, in the Symbolizer that results from the cascade of the selected styling rules: the `font` of a Text Graphic inherits each property it does not set from the `font` of the Marker or Label it is in, that `font` from the `font` of the Symbolizer, and the Symbolizer's `font` from the default font, whose `size` is 12 pt.
 part:: A Renderer SHALL support lengths in `em`, one em being the `size` of the font in effect where the length is used: for a Font `size`, the font that this Font inherits from; for another length in a Text or a MultiGraphic, its own font; in another Graphic, the font of the MultiGraphic it is in; elsewhere, such as for a Stroke `width`, the font of the Symbolizer.
 ====
 
