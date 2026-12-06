@@ -1,7 +1,7 @@
 .title 'Roads and railways with casings and a feature pass'
-.abstract 'Roads and railways at Oslo S and Kværner, Oslo, with built-in casings, ordered by z_order '
-          '(0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes three zOrder values: '
-          'the white line of the railway bridges in feature pass -1, the railways, then the roads.'
+.description 'Roads and railways at Oslo S and Kværner, Oslo, with built-in casings, ordered by z_order '
+             '(0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes three zOrder values: '
+             'the white line of the railway bridges in feature pass -1, the railways, then the roads.'
 
 // Roads in tunnels are faded
 Transport

@@ -1,7 +1,7 @@
 .title 'Roads and railways in visualization passes'
-.abstract 'Roads and railways at Oslo S and Kværner, Oslo, drawn in four visualization passes per z_order level: '
-          'the outer lines, the white of the railway bridges, the railway, then the inner lines. '
-          'z_order is 0 in a tunnel, 1 on the ground and 2 on a bridge.'
+.description 'Roads and railways at Oslo S and Kværner, Oslo, drawn in four visualization passes per z_order level: '
+             'the outer lines, the white of the railway bridges, the railway, then the inner lines. '
+             'z_order is 0 in a tunnel, 1 on the ground and 2 on a bridge.'
 
 // Nothing is drawn unless a pass selects it; roads in tunnels are faded
 Transport
