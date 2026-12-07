@@ -115,6 +115,11 @@ evaluated as true or false, but can return any type of values such as numerical,
 
 A text literal is enclosed within single quotes (`'`). It can be split into several quoted parts separated by whitespace, for example to spread a long description over several lines. The parts are joined as they are, with nothing added between them: `'a' 'b'` is the text `ab`, and `'a ' 'b'` is the text `a b`.
 
+[[cscss-hexadecimal-numbers]]
+==== Hexadecimal numbers
+
+A `#` followed by hexadecimal digits is a number written in hexadecimal: `#FF` is 255. Where a color is expected, it is a color (see <<cscss-colors>>). Elsewhere it is the integer it writes, as in the rows of a `stipple` (<<rc-stipple-fills>>), where `#AAAAAAAA` is 2863311530.
+
 [[cscss-operator-priority]]
 ==== Operator priority
 
@@ -312,6 +317,7 @@ Enumeration values must conform to the CQL2 _identifier_ grammar production rule
 In a context where an enumeration is expected, the enumeration value takes precedence over an identifier that may be resolved by the same name.
 In order to explicitly refer to the identifier, the identifier can be enclosed in double-quotes.
 
+[[cscss-colors]]
 ===== Colors
 
 Color values can be expressed using any of the forms allowed for instantiations, or using a tuple:

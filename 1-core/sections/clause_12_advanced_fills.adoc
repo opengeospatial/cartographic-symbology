@@ -56,7 +56,7 @@ include::../requirements/rc-random-dot-fills.adoc[]
 === Requirements Class "Stipple fills"
 ==== Overview
 
-This requirements class adds support for stipple fills: a bitmask of 32 × 32 pixels, repeated over the area to be filled, in which each bit that is set paints one pixel in the color of the Fill.
+This requirements class adds support for stipple fills: a bitmask of 32 × 32 pixels, repeated over the area to be filled, in which each bit that is set paints one pixel in the color of the Fill. The bitmask is given as 32 integers, one per row, or by one of six names, from `faint` to `veryHeavy`.
 
 [#img-uml-stipple-fills]
 .Stipple Fills UML Diagram
@@ -64,7 +64,21 @@ This requirements class adds support for stipple fills: a bitmask of 32 × 32 pi
 ....
 @startuml
 class Fill <<extended>>
-Fill : stipple: integer [32]
+Fill : stipple: Stipple
+Fill *-- Stipple
+
+class Stipple <<Union>>
+Stipple : bitmask: integer [32]
+Stipple : name: StippleName
+Stipple -- StippleName
+
+enum StippleName
+StippleName : faint
+StippleName : light
+StippleName : medium
+StippleName : dense
+StippleName : heavy
+StippleName : veryHeavy
 @enduml
 ....
 
