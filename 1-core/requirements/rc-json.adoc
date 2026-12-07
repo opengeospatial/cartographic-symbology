@@ -92,7 +92,7 @@ part:: A Producer supporting the <<rc-variables,Variables>> requirements class S
 part:: A Producer SHALL encode the value of a variable that is an instance, such as a Stroke, a Fill or a Graphic, as the object that a property taking that value would hold.
 ====
 
-NOTE: A variable is referenced by its name, not by a location in a file: whichever style sheet defines or references it, a variable has a single value (<<req-variables-definition,/req/variables/definition>>). The object holding an instance can give its type (as `"type": "Stroke"`) or leave it to be inferred from where the variable is referenced, as the value of a property can.
+NOTE: A variable is referenced by its name, not by a location in a file: whichever style sheet defines or references it, a variable has a single value (<<req-variables-definition,/req/variables/definition>>). As in CartoSym-CSS, where a class name can be left out (see <<cscss-instance-expressions>>), the class of an instance held by a variable is inferred from where the variable is referenced, so a Stroke or a Fill is written without a class name. A Graphic gives its `type`, as it does elsewhere.
 
 [[req-json-variable-controls]]
 ==== Variable controls
