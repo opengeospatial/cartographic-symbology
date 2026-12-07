@@ -42,6 +42,7 @@ include::../examples/requirements/parameter-values-expressions.adoc[]
 | Color | black
 | `string` | the empty string
 | Enumeration | the default value of the property
+| Fill or Stroke | `null`, drawing no fill or no stroke
 | Marker or Label | `null`, emptying its graphical elements
 |===
 
