@@ -70,7 +70,10 @@ expression:
 
    | expression LSBR expression RSBR  // Indexing
 
-   // Above the unary operator, so that in `-4 2` the sign belongs to the first element
+   // Above the unary operator, so that in `-4 2` the sign belongs to the first element.
+   // `a -4` parses as a tuple everywhere; where no tuple can be given (a selector, an argument,
+   // a numeric property), clause 16 reads it as the subtraction `a - 4`, as in CQL2-Text:
+   // `a -4 * 2` is `a - (4 * 2)`
    | tuple
 
    // Operations
