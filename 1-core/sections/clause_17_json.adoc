@@ -25,7 +25,7 @@ specified, as well as setting the `"alter"` property to `true`. For example, the
 ```
 
 A similar mechanism is also defined to modify only some elements of an array by using an array of updates, each an object with `"index"` set
-to the zero-based index of the element to modify, and `"value"` set to the new value of that element. Either every element of such an array is an update,
+to the zero-based index of the element to modify, or to the number of elements of the array to add one at its end, and `"value"` set to the new value of that element. Either every element of such an array is an update,
 or none is. All the updates of one array within a styling rule are written in the same array of updates, in the order in which they apply.
 This mechanism can be combined with the partial update of objects
 to only modify some properties of an object array element, or to partially modify an array inside of an object property.
