@@ -35,6 +35,7 @@ _The current **published** version of OGC Symbology Conceptual Model: Core Part 
 - [dashed strokes](https://docs.ogc.org/DRAFTS/18-067r4.html),
 - [stroke casing and center lines](https://docs.ogc.org/DRAFTS/18-067r4.html),
 - [hatch fills](https://docs.ogc.org/DRAFTS/18-067r4.html),
+- [density random dot fills](https://docs.ogc.org/DRAFTS/18-067r4.html),
 - [stipple fills](https://docs.ogc.org/DRAFTS/18-067r4.html)
 
 ### Additional Expression capabilities

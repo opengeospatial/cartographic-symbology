@@ -1,7 +1,7 @@
 {
   "stylingRules": [
     {
-      "$comment": "/req/stipples/ratio: the fraction of the forest the stipple dots cover",
+      "$comment": "/req/random-dot-fills/density: the fraction of the forest the random dots cover",
       "selector": {
         "op": "=",
         "args": [
@@ -34,8 +34,8 @@
                 143,
                 82
               ],
-              "stipple": {
-                "ratio": 0.3
+              "randomDots": {
+                "density": 0.3
               }
             },
             "stroke": {

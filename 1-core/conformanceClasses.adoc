@@ -55,6 +55,7 @@ Initial take at organizing https://github.com/opengeospatial/styles-and-symbolog
 
 * Dash pattern Strokes
 * Hatch fills
+* Density random dot fills
 * Stipple fills
 
 Gradient fills are defined in Part 2 (see #86).

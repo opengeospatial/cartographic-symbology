@@ -89,47 +89,11 @@
                   "opacity": { "$ref": "#/$defs/zeroToOne" },
                   "pattern": { "$ref": "#/$defs/graphic" },
                   "hatch": { "$ref": "#/$defs/hatch" },
-                  "dotpattern": { "$ref": "#/$defs/dotpattern" },
+                  "randomDots": { "$ref": "#/$defs/randomDots" },
                   "stipple": { "$ref": "#/$defs/stipple" }
                }
             }
           ]
-       }
-    },
-    "dotpattern":
-    {
-       "if": { "$ref": "#/$defs/isExpressionObject" },
-       "then": { "$ref": "#/$defs/idOrFnExpression" },
-       "else": {
-          "type": "object",
-          "properties":
-          {
-             "distance": {
-                "oneOf": [
-                   { "$ref": "#/$defs/idOrFnExpression" },
-                   {
-                      "type": "array",
-                      "minItems": 2,
-                      "maxItems": 2,
-                      "items": false,
-                      "prefixItems": [
-                         { "$ref": "#/$defs/unitValue" },
-                         { "$ref": "#/$defs/unitValue" }
-                      ]
-                   },
-                   {
-                      "type": "object",
-                      "properties":
-                      {
-                         "horizontal": { "$ref": "#/$defs/unitValue" },
-                         "vertical": { "$ref": "#/$defs/unitValue" },
-                         "alter": { "type": "boolean" }
-                      },
-                      "additionalProperties": false
-                   }
-                ]
-             }
-          }
        }
     },
     "hatch":
@@ -145,15 +109,26 @@
         }
       }
     },
-    "stipple":
+    "randomDots":
     {
       "if": { "$ref": "#/$defs/isExpressionObject" },
       "then": { "$ref": "#/$defs/idOrFnExpression" },
       "else": {
         "type": "object",
         "properties": {
-          "ratio": { "$ref":  "#/$defs/numericExpression" }
+          "density": { "$ref":  "#/$defs/numericExpression" }
         }
+      }
+    },
+    "stipple":
+    {
+      "if": { "$ref": "#/$defs/isExpressionObject" },
+      "then": { "$ref": "#/$defs/idOrFnExpression" },
+      "else": {
+        "type": "array",
+        "minItems": 32,
+        "maxItems": 32,
+        "items": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
       }
     },
     "stroke":
@@ -1066,8 +1041,8 @@
                "capabilities.hillshading",
                "capabilities.fontoutlines",
                "capabilities.hatches",
+               "capabilities.randomdots",
                "capabilities.stipples",
-               "capabilities.dotpatterns",
                "capabilities.dashes",
                "capabilities.casing",
                "capabilities.parametervalues",

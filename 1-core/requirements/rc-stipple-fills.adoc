@@ -1,0 +1,39 @@
+
+[[rc-table-stipple-fills]]
+
+[requirements_class]
+.Stipple fills
+====
+[%metadata]
+identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/stipple-fills
+inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
+subject:: Style encodings and Renderers
+====
+
+.Fill class extended for stipple fills
+[width="90%",options="header"]
+|===
+| Name     | Definition                                                         | Type                                          | Multiplicity
+| stipple  | Bitmask of 32 × 32 pixels, repeated over the area to be filled     | array of 32 integers (between 0 and 4294967295) | 0..1
+|===
+
+[[req-stipple-fills-stipple]]
+===== Fill `stipple` property
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/stipple-fills/stipple
+part:: An Encoding SHALL support defining a `stipple` property within the `Fill` class as an array of 32 integers between 0 and 4294967295 (2^32^ − 1), each integer one row of a bitmask of 32 × 32 bits, the top row first, with the most significant bit of each integer as the leftmost bit of its row.
+part:: A Renderer SHALL support filling vector geometry with the bitmask of a `stipple` property repeated horizontally and vertically, one pixel for each bit, painting the pixels of the bits that are set in the `color` and `opacity` of the Fill, without painting the pixels of the bits that are not set.
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/stipple-fills/stipple`, in CartoSym-CSS
+====
+include::../examples/requirements/stipple-fills-stipple.adoc[]
+====
+
+NOTE: A checkerboard of single pixels is the bitmask whose rows alternate between 2863311530 (binary `10101010...`, hexadecimal `AAAAAAAA`) and 1431655765 (binary `01010101...`, hexadecimal `55555555`). OpenGL's `glPolygonStipple` takes a bitmask of the same size, with its rows given from the bottom up.
+
+NOTE: Where the bitmask is anchored on the map is left to the Renderer. Anchored to the top left corner of the map, the pattern moves over the ground as the map is panned; anchored to the tiles of the current zoom level, it stays in place.

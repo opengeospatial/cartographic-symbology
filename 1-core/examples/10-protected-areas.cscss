@@ -26,7 +26,11 @@ ProtectedAreas[dataLayer.type = vector]
    }
    [class = 'landscapeProtection']
    {
-      fill: { color: #a8741a; opacity: 0.55; dotpattern: { distance: { horizontal: 7 px; vertical: 7 px } } };
+      fill: { color: #a8741a; opacity: 0.55; stipple: [
+         3233857728, 3233857728, 0, 0, 0, 0, 0, 0,
+         3233857728, 3233857728, 0, 0, 0, 0, 0, 0,
+         3233857728, 3233857728, 0, 0, 0, 0, 0, 0,
+         3233857728, 3233857728, 0, 0, 0, 0, 0, 0 ] };
       stroke: { color: #c99a3a; width: 5 px; opacity: 0.4; center: { color: #8a5e14; width: 1 px } };
       label: { elements: [ Text { text: name, alignment: center middle,
                                  font: { face: 'Arial', size: 8.5 pt, italic: true, color: #6e4a0e,

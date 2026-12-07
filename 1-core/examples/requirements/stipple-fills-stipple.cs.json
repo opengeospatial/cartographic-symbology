@@ -1,7 +1,7 @@
 {
   "stylingRules": [
     {
-      "$comment": "/req/dot-patterns/dotpattern: a dot pattern fill on the forest",
+      "$comment": "/req/stipple-fills/stipple: a stipple fill on the forest, one pixel set every 4 pixels across and down",
       "selector": {
         "op": "=",
         "args": [
@@ -34,16 +34,40 @@
                 143,
                 82
               ],
-              "dotpattern": {
-                "distance": {
-                  "horizontal": {
-                    "px": 6.0
-                  },
-                  "vertical": {
-                    "px": 6.0
-                  }
-                }
-              }
+              "stipple": [
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0,
+                2290649224,
+                0,
+                0,
+                0
+              ]
             },
             "stroke": {
               "color": [

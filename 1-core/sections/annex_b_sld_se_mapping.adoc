@@ -576,16 +576,18 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 ----
 ====
 
-=== Requirements Class "Stipple fills"
+[[rc-random-dot-fills-sld]]
+=== Requirements Class "Density random dot fills"
 
-.Mapping of the "Stipple fills" requirements class to SLD/SE constructs
+.Mapping of the "Density random dot fills" requirements class to SLD/SE constructs
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
-| StippleStyle                 | Extended (GeoServer) `<WellknownName>`  shape://dot inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
+| `randomDots` / `RandomDots`  | Extended (GeoServer, randomized fills): a `<Mark>` `square` of `<Size>` 1 inside `<Graphic>` inside `<GraphicFill>`, with the `<VendorOption>` `random` set to `free` on the `<PolygonSymbolizer>`. GeoServer repeats one tile of symbols placed at random (`random-tile-size`, 256 pixels by default) with a fixed `random-seed`, so the dots are the same across calls and tiles (`/rec/random-dot-fills/same-dots`).
+| `density`                    | Extended (GeoServer): the `<VendorOption>` `random-symbol-count` divided by the area of the tile, for example 19661 symbols in a tile of 256 × 256 pixels for a `density` of 0.3. Only close to it, as GeoServer leaves out symbols that would overlap.
 |===
 
-.SLD Example encoding style using "Stipple fills" requirements class
+.SLD Example encoding style using "Density random dot fills" requirements class
 ====
 [source,sld]
 ----
@@ -594,37 +596,36 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 xmlns="http://www.opengis.net/sld"
 xmlns:sld="http://www.opengis.net/sld"
 xmlns:ogc="http://www.opengis.net/ogc"
-xmlns:gml="http://www.opengis.net/gml"
-xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
+version="1.0.0">
   <NamedLayer>
+    <Name>Landcover</Name>
     <UserStyle>
-      <Name>tl 2010 08013 arealm</Name>
-      <Title/>
       <FeatureTypeStyle>
         <Rule>
-          <Name>cemeteries</Name>
+          <Name>forest</Name>
           <ogc:Filter>
             <ogc:PropertyIsEqualTo>
-              <ogc:PropertyName>MTFCC</ogc:PropertyName>
-              <ogc:Literal>K2582</ogc:Literal>
+              <ogc:PropertyName>class</ogc:PropertyName>
+              <ogc:Literal>forest</ogc:Literal>
             </ogc:PropertyIsEqualTo>
           </ogc:Filter>
-          <MaxScaleDenominator>500000.0</MaxScaleDenominator>
           <sld:PolygonSymbolizer>
             <Fill>
               <GraphicFill>
                 <Graphic>
                   <Mark>
-                    <WellKnownName>shape://dot</WellKnownName>
-                    <Fill/>
-                    <Stroke>
-                      <CssParameter name="stroke">#ADD8E6</CssParameter>
-                      <CssParameter name="stroke-width">1.0</CssParameter>
-                    </Stroke>
+                    <WellKnownName>square</WellKnownName>
+                    <Fill>
+                      <CssParameter name="fill">#5e8f52</CssParameter>
+                    </Fill>
                   </Mark>
+                  <Size>1</Size>
                 </Graphic>
               </GraphicFill>
             </Fill>
+            <VendorOption name="random">free</VendorOption>
+            <VendorOption name="random-tile-size">256</VendorOption>
+            <VendorOption name="random-symbol-count">19661</VendorOption>
           </sld:PolygonSymbolizer>
         </Rule>
       </FeatureTypeStyle>
@@ -633,6 +634,15 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 </StyledLayerDescriptor>
 ----
 ====
+
+=== Requirements Class "Stipple fills"
+
+.Mapping of the "Stipple fills" requirements class to SLD/SE constructs
+[width="90%",options="header"]
+|===
+| Construct                    | SE Equivalent
+| `stipple`                    | N/A. An `<ExternalGraphic>` image of 32 × 32 pixels, transparent where the bits are not set, inside `<Graphic>` inside `<GraphicFill>` draws the same pattern, but in the colors of the image rather than in the `color` of the Fill.
+|===
 
 // === Requirements Class "Any right-hand operands"
 // Unnecessary, as the examples are already provided in the "Core" requirements class.
