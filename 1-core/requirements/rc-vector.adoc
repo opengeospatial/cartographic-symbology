@@ -82,6 +82,7 @@ part:: An Encoding SHALL support defining a `marker` Symbolizer property as an a
 part:: A Renderer SHALL support drawing the graphical elements of a marker at the points of vector geometry (for points and line strings) and at the centroid of polygons.
 part:: A Renderer SHALL support drawing, within a single visualization pass, the markers of all features with the same `zOrder` on top of the fills and strokes of all those features, including their casings and center lines. The fill and stroke of a Graphic itself, such as the stroke of a Dot, are part of the marker.
 part:: A Renderer SHALL support drawing no marker for a `marker` property set to `null`.
+part:: A Renderer SHALL support ignoring an update of a member of a marker element that the marker does not have, so that, for example, `marker.elements[0].size: 4 px` after `marker: null` leaves the marker `null`, and no marker is drawn.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
