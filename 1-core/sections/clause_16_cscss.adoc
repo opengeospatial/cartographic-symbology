@@ -94,11 +94,30 @@ Roads Railways[viz.sd < 10000][level < 4]
 
 === Variables
 
-Variables can be defined before styling rule names with this syntax:
+Variables are defined at the top level of a style sheet, after its metadata lines, with this syntax:
 
 `@` <identifier> '`=`' <expression> '`;`'
 
 A variable (`@` <identifier>) can then be used as an expression.
+
+A variable has a single value: the one set last in the style sheet once each `.include` directive is replaced by the style sheet it includes, unless the application overrides it at run time. That value applies wherever the variable is used, also in the styling rules of the included style sheets and in the values of other variables. For example, this style sheet includes a base style and draws all of its bands 3 wide, where the base sets `@breiteBand = 2;`:
+
+[source,cscss]
+----
+.include 'xplan.cscss'
+
+@breiteBand = 3;
+----
+
+A variable can be described for the control an application offers to override it (see <<rc-variable-controls>>), with the variable followed by the properties of the VariableControl within curly brackets. Such a block does not set the value of the variable, so a style sheet that includes another can give one without repeating the value:
+
+[source,cscss]
+----
+@breiteBand = 2;
+@farbeWohnbauflaeche = #E6A082;
+@breiteBand { title: 'Breite der Bänder'; description: 'In m, beim Grundmaßstab 1:1000'; minimum: 0.5; maximum: 5; step: 0.5; override: user };
+@farbeWohnbauflaeche { title: 'Wohnbauflächen'; options: [ { value: #E6A082; title: 'Standard' }, { value: #C0504D; title: 'Kräftig' } ] };
+----
 
 === Expressions
 

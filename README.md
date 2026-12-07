@@ -43,6 +43,7 @@ _The current **published** version of OGC Symbology Conceptual Model: Core Part 
 - using [identifiers on the right side](https://docs.ogc.org/DRAFTS/18-067r4.html) of operation expressions,
 - [conditional expressions](https://docs.ogc.org/DRAFTS/18-067r4.html),
 - [variables](https://docs.ogc.org/DRAFTS/18-067r4.html),
+- [variable controls](https://docs.ogc.org/DRAFTS/18-067r4.html) for the application,
 - [arithmetic operators](https://docs.ogc.org/DRAFTS/18-067r4.html),
 - [text relation operators](https://docs.ogc.org/DRAFTS/18-067r4.html),
 - [function call expressions](https://docs.ogc.org/DRAFTS/18-067r4.html),

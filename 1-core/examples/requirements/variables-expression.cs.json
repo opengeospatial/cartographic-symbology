@@ -60,7 +60,7 @@
                     {
                       "type": "Dot",
                       "size": {
-                        "$ref": "#/$variables/dotSize"
+                        "variable": "dotSize"
                       },
                       "color": [
                         184,

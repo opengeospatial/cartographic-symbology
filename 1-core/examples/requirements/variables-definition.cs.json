@@ -52,7 +52,7 @@
                     "property": "elevation"
                   },
                   {
-                    "$ref": "#/$variables/minElevation"
+                    "variable": "minElevation"
                   }
                 ]
               },

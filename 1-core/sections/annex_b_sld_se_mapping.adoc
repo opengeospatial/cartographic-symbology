@@ -699,6 +699,15 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | VariableExpression           | N/A
 |===
 
+=== Requirements Class "Variable Controls"
+
+.Mapping of the "Variable Controls" requirements class to SLD/SE constructs
+[width="90%",options="header"]
+|===
+| Construct                    | SE Equivalent
+| VariableControl              | N/A
+|===
+
 === Requirements Class "Arithmetic Operators"
 
 .Mapping of the "Arithmetic Operators" requirements class to SLD/SE constructs

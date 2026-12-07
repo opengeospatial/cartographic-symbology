@@ -92,5 +92,18 @@ part:: A Renderer SHALL support ignoring comments when interpreting a style shee
 ====
 [%metadata]
 identifier:: /req/cscss/variables
-part:: A Producer supporting the <<rc-variables,Variables>> requirements class SHALL define variables before the styling rules using the syntax `@<identifier> = <expression>;`, and reference them as an expression using `@<identifier>`.
+part:: A Producer supporting the <<rc-variables,Variables>> requirements class SHALL define variables at the top level of the style sheet, after its metadata lines, using the syntax `@<identifier> = <expression>;`, and reference them as an expression using `@<identifier>`.
+====
+
+NOTE: A variable can be defined before, between or after the styling rules. Once an `.include` directive is replaced by the style sheet it includes, the variables defined after the directive come after the styling rules of the included style sheet, and the definition set last gives the variable its value everywhere (<<req-variables-definition,/req/variables/definition>>). A style sheet can thus include a base style sheet and redefine some of its variables.
+
+[[req-cscss-variable-controls]]
+==== Variable controls
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/cscss/variable-controls
+part:: A Producer supporting the <<rc-variable-controls,Variable Controls>> requirements class SHALL define a VariableControl at the top level of the style sheet, after its metadata lines, as the variable followed by the properties of the VariableControl class within curly brackets and a semicolon: `@<identifier> { <property>: <value>; ... };`.
+part:: A Producer SHALL encode each option of a VariableControl as an instance with a `value` property and an optional `title` property.
 ====

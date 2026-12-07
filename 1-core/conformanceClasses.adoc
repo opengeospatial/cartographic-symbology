@@ -112,4 +112,6 @@ Gradient fills are defined in Part 2 (see #86).
 
 ==== Variables (e.g., map to an app slider)
 
+==== Variable Controls (e.g., title and range of the slider)
+
 ==== Right-hand identifiers (e.g., CQL2 Property-Property comparison)

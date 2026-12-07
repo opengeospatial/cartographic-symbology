@@ -88,7 +88,21 @@ NOTE: The `size` and `color` of a Dot are the same values as the `width` and `co
 ====
 [%metadata]
 identifier:: /req/json/variables
-part:: A Producer supporting the <<rc-variables,Variables>> requirements class SHALL encode variables as members of a top-level `$variables` object, referenced using a JSON Pointer within a `$ref` property (e.g., `{ "$ref": "#/$variables/myVariable" }`).
+part:: A Producer supporting the <<rc-variables,Variables>> requirements class SHALL encode variables as members of a top-level `$variables` object, each member named after its variable, and reference them as an object with a `variable` property giving the name of the variable (e.g., `{ "variable": "myVariable" }`).
+part:: A Producer SHALL encode the value of a variable that is an instance, such as a Stroke, a Fill or a Graphic, as the object that a property taking that value would hold.
+====
+
+NOTE: A variable is referenced by its name, not by a location in a file: whichever style sheet defines or references it, a variable has a single value (<<req-variables-definition,/req/variables/definition>>). The object holding an instance can give its type (as `"type": "Stroke"`) or leave it to be inferred from where the variable is referenced, as the value of a property can.
+
+[[req-json-variable-controls]]
+==== Variable controls
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/json/variable-controls
+part:: A Producer supporting the <<rc-variable-controls,Variable Controls>> requirements class SHALL encode VariableControls as members of a top-level `$variableControls` object, each member named after the variable it describes and holding an object with the properties of the VariableControl class.
+part:: A Producer SHALL encode each option of a VariableControl as an object with a `value` property and an optional `title` property.
 ====
 
 [[req-json-include]]
@@ -100,6 +114,7 @@ part:: A Producer supporting the <<rc-variables,Variables>> requirements class S
 identifier:: /req/json/include
 part:: A Consumer SHALL support parsing an `$include` property in the top-level object, specified as either a single relative file path string or an array of relative file path strings, which includes base style sheets.
 part:: A Renderer SHALL support considering the styling rules of included style sheets before the styling rules defined by the including file.
+part:: A Renderer SHALL support merging the `$variables` of included style sheets and of the including file in the same order as their styling rules: those of the included style sheets first, in the order of `$include`, then those of the including file, a later definition of a variable replacing an earlier one.
 part:: A Renderer SHALL support including style sheets encoded as CartoSym-JSON.
 ====
 

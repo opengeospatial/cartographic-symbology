@@ -94,6 +94,10 @@ The Conditional Expressions Requirements Class specifies requirements for defini
 
 The Variables Requirements Class specifies requirements for defining variables which can be mapped to a dynamic value controlled by an application, or used to facilitate customizing a style.
 
+*<<rc-variable-controls,Requirements Class "Variable Controls">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/variable-controls)
+
+The Variable Controls Requirements Class specifies requirements for describing the control an application can offer to override a variable, such as a title, a range for a slider, or the values for a drop-down control.
+
 *<<rc-arithmetic,Requirements Class "Arithmetic Operators">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/arithmetic)
 
 The Arithmetic Operators Requirements Class specifies requirements for defining arithmetic operation expressions.
@@ -160,6 +164,7 @@ is declared by appending `-partial-concept` to the conformance URI.
 |<<rc-right-hand,Any right-hand operands>>                         |http://www.opengis.net/spec/cartosym-1/2.0/conf/right-hand
 |<<rc-conditional,Conditional Expressions>>                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/conditional
 |<<rc-variables,Variables>>                                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/variables
+|<<rc-variable-controls,Variable Controls>>                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/variable-controls
 |<<rc-arithmetic,Arithmetic Operators>>                           |http://www.opengis.net/spec/cartosym-1/2.0/conf/arithmetic
 |<<rc-text-relation,Text Relation Operators and Functions>>        |http://www.opengis.net/spec/cartosym-1/2.0/conf/text-relation
 |<<rc-functions,Function Expressions>>                            |http://www.opengis.net/spec/cartosym-1/2.0/conf/functions
