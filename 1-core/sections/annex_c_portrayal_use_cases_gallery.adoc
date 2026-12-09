@@ -88,7 +88,7 @@ Roads and railways crossing on several levels, an idea taken from the https://do
 
 .Example style for roads and railways in visualization passes, ordered by `z_order`, in CartoSym-CSS
 ====
-include::../examples/12-visualization-passes.adoc[]
+include::../examples/gallery/visualization-passes.adoc[]
 ====
 
 === Z-ordering and feature rendering passes
@@ -99,7 +99,7 @@ Neither of the two examples is better than the other. With built-in casings, thi
 
 .Example style for roads and railways with built-in casings and a feature pass, in CartoSym-CSS
 ====
-include::../examples/13-feature-passes.adoc[]
+include::../examples/gallery/feature-passes.adoc[]
 ====
 
 ////
@@ -116,14 +116,14 @@ include::../examples/13-feature-passes.adoc[]
 
 .Example style for the protected areas around Rondane, colored by kind of protection, in CartoSym-CSS
 ====
-include::../examples/10-protected-areas.adoc[]
+include::../examples/gallery/protected-areas.adoc[]
 ====
 
 === Overview map from several layers
 
 .Example style for an overview map of Rondane from several layers, in CartoSym-CSS
 ====
-include::../examples/11-rondane-overview.adoc[]
+include::../examples/gallery/rondane-overview.adoc[]
 ====
 
 === A world map from Natural Earth
