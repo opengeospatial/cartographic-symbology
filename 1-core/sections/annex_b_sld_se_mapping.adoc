@@ -881,7 +881,6 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | log10                        | N/A
 | max                          | N/A
 | min                          | N/A
-| pow                          | N/A
 | random                       | N/A
 | round                        | N/A
 | seededRandom                 | N/A

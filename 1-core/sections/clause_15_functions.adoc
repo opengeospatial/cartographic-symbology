@@ -83,7 +83,6 @@ MathFunctions : log(x : number) number
 MathFunctions : log10(x : number) number
 MathFunctions : max(x : number[1..*]) number
 MathFunctions : min(x : number[1..*]) number
-MathFunctions : pow(x : number, y : number) number
 MathFunctions : random() number
 MathFunctions : round(x : number) integer
 MathFunctions : seededRandom(seed : integer, n : integer) number

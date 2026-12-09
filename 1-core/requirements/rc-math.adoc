@@ -170,18 +170,6 @@ part:: An Encoding SHALL support defining a call to the `min` standard function 
 part:: A Renderer SHALL support evaluating `min(x, y, ...)` as the smallest of its arguments, so that `min(x)` is `x`.
 ====
 
-[[req-math-pow]]
-===== Math `pow` function
-
-[requirement]
-====
-[%metadata]
-identifier:: /req/math/pow
-part:: An Encoding SHALL support defining a call to the `pow` standard function taking two numeric arguments.
-part:: A Renderer SHALL support evaluating `pow(x, y)` as `x` raised to the power of `y`.
-part:: A Renderer SHALL support evaluating `pow(x, y)` to NULL when `x` is 0 and `y` is negative, or when `x` is negative and `y` is not an integer.
-====
-
 [[req-math-random]]
 ===== Math `random` function
 
