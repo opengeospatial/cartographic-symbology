@@ -61,7 +61,7 @@ Metadata is a container for descriptive information about a Style. It might incl
 | description  | Detailed description of the style         | string              | 0..1
 | authors      | Authors of the style                   | string              | 0..*
 | keywords     | List of keywords                  | string              | 0..*
-| geoDataClasses | Comma-separated URIs of GeoDataClasses allowing to identify data sources for which the style is suitable         | string              | 0..*
+| geoDataClasses | URIs of GeoDataClasses allowing to identify data sources for which the style is suitable         | string              | 0..*
 |===
 
 === Styles
@@ -593,9 +593,9 @@ include::../examples/requirements/core-scale.adoc[]
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| dateTime | Current visualization date and time | DateTime
+| dateTime | Current visualization date and time | TimeInstant
 | date | Current visualization date | Date
-| timeOfDay | Current visualization time of day | Time
+| timeOfDay | Current visualization time of day | TimeOfDay
 | timeInterval | Current visualization time interval | TimeInterval
 |===
 
@@ -710,7 +710,7 @@ The order in which `zOrder`, visualization passes and feature passes apply is de
 |===
 | Name | Definition | Data type and value
 | id | Identifier of data layers | string
-| type | Data type of data layers | enumeration: vector, coverage, ...
+| type | Data type of data layers | enumeration: map, vector, coverage
 |===
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers

@@ -55,8 +55,8 @@ An encoding must support an escaping mechanism in cases where the name of a feat
 | colorChannels     | Value of the Red, Green and Blue color channels | Color                 | 0..1
 | alphaChannel      | Value of the alpha (opacity) channel            | number                | 0..1
 | singleChannel     | Value of a single (gray-scale) output channel   | number                | 0..1
-| colorMap          | Color map to be applied based on singleCannel   | ValueColor            | 0..*
-| opacityMap        | Opacity map to be applied based on singleCannel | ValueOpacity          | 0..*
+| colorMap          | Color map to be applied based on singleChannel   | ValueColor            | 0..*
+| opacityMap        | Opacity map to be applied based on singleChannel | ValueOpacity          | 0..*
 |===
 
 This requirements class requires support for identifier parameter value expression for the red (`r`), green (`g`) and blue (`b`) components of

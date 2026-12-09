@@ -268,7 +268,7 @@ The following are equivalent example definitions where a _UnitPoint_ is expected
 * `UnitPoint(x: 50 pc, y: 50 pc)`
 * `{50 pc, 50 pc}`
 
-The following are equivalent example definitions where a _TextAligment_ is expected:
+The following are equivalent example definitions where a _TextAlignment_ is expected:
 
 * `left top`
 * `TextAlignment(left, top)`
