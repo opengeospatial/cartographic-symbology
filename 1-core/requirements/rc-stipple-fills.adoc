@@ -1,0 +1,53 @@
+
+[[rc-table-stipple-fills]]
+
+[requirements_class]
+.Stipple fills
+====
+[%metadata]
+identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/stipple-fills
+inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
+subject:: Style encodings and Renderers
+====
+
+.Fill class extended for stipple fills
+[width="90%",options="header"]
+|===
+| Name     | Definition                                                         | Type                                          | Multiplicity
+| stipple  | Bitmask of 32 × 32 pixels, repeated over the area to be filled     | array of 32 integers (between 0 and 4294967295), or a stipple name | 0..1
+|===
+
+[[table-stipple-names]]
+.Named stipples
+[width="90%",options="header"]
+|===
+| Name        | Pixels set | Rows of the bitmask, top row first, repeated down to the 32nd row
+| `faint`     | 12.5 %     | `#01010101`, `#08080808`, `#40404040`, `#02020202`, `#10101010`, `#80808080`, `#04040404`, `#20202020`
+| `light`     | 25 %       | `#88888888`, `#22222222`
+| `medium`    | 50 %       | `#55555555`, `#AAAAAAAA`
+| `dense`     | 62.5 %     | `#57575757`, `#BABABABA`, `#D5D5D5D5`, `#AEAEAEAE`, `#75757575`, `#ABABABAB`, `#5D5D5D5D`, `#EAEAEAEA`
+| `heavy`     | 75 %       | `#77777777`, `#DDDDDDDD`
+| `veryHeavy` | 87.5 %     | `#7F7F7F7F`, `#FBFBFBFB`, `#DFDFDFDF`, `#FEFEFEFE`, `#F7F7F7F7`, `#BFBFBFBF`, `#FDFDFDFD`, `#EFEFEFEF`
+|===
+
+[[req-stipple-fills-stipple]]
+===== Fill `stipple` property
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/stipple-fills/stipple
+part:: An Encoding SHALL support defining a `stipple` property within the `Fill` class as an array of 32 integers between 0 and 4294967295 (2^32^ − 1), each integer one row of a bitmask of 32 × 32 bits, the top row first, with the most significant bit of each integer as the leftmost bit of its row.
+part:: An Encoding SHALL support defining the `stipple` property of a `Fill` as one of the names `faint`, `light`, `medium`, `dense`, `heavy` and `veryHeavy`, each standing for the bitmask given for it in <<table-stipple-names>>.
+part:: A Renderer SHALL support filling vector geometry with the bitmask of a `stipple` property, given as an array or by name, repeated horizontally and vertically, one pixel for each bit, painting the pixels of the bits that are set in the `color` and `opacity` of the Fill, without painting the pixels of the bits that are not set.
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/stipple-fills/stipple`, in CartoSym-CSS
+====
+include::../examples/requirements/stipple-fills-stipple.adoc[]
+====
+
+NOTE: The `medium` stipple is a checkerboard of single pixels: its rows alternate between `#55555555` (binary `01010101...`, 1431655765) and `#AAAAAAAA` (binary `10101010...`, 2863311530). OpenGL's `glPolygonStipple` takes a bitmask of the same size, with its rows given from the bottom up.
+
+NOTE: Where the bitmask is anchored on the map is left to the Renderer. Anchored to the top left corner of the map, the pattern moves over the ground as the map is panned; anchored to the tiles of the current zoom level, it stays in place.

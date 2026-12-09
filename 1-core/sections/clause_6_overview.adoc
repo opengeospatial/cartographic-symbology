@@ -9,7 +9,7 @@ This Standard defines conformance classes for:
    ** portrayal capabilities of coverage data (<<rc-coverage,Section 9>>),
    ** label placement and font outlines capabilities (<<rc-labels,Section 10>>),
    ** advanced strokes capabilities, including dashed lines, casing and centerlines (<<rc-dashes,Section 11>>),
-   ** advanced fill capabilities, including hatches and stipples (<<rc-hatches,Section 12>>),
+   ** advanced fill capabilities, including hatches, random dots and stipples (<<rc-hatches,Section 12>>),
    ** using expressions as parameter values for any symbolizer properties, using identifiers in the right side of operation expressions, conditional expressions and variables (<<rc-parameter-values,Section 13>>),
    ** arithmetic operators, and text relation operators and functions (<<rc-arithmetic,Section 14>>),
    ** function call expressions and standardized functions mathematics, temporal and array relations, as well as text manipulation (<<rc-functions,Section 15>>), and

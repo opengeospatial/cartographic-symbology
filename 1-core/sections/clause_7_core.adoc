@@ -776,6 +776,7 @@ Capabilities   : labels: boolean
 Capabilities   : hillshading: boolean
 Capabilities   : fontoutlines: boolean
 Capabilities   : hatches: boolean
+Capabilities   : randomdots: boolean
 Capabilities   : stipples: boolean
 Capabilities   : dashes: boolean
 Capabilities   : casing: boolean
@@ -803,7 +804,8 @@ Capabilities   : vendor: VendorCapabilities
 | hillshading | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
 | fontoutlines | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
 | hatches | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
-| stipples | Support for <<rc-stipples, Stipple Fills>> | boolean (true if supported, false otherwise)
+| randomdots | Support for <<rc-random-dot-fills,Density Random Dot Fills>> | boolean (true if supported, false otherwise)
+| stipples | Support for <<rc-stipple-fills,Stipple Fills>> | boolean (true if supported, false otherwise)
 | dashes | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
 | casing | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
 | parametervalues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
