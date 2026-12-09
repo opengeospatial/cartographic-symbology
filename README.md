@@ -53,15 +53,15 @@ _The current **published** version of OGC Symbology Conceptual Model: Core Part 
 ### Encodings
 
 - [CartoSym-JSON](https://docs.ogc.org/DRAFTS/18-067r4.html) which can be readily parsed by a generic JSON parser.
-CartoSym-JSON inherits and extends [CQL2-JSON](https://docs.ogc.org/DRAFTS/21-065r1.html#cql2-json) for expressions used in selectors and parameter values.
-See [example style sheet](https://github.com/opengeospatial/styles-and-symbology/blob/main/1-core/examples/2-vector-polygon.cs.json) and [JSON Schema](https://github.com/opengeospatial/styles-and-symbology/blob/main/1-core/schemas/CartoSym-JSON.schema.json).
+CartoSym-JSON inherits and extends [CQL2-JSON](https://docs.ogc.org/is/21-065r2/21-065r2.html#cql2-json) for expressions used in selectors and parameter values.
+See [example style sheet](https://github.com/opengeospatial/cartographic-symbology/blob/main/1-core/examples/2-vector-polygon.cs.json) and [JSON Schema](https://github.com/opengeospatial/cartographic-symbology/blob/main/1-core/schemas/CartoSym-JSON.schema.json).
 - [CartoSym-CSS](https://docs.ogc.org/DRAFTS/18-067r4.html), a more expressive encoding inspired from Web CSS and other cartographic CSS-like styling languages (e.g., GeoCSS, CartoCSS, MapCSS, GNOSIS CMSS) which is better suited to hand-edit styles.
-CartoSym-CSS inherits and extends [CQL2-Text](https://docs.ogc.org/DRAFTS/21-065r1.html#cql2-text) for expressions used in selectors and parameter values.
+CartoSym-CSS inherits and extends [CQL2-Text](https://docs.ogc.org/is/21-065r2/21-065r2.html#cql2-text) for expressions used in selectors and parameter values.
 See [example style sheets](https://github.com/opengeospatial/cartographic-symbology/tree/main/1-core/examples) and ANTLR 4 BNF grammars for the [lexer](https://github.com/opengeospatial/cartographic-symbology/blob/main/1-core/schemas/CartoSymCSSLexer.g4) and [parser](https://github.com/opengeospatial/cartographic-symbology/blob/main/1-core/schemas/CartoSymCSSParser.g4).
 
 The following requirements classes are planned for the next parts of the standard:
 
-## [Part 2](https://github.com/opengeospatial/styles-and-symbology/tree/main/2-shapes) Requirements classes
+## [Part 2](https://github.com/opengeospatial/cartographic-symbology/tree/main/2-shapes) Requirements classes
 
 ### Advanced Stroke and Fills
 
@@ -79,7 +79,7 @@ The following requirements classes are planned for the next parts of the standar
 - extrusion of vector features (with min and max height),
 - image outlines
 
-## [Part 3](https://github.com/opengeospatial/styles-and-symbology/tree/main/3-geometry) Requirements classes
+## [Part 3](https://github.com/opengeospatial/cartographic-symbology/tree/main/3-geometry) Requirements classes
 
 ### Additional Expression capabilities
 
@@ -88,7 +88,7 @@ The following requirements classes are planned for the next parts of the standar
 - geometry manipulation standard functions,
 - symbolizer geometry
 
-## [Part 4](https://github.com/opengeospatial/styles-and-symbology/tree/main/4-coverageplus) Requirements classes
+## [Part 4](https://github.com/opengeospatial/cartographic-symbology/tree/main/4-coverageplus) Requirements classes
 
 ### Advanced Coverage Styling
 
@@ -105,7 +105,7 @@ Join the OGC Cartographic Symbology [mailing list](https://lists.ogc.org/mailman
 
 Visit the OGC Cartographic Symbology [project on the OGC portal](https://portal.ogc.org/files/?artifact_id=37164) after signing the [Observer Agreement](https://portal.ogc.org/files/?artifact_id=92169).
 
-Most work on the specification takes place in [GitHub issues](https://github.com/opengeospatial/styles-and-symbology/issues),
+Most work on the specification takes place in [GitHub issues](https://github.com/opengeospatial/cartographic-symbology/issues),
 so browse there to get a good idea of what is happening, as well as past decisions.
 
 ## Contributing
@@ -114,7 +114,7 @@ The contributor understands that any contributions, if accepted by the OGC Membe
 
 The OGC Cartographic Symbology Standards Working Group (SWG) is the group at OGC responsible for the stewardship of the standard, but is working to do as much work in public as possible.
 
-* [Open issues](https://github.com/opengeospatial/styles-and-symbology/issues)
-* [Copy of License Language](https://raw.githubusercontent.com/opengeospatial/styles-and-symbology/main/LICENSE)
+* [Open issues](https://github.com/opengeospatial/cartographic-symbology/issues)
+* [Copy of License Language](https://raw.githubusercontent.com/opengeospatial/cartographic-symbology/main/LICENSE)
 
 Pull Requests from contributors are welcomed. However, please note that by sending a Pull Request or Commit to this GitHub repository, you are agreeing to the terms in the [Observer Agreement](https://portal.ogc.org/files/?artifact_id=37164).
