@@ -1109,7 +1109,7 @@
       "enum": [ "and", "or", "not", "=", "<>", "<", ">", "<=", ">=", "like", "contains", "startsWith", "endsWith", "between", "in", "isNull", "a_containedBy", "a_contains", "a_equals", "a_overlaps" ]
     },
     "numericOperators": {
-      "enum": [ "+", "-", "*", "/", "^", "%", "div", "bitAnd", "bitOr", "bitXor", "<<", ">>", "bitNot" ]
+      "enum": [ "+", "-", "*", "/", "^", "%", "div", "bitAnd", "bitOr", "bitXor", "leftShift", "rightShift", "bitNot" ]
     },
     "characterOperators": {
       "enum": [ "casei", "accenti", "lowerCase", "upperCase", "concatenate", "substitute", "format" ]
@@ -1128,7 +1128,7 @@
         { "if": { "properties": { "op": { "enum": [ "a_containedBy", "a_contains", "a_equals", "a_overlaps" ] } } }, "then": { "$ref": "#/$defs/arrayPredicate" } },
         { "if": { "properties": { "op": { "enum": [ "+", "-", "*", "/", "^", "%", "div" ] } } }, "then": { "$ref": "#/$defs/arithmeticExpression" } },
         { "if": { "properties": { "op": { "enum": [ "bitAnd", "bitOr", "bitXor" ] } } }, "then": { "$ref": "#/$defs/bitwiseLogical" } },
-        { "if": { "properties": { "op": { "enum": [ "<<", ">>" ] } } }, "then": { "$ref": "#/$defs/bitwiseShift" } },
+        { "if": { "properties": { "op": { "enum": [ "leftShift", "rightShift" ] } } }, "then": { "$ref": "#/$defs/bitwiseShift" } },
         { "if": { "properties": { "op": { "const": "bitNot" } } }, "then": { "$ref": "#/$defs/bitwiseNot" } },
         { "if": { "properties": { "op": { "const": "casei" } } }, "then": { "$ref": "#/$defs/casei" } },
         { "if": { "properties": { "op": { "const": "accenti" } } }, "then": { "$ref": "#/$defs/accenti" } },
@@ -1553,7 +1553,7 @@
       "properties": {
         "op": {
           "type": "string",
-          "enum": [ "<<", ">>" ]
+          "enum": [ "leftShift", "rightShift" ]
         },
         "args": {
             "type": "array",
