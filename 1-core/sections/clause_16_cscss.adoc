@@ -530,6 +530,11 @@ include::../examples/5-coverage-dem.adoc[]
 include::../examples/6-coverage-sentinel2.adoc[]
 ====
 
+.Example style rendering the height above a river (a relative elevation model) with a color map using "Basic Coverage Styling" requirements class, in CartoSym-CSS
+====
+include::../examples/14-coverage-rem.adoc[]
+====
+
 ==== Arithmetic Operations (with Basic Coverage Styling)
 
 .Example style rendering NDVI with color map using "Basic Coverage Styling" requirements class, in CartoSym-CSS
