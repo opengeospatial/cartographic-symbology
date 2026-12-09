@@ -909,7 +909,7 @@ The following types of literals are defined:
 * An integer literal represents a whole numeric value, of type `integer` (CSCSS example: `123`)
 * A real literal represents a real number (integer, fractional or irrational number), of type `number` (CSCSS example: `0.85`)
 * Text literals are Unicode character strings, of type `string` (CSCSS example: `'København'`)
-* A null literal represents an unset value (CSCSS example: `null`)
+* A null literal represents a missing or unknown value, as NULL in CQL2 (CSCSS example: `null`). A Symbolizer property set to `null` has that value: it is not left to the other StylingRules or to the default values (see <<req-parameter-values-null>>)
 * Enumeration value literals allow to refer by name to a set of pre-defined values associated with the context where they are used (CSCSS example: `vector`)
 * Boolean literals are a specialized type of enumeration literals which are either true or false, of type `boolean` (CSCSS example: `false`)
 * Array literals (see <<array-expressions,Array Expressions>>) (CSCSS example: `(1, 2, 3)`)
@@ -1253,6 +1253,8 @@ include::../examples/requirements/core-default-values.adoc[]
 
 NOTE: The default Marker applies to features of every geometry type, so that every feature is visible by default. A style that sets no marker therefore draws a Dot at each point, at each vertex of a line and at the centroid of each polygon. A typical base style unsets the marker for lines and polygons, unless it wants this default behavior, for example with `[dataLayer.featuresGeometryDimension > 0] { marker: null; }` in CSCSS. An empty list of elements (`marker: { elements: [] }`) also unsets it, while an empty `marker: { }` still yields the default Dot.
 
+NOTE: A property set to `null` by a selected StylingRule is set, so the default value does not apply to it: `fill: null`, `stroke: null` and `marker: null` draw no fill, no stroke and no marker (<<req-vector-fill>>, <<req-vector-stroke>>, <<req-vector-marker>>), and a later selected rule can set them again. A style converted from a format where a rule draws only the symbols it lists, such as QGIS, SLD/SE or MapLibre, can therefore start with a base rule that removes the default Fill, Stroke and Marker for every feature and every rendering pass: `{ fill: null; stroke: null; marker: null; }` in CSCSS.
+
 [[vendor-extensions]]
 === Vendor Extensions
 
@@ -1275,17 +1277,18 @@ NOTE: For this reason, the same property might be assigned different Parameter V
 
 Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
 
-////
-   Cartographic Symbology Painter's algorithm
+Together, they give the following order, where the elements of a feature (fill, casing, main stroke, center line and marker) are those of <<rc-vector, Basic Vector Features Styling>> and <<rc-casing, Casing and Centerline>>:
 
-      For each viz.pass:
-         For each distinct zOrder:
-            (if applicable, for each built-in Casing pass:)
-               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
-                  For each feature / cell: (of equal z order)
-                     For each feature.pass:
-                        Render feature symbolizer
-////
+* For each visualization pass, in increasing order (<<req-core-passes>>):
+** For each `zOrder`, in increasing order (<<req-core-z-order>>), taken from feature pass 0 (<<req-vector-feature-passes>>):
+*** For each data layer, its features and coverage cells with that `zOrder`:
+**** If a rule that tests `feature.pass` selects one of those features, feature by feature (<<req-vector-feature-passes>>):
+***** For each feature, each of its feature passes in increasing order: its fill, casing, main stroke, center line and marker.
+**** Otherwise, element by element:
+***** The fills of all those features, then their casings, main strokes, center lines and markers (<<req-vector-stroke>>, <<req-vector-marker>>, <<req-casing-casing>>, <<req-casing-center>>).
+* Labels, on top of all features and coverage cells (<<rc-labels>>).
+
+NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all data layers are drawn in a pass before the next pass begins. Data layers whose features are drawn feature by feature and data layers drawn element by element can share a `zOrder`, each being drawn in its own way.
 
 .Cartographic Symbology Visual Ordering Constructs
 [width="90%",options="header"]
@@ -1298,3 +1301,39 @@ Three constructs change the order in which features and coverage cells are drawn
 | pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
                                                                       different symbolization before rendering next data point.
 |===
+
+[[visualization-passes]]
+==== Visualization passes
+
+The visualization passes of a style are pass 0 and each pass whose number a selector of the style compares `viz.pass` to with the `=` operator, such as pass 1 for `[viz.pass = 1]`. The number can depend on the properties of a feature, as in `[viz.pass = 2 * level + 1]`, and can be negative. A selector that tests `viz.pass` in another way, such as `[viz.pass > 0]`, chooses among these passes, but adds none of its own.
+
+In each pass, the selectors are evaluated with `viz.pass` set to that pass, and the Symbolizer of a feature or coverage cell results from all the StylingRules that select it, starting from the same default values in every pass. Which passes draw a feature or coverage cell is a separate matter, and changes no property: pass 0 draws all of them, as specified by <<req-core-symbolizer>>, while a pass other than 0 draws only those selected by a rule that tests `viz.pass` in that pass.
+
+[[req-core-passes]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/passes
+part:: A Renderer SHALL support rendering visualization pass 0 and each visualization pass whose number a selector of the style compares `viz.pass` to with the `=` operator, in increasing order, drawing all data layers in a pass before the next pass begins.
+part:: A Renderer SHALL support resolving the Symbolizer of a feature or coverage cell in each visualization pass from all the StylingRules that select it with `viz.pass` set to that pass, using the same default values in every pass.
+part:: A Renderer SHALL support portraying every feature and coverage cell in visualization pass 0, as specified by <<req-core-symbolizer>>.
+part:: A Renderer SHALL support portraying a feature or coverage cell in a visualization pass other than 0 only if at least one StylingRule that selects it in that pass sets a Symbolizer property and has a `selector`, or a parent rule with a `selector`, that refers to `viz.pass`.
+====
+
+.CartoSym-CSS example: a rule that does not test `viz.pass` draws in pass 0 only
+[source]
+----
+// Drawn in pass 0 only: no rule that selects the zones tests viz.pass
+Zones { marker: null; fill: { color: lightGray; }; }
+
+// Drawn in passes 0 and 1, with zOrder 2 in both
+Roads
+{
+   zOrder: 2;
+   marker: null;
+   [viz.pass = 0] { stroke: { color: black; width: 5 px; }; }
+   [viz.pass = 1] { stroke: { color: white; width: 3 px; }; }
+}
+----
+
+NOTE: A rule that does not test `viz.pass`, such as the `Zones` rule or the `zOrder` of the `Roads` rule above, still sets properties in every pass, but does not by itself draw anything in a pass other than 0. Without that condition, the zones would be drawn a second time in pass 1, over the black strokes of pass 0. A nested rule is the same as a rule whose selector combines its own with those of its parent rules, so a nested rule tests `viz.pass` when one of its parents does. A rule such as `[viz.pass > 0] { ... }` draws in every pass after 0 that the style has, without adding a pass. Feature passes (<<req-vector-feature-passes>>) work the same way within each visualization pass, and are checked separately: a rule that tests only `viz.pass` draws in feature pass 0 only.
