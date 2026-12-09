@@ -5,8 +5,6 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
 {
    // Do not show Landcover layer by default
    visibility: false;
-   // No default Dot at each polygon's centroid
-   marker: null;
 
    // Show land cover if zoomed in more than 1:200,000 for data valid within visualization's selected time range
    [viz.sd < 200000 and validDate >= viz.timeInterval.start.date and validDate <= viz.timeInterval.end.date]
@@ -55,7 +53,8 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
                   color: #1f4e79;
                };
             )
-         ]};
+         ];
+         placement: { at: [ centroids ] } };
          // Add icons at centroid based on land cover class property
          [class = 'bog']
          {

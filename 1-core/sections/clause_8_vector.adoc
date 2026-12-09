@@ -5,7 +5,7 @@
 
 This requirements class adds support for defining how to Fill and render the Stroke of vector geometry.
 In addition, it defines the ability to specify a Marker consisting of one or more Graphic, to be
-rendered at the exact location of point geometry, at the centroid of polygon geometry, or at each point of line geometry.
+rendered at the exact location of point geometry and, where its placement says so, at the vertices of line geometry or at the centroid of polygon geometry.
 
 ==== Symbolizer extension for vector features
 
@@ -34,7 +34,7 @@ The following four new Symbolizer properties are defined by this requirements cl
 | Name   | Definition                                                       | Data type and value  | Multiplicity
 | fill   | Fill to fill inside of geometries                                | Fill                 | 0..1
 | stroke | Stroke to render geometry outlines                               | Stroke               | 0..1
-| marker | Marker to render at geometries points or centroid (for polygons) | Marker               | 0..1
+| marker | Marker to render at the points, vertices or centroids of the geometry, as its `placement` says | Marker | 0..1
 | font   | Font of the Text graphics of the marker and label, for the properties they don't set (<<req-vector-font-inheritance>>) | Font | 0..1
 |===
 
@@ -221,6 +221,18 @@ Consequently, either the unit of measure is determined through the uom code dire
 ....
 @startuml
 Marker --|> MultiGraphic
+Marker : placement: MarkerPlacement [0..1]
+Marker *-- MarkerPlacement
+MarkerPlacement : at: MarkerPlace [1..*]
+
+enum MarkerPlace {
+  points
+  vertices
+  interior
+  first
+  last
+  centroids
+}
 
 MultiGraphic : elements: Graphic [0..*]
 MultiGraphic : font: Font [0..1]
@@ -231,6 +243,24 @@ Graphic : position: UnitPoint
 Graphic : opacity: number
 @enduml
 ....
+
+A Marker adds where it is drawn to a MultiGraphic:
+
+.Marker class
+[width="90%",options="header"]
+|===
+| Name      | Definition        | Data type and value   | Multiplicity
+| placement | Where the marker is drawn (<<req-vector-marker>>); `{ at: [ points ] }` if not set | MarkerPlacement | 0..1
+|===
+
+.MarkerPlacement class
+[width="90%",options="header"]
+|===
+| Name      | Definition        | Data type and value   | Multiplicity
+| at        | The places at which the marker is drawn: `points` (point geometry), `vertices` (each vertex of line geometry and of polygon rings), `interior` (the vertices of line geometry other than its first and last), `first` and `last` (the first and the last vertex of line geometry), `centroids` (the centroid of polygon geometry) | MarkerPlace | 1..*
+|===
+
+The graphics of a marker are placed as a whole at each place, as for a single point.
 
 A Marker inherits from a MultiGraphic which can contain multiple graphical elements:
 

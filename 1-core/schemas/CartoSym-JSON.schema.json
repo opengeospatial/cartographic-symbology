@@ -185,7 +185,8 @@
        ]
     },
     "marker": {
-       "$comment": "An expression, a MultiGraphic if it has elements, otherwise null or properties overriding those of the graphic (see graphic).",
+       "$comment": "An expression, a MultiGraphic if it has elements, otherwise null or properties overriding those of the graphic (see graphic). Its placement says where it is drawn (/req/vector/marker).",
+       "properties": { "placement": { "$ref": "#/$defs/markerPlacement" } },
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
        "else": {
@@ -553,6 +554,22 @@
           "type": { "$ref": "#/$defs/characterExpression" },
           "ext": { "$ref": "#/$defs/characterExpression" },
           "sprite": { "$ref": "#/$defs/characterExpression" }
+       }
+    },
+    "markerPlacement": {
+       "$comment": "Where a marker is drawn (/req/vector/marker); without it, or without at, at points only.",
+       "if": { "$ref": "#/$defs/isExpressionObject" },
+       "then": { "$ref": "#/$defs/idOrFnExpression" },
+       "else": {
+          "type": "object",
+          "properties":
+          {
+             "at": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "enum": [ "points", "vertices", "interior", "first", "last", "centroids" ] }
+             }
+          }
        }
     },
     "labelPlacement": {

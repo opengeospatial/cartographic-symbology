@@ -4,8 +4,6 @@
 Roads[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 1]
 {
    visibility: false;
-   // No default Dot at each vertex
-   marker: null;
 
    [viz.sd < 200000 and class <> 'path' and validDate >= viz.timeInterval.start.date and validDate <= viz.timeInterval.end.date]
    {
@@ -47,7 +45,7 @@ Roads[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 1]
                size: 4 m; // Alias for base Shape class stroke width
                color: white;
             }
-         ] };
+         ]; placement: { at: [ vertices ] } };
          [class = 'national' or class = 'european']
          {
             stroke.width: 12.0 m;
