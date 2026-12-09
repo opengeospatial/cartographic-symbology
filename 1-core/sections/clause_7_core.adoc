@@ -478,8 +478,8 @@ Visualization : sd: number
 Visualization : pass: integer
 Visualization *-- TimeInstant : dateTime
 Visualization *-- TimeInterval : timeInterval
-Visualization --o Date : date
-Visualization --o TimeOfDay : timeOfDay
+Visualization *-- Date : date
+Visualization *-- TimeOfDay : timeOfDay
 
 class DataLayer
 DataLayer : id: string
