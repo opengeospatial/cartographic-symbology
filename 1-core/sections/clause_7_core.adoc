@@ -1105,9 +1105,6 @@ CSCSS examples:
 * `DateTime(year: 2022, month: april, day: 6)`
 * `Color(r: 20, g: 100, b: 80)`)
 
-// We should probably consider including operators for accessing instance members, and indexing array elements.
-// As new requirements classes ?
-
 An _instance literal_ is a special type of instance expression assigning only literal expressions to its member components.
 
 A Symbolizer may either set an object property with a complete new instance, or specifically override a particular member of that object property.
@@ -1149,6 +1146,61 @@ part:: A Renderer SHALL support resolving instance expressions to an object of t
 .Example style for `/req/core/instances`, in CartoSym-CSS
 ====
 include::../examples/requirements/core-instances.adoc[]
+====
+
+[[member-access-expressions]]
+==== Member Access and Indexing Expressions
+
+A _member access_ expression takes the value of a member of the object that an expression evaluates to, for example a member of an instance, by the name of that member.
+An _indexing_ expression takes the element of the array that an expression evaluates to, at a given position, the first element being at position 0.
+Both work on any expression, not only on a property: a member access can follow an indexing, and the other way round.
+
+CSCSS examples:
+
+* `drehwinkel.value`
+* `zweckbestimmung[0].allgemein`
+* `elements[n - 1]`
+
+In CartoSym-CSS, an unquoted `a.b` is a member access, as is `a[0].b` for the member of an element; a quoted `"a.b"` is a single property whose name contains a dot, as in CQL2.
+
+[[req-core-member-access]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/member-access
+part:: An Encoding SHALL support defining a member access expression on any expression, given the name of a member.
+part:: A Renderer SHALL support evaluating a member access expression to the value of the member of that name of the object that its first operand evaluates to.
+part:: A Renderer SHALL support evaluating a member access expression to NULL when its first operand is NULL, is not an object, or has no member of that name.
+====
+
+[[req-core-indexing]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/indexing
+part:: An Encoding SHALL support defining an indexing expression on any expression, given an index that is any expression.
+part:: A Renderer SHALL support evaluating an indexing expression to the element of the array that its first operand evaluates to, at the position that the index evaluates to, the first element being at position 0.
+part:: A Renderer SHALL support evaluating an indexing expression to NULL when its first operand is NULL or is not an array, or when the index is NULL, is not an integer, or is outside the array.
+====
+
+NOTE: Testing with `isNull` the value of a path such as `zweckbestimmung[0].allgemein` tells whether any of its steps is missing.
+
+In CartoSym-JSON, a member access is an operation with `"op": "."`, whose arguments are the expression and the name of the member as a string; an indexing is an operation with `"op": "[]"`, whose arguments are the expression and the index.
+The path `zweckbestimmung[0].allgemein` is written as follows.
+A `{ "property": "a.b" }` remains a single property whose name contains a dot, as in CQL2-JSON.
+
+.Member access and indexing in CartoSym-JSON
+====
+[source,json]
+----
+{
+   "op": ".",
+   "args": [
+      { "op": "[]", "args": [ { "property": "zweckbestimmung" }, 0 ] },
+      "allgemein"
+   ]
+}
+----
 ====
 
 [[cscss-default-values]]

@@ -1137,8 +1137,10 @@
         { "if": { "properties": { "op": { "const": "substitute" } } }, "then": { "$ref": "#/$defs/substitute" } },
         { "if": { "properties": { "op": { "const": "format" } } }, "then": { "$ref": "#/$defs/format" } },
         { "if": { "properties": { "op": { "const": "?:" } } }, "then": { "$ref": "#/$defs/conditionalExpression" } },
+        { "if": { "properties": { "op": { "const": "." } } }, "then": { "$ref": "#/$defs/memberAccess" } },
+        { "if": { "properties": { "op": { "const": "[]" } } }, "then": { "$ref": "#/$defs/indexing" } },
         {
-          "if": { "properties": { "op": { "not": { "anyOf": [ { "$ref": "#/$defs/booleanOperators" }, { "$ref": "#/$defs/numericOperators" }, { "$ref": "#/$defs/characterOperators" }, { "const": "?:" } ] } } } },
+          "if": { "properties": { "op": { "not": { "anyOf": [ { "$ref": "#/$defs/booleanOperators" }, { "$ref": "#/$defs/numericOperators" }, { "$ref": "#/$defs/characterOperators" }, { "enum": [ "?:", ".", "[]" ] } ] } } } },
           "then": { "$ref": "#/$defs/functionCall" }
         }
       ]
@@ -1713,6 +1715,40 @@
              { "$ref": "#/$defs/boolExpression" },
              { "$ref": "#/$defs/anyExpression" },
              { "$ref": "#/$defs/anyExpression" }
+          ]
+        }
+      }
+    },
+    "memberAccess": {
+      "$comment": "The member of the object that an expression evaluates to: the second argument is the name of the member.",
+      "type": "object",
+      "required": [ "op", "args" ],
+      "properties": {
+        "op": { "type": "string", "enum": [ "." ] },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+             { "$ref": "#/$defs/argument" },
+             { "type": "string" }
+          ]
+        }
+      }
+    },
+    "indexing": {
+      "$comment": "The element of the array that an expression evaluates to: the second argument is the position, counted from 0, as any numeric expression.",
+      "type": "object",
+      "required": [ "op", "args" ],
+      "properties": {
+        "op": { "type": "string", "enum": [ "[]" ] },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+             { "$ref": "#/$defs/argument" },
+             { "$ref": "#/$defs/numericExpression" }
           ]
         }
       }
