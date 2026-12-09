@@ -1255,6 +1255,7 @@ The following default values are defined by this encoding.
 |===
 | Name           | Default value
 | elements       | Single default Dot
+| placement      | `{ at: [ points ] }`
 |===
 
 .Dot class default values
@@ -1307,7 +1308,7 @@ include::../examples/requirements/core-default-values.adoc[]
 
 <<fig-example-1-core>> in the CartoSym-CSS clause shows the default values applied to land cover polygons.
 
-NOTE: The default Marker applies to features of every geometry type, so that every feature is visible by default. A style that sets no marker therefore draws a Dot at each point, at each vertex of a line and at the centroid of each polygon. A typical base style unsets the marker for lines and polygons, unless it wants this default behavior, for example with `[dataLayer.featuresGeometryDimension > 0] { marker: null; }` in CSCSS. An empty list of elements (`marker: { elements: [] }`) also unsets it, while an empty `marker: { }` still yields the default Dot.
+NOTE: The default Marker is drawn at points only (`placement: { at: [ points ] }`), so that every feature is visible by default: lines and polygons have their default stroke and fill, and points the default Dot. A style that wants a marker at the vertices of lines or at the centroids of polygons lists them in the `at` of the marker's `placement` (<<req-vector-marker>>). An empty list of elements (`marker: { elements: [] }`) unsets the marker, while an empty `marker: { }` still yields the default Dot.
 
 NOTE: A property set to `null` by a selected StylingRule is set, so the default value does not apply to it: `fill: null`, `stroke: null` and `marker: null` draw no fill, no stroke and no marker (<<req-vector-fill>>, <<req-vector-stroke>>, <<req-vector-marker>>), and a later selected rule can set them again. A style converted from a format where a rule draws only the symbols it lists, such as QGIS, SLD/SE or MapLibre, can therefore start with a base rule that removes the default Fill, Stroke and Marker for every feature and every rendering pass: `{ fill: null; stroke: null; marker: null; }` in CSCSS.
 

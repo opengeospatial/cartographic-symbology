@@ -92,7 +92,9 @@ include::../examples/requirements/vector-units.adoc[]
 [%metadata]
 identifier:: /req/vector/marker
 part:: An Encoding SHALL support defining a `marker` Symbolizer property as an array of graphical elements (Graphics).
-part:: A Renderer SHALL support drawing the graphical elements of a marker at the points of vector geometry (for points and line strings) and at the centroid of polygons.
+part:: An Encoding SHALL support defining a `placement` of a marker, whose `at` member lists one or more of `points`, `vertices`, `interior`, `first`, `last` and `centroids`.
+part:: A Renderer SHALL support drawing the graphical elements of a marker at the places listed in the `at` of its `placement`: `points` at each point of point geometry, `vertices` at each vertex of line geometry and of the rings of polygon geometry, `interior` at each vertex of line geometry other than its first and last, `first` and `last` at the first and the last vertex of line geometry, and `centroids` at the centroid of polygon geometry.
+part:: A Renderer SHALL support treating each point, line and polygon of a multi-geometry as one geometry for these places, and drawing a marker only once at a place listed more than once.
 part:: A Renderer SHALL support drawing, within a single visualization pass, the markers of all features of a data layer with the same `zOrder` on top of the fills and strokes of all those features, including their casings and center lines, unless those features are drawn feature by feature (<<req-vector-feature-passes>>). The fill and stroke of a Graphic itself, such as the stroke of a Dot, are part of the marker.
 part:: A Renderer SHALL support drawing no marker for a `marker` property set to `null`.
 part:: A Renderer SHALL support ignoring an update of a member of a marker element that the marker does not have, so that, for example, `marker.elements[0].size: 4 px` after `marker: null` leaves the marker `null`, and no marker is drawn.

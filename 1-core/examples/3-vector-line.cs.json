@@ -43,9 +43,7 @@
         ]
       },
       "symbolizer": {
-        "$comment": "No default Dot at each vertex",
-        "visibility": false,
-        "marker": null
+        "visibility": false
       },
       "nestedRules": [
         {
@@ -246,7 +244,12 @@
                       },
                       "color": "white"
                     }
-                  ]
+                  ],
+                  "placement": {
+                    "at": [
+                      "vertices"
+                    ]
+                  }
                 }
               },
               "nestedRules": [
