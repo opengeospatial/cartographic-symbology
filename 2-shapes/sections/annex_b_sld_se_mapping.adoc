@@ -167,17 +167,16 @@ Standard.
 ----
 ====
 
-=== Requirements Class "Joins and Caps"
+=== Requirements Class "Joins"
 
-.Mapping of the "Joins and Caps" requirements class to SLD/SE constructs
+.Mapping of the "Joins" requirements class to SLD/SE constructs
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
 | join                         | `<Stroke>` with `<SvgParameter>` (stroke-linejoin) for SE 1.1.0, `<CssParameter>` for SLD 1.0.0
-| cap                          | `<Stroke>` with `<SvgParameter>` (stroke-linecap) for SE 1.1.0, `<CssParameter>` for SLD 1.0.0
 |===
 
-.SLD Example encoding style using "Joins and Caps" requirements class
+.SLD Example encoding style using "Joins" requirements class
 ====
 [source,sld]
 ----
@@ -190,7 +189,7 @@ Standard.
       <UserStyle>
          <se:Name>Styling a land use layer</se:Name>
          <se:Description>
-            <se:Abstract>Styling land use data with Style &amp; Symbology Joins and Caps</se:Abstract>
+            <se:Abstract>Styling land use data with Style &amp; Symbology Joins</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
             <se:Rule>
@@ -203,7 +202,6 @@ Standard.
                      <se:SvgParameter name="stroke">#000000</se:SvgParameter>
                      <se:SvgParameter name="stroke-width">1</se:SvgParameter>
                      <se:SvgParameter name="stroke-linejoin">round</se:SvgParameter>
-                     <se:SvgParameter name="stroke-linecap">round</se:SvgParameter>
                   </se:Stroke>
                </se:LineSymbolizer>
             </se:Rule>

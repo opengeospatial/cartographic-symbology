@@ -1,0 +1,327 @@
+{
+  "metadata": {
+    "title": "Roads and railways with casings and a feature pass",
+    "description": "Roads and railways at Oslo S and Kværner, Oslo, with built-in casings, ordered by z_order (0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes two zOrder values: the railways, then the roads. The railway bridges get a white line in feature pass -1."
+  },
+  "stylingRules": [
+    {
+      "$comment": "Roads in tunnels are faded",
+      "selector": {
+        "op": "=",
+        "args": [
+          {
+            "sysId": "dataLayer.id"
+          },
+          "Transport"
+        ]
+      },
+      "symbolizer": {
+        "visibility": false,
+        "opacity": {
+          "op": "?:",
+          "args": [
+            {
+              "op": "=",
+              "args": [
+                {
+                  "property": "tunnel"
+                },
+                true
+              ]
+            },
+            0.4,
+            1
+          ]
+        },
+        "zOrder": {
+          "op": "+",
+          "args": [
+            {
+              "op": "*",
+              "args": [
+                2,
+                {
+                  "property": "z_order"
+                }
+              ]
+            },
+            1
+          ]
+        },
+        "marker": null
+      },
+      "nestedRules": [
+        {
+          "selector": {
+            "op": "or",
+            "args": [
+              {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "municipal"
+                ]
+              },
+              {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "private"
+                ]
+              }
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "stroke": {
+              "color": [
+                255,
+                255,
+                255
+              ],
+              "width": {
+                "px": 3.0
+              },
+              "casing": {
+                "color": [
+                  179,
+                  169,
+                  152
+                ],
+                "width": {
+                  "px": 0.75
+                },
+                "cap": "butt"
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "class"
+              },
+              "county"
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "stroke": {
+              "color": [
+                253,
+                231,
+                160
+              ],
+              "width": {
+                "px": 4.5
+              },
+              "casing": {
+                "color": [
+                  196,
+                  154,
+                  60
+                ],
+                "width": {
+                  "px": 0.75
+                },
+                "cap": "butt"
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "class"
+              },
+              "national"
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "stroke": {
+              "color": [
+                249,
+                191,
+                99
+              ],
+              "width": {
+                "px": 6.5
+              },
+              "casing": {
+                "color": [
+                  184,
+                  116,
+                  42
+                ],
+                "width": {
+                  "px": 0.75
+                },
+                "cap": "butt"
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "class"
+              },
+              "european"
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "stroke": {
+              "color": [
+                240,
+                138,
+                93
+              ],
+              "width": {
+                "px": 7.5
+              },
+              "casing": {
+                "color": [
+                  168,
+                  69,
+                  42
+                ],
+                "width": {
+                  "px": 0.75
+                },
+                "cap": "butt"
+              }
+            }
+          }
+        },
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "class"
+              },
+              "railway"
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "zOrder": {
+              "op": "*",
+              "args": [
+                2,
+                {
+                  "property": "z_order"
+                }
+              ]
+            },
+            "stroke": {
+              "color": [
+                255,
+                255,
+                255
+              ],
+              "width": {
+                "px": 1.5
+              },
+              "casing": {
+                "color": [
+                  61,
+                  68,
+                  80
+                ],
+                "width": {
+                  "px": 0.75
+                }
+              },
+              "dashPattern": [
+                {
+                  "px": 5.0
+                },
+                {
+                  "px": 5.0
+                }
+              ],
+              "cap": "butt"
+            }
+          }
+        },
+        {
+          "$comment": "Drawn before the railway on it: each railway of this zOrder is drawn whole, pass -1 before pass 0",
+          "selector": {
+            "op": "and",
+            "args": [
+              {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "sysId": "feature.pass"
+                      },
+                      -1
+                    ]
+                  },
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "class"
+                      },
+                      "railway"
+                    ]
+                  }
+                ]
+              },
+              {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "bridge"
+                  },
+                  true
+                ]
+              }
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "stroke": {
+              "color": [
+                255,
+                255,
+                255
+              ],
+              "width": {
+                "px": 6.0
+              },
+              "casing": {
+                "color": [
+                  61,
+                  68,
+                  80
+                ],
+                "width": {
+                  "px": 1.0
+                }
+              },
+              "cap": "butt"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
