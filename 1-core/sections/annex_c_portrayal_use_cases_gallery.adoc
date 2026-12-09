@@ -93,24 +93,16 @@ include::../examples/gallery/visualization-passes.adoc[]
 
 === Z-ordering and feature rendering passes
 
-The same roads and railways with built-in casings, ordered by `zOrder`, drawn as in the previous example. The railway bridges get a wider white line with a dark casing in feature pass -1, before the railway itself is drawn in pass 0. As all the casings of a `zOrder` are drawn before its main strokes (<<rc-casing>>), the white line of a bridge would cover the dark casing of the railway if both had the same `zOrder`, and the railway's white dashes would not show on it. And as <<req-core-z-order>> doesn't order features with the same `zOrder`, a road and a railway that cross on the same level need different values too, for the road to be drawn over the railway as in the previous example. So each `z_order` level takes three `zOrder` values: the white line of the railway bridges, in feature pass -1, then the railways, then the roads. Where a road crosses a railway on the same level, the road's casing is drawn over the railway, while in the previous example the railway covers the road's outer line.
+The same roads and railways with built-in casings, ordered by `zOrder`, drawn as in the previous example. The railway bridges get a wider white line with a dark casing in feature pass -1. As a rule that tests `feature.pass` selects them, the railways of their `zOrder` are drawn feature by feature (<<rendering-order>>): each railway bridge is drawn whole, its white line in feature pass -1 and then the railway on it in pass 0, before the next one, so that the white line lies beneath the railway's casing and the railway's white dashes show on it. The roads of a `zOrder` are drawn element by element, all their casings before all their main strokes (<<rc-casing>>), so that the casings of joining roads merge. As <<req-core-z-order>> doesn't order features with the same `zOrder`, a road and a railway that cross on the same level need different values, for the road to be drawn over the railway as in the previous example. So each `z_order` level takes two `zOrder` values: the railways, then the roads. Where a road crosses a railway on the same level, the road's casing is drawn over the railway, while in the previous example the railway covers the road's outer line.
 
 Neither of the two examples is better than the other. With built-in casings, this style is shorter: each kind of road needs one rule instead of two, and only the railway bridges need a pass of their own, which is what feature passes are for. The previous example gives more control: within a pass, a larger road can take a higher `zOrder` than a smaller one, while here all the roads of a level share one `zOrder`, since the casings of one `zOrder` are merged (<<req-casing-casing>>).
+
+The roads in tunnels are lighter here than in the previous example. There, the outer and inner lines of a road are drawn in different visualization passes, each with an `opacity` of 0.4, so that the outer line shows through the inner one. Here, the casing and main stroke of a road belong to one Symbolizer, and its `opacity` of 0.4 applies to both together (<<rec-core-opacity-together>>).
 
 .Example style for roads and railways with built-in casings and a feature pass, in CartoSym-CSS
 ====
 include::../examples/gallery/feature-passes.adoc[]
 ====
-
-////
-   Cartographic Symbology Painter's algorithm
-
-      For each viz.pass:
-         For each distinct zOrder:
-            For each built-in Casing pass:
-               For each feature pass:
-                  Render feature symbolizer
-////
 
 === Protected areas by kind of protection
 

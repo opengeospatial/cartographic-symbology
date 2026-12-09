@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Roads and railways with casings and a feature pass",
-    "description": "Roads and railways at Oslo S and Kværner, Oslo, with built-in casings, ordered by z_order (0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes three zOrder values: the white line of the railway bridges in feature pass -1, the railways, then the roads."
+    "description": "Roads and railways at Oslo S and Kværner, Oslo, with built-in casings, ordered by z_order (0 in a tunnel, 1 on the ground, 2 on a bridge). Each level takes two zOrder values: the railways, then the roads. The railway bridges get a white line in feature pass -1."
   },
   "stylingRules": [
     {
@@ -39,13 +39,13 @@
             {
               "op": "*",
               "args": [
-                3,
+                2,
                 {
                   "property": "z_order"
                 }
               ]
             },
-            2
+            1
           ]
         },
         "marker": null
@@ -218,18 +218,12 @@
           "symbolizer": {
             "visibility": true,
             "zOrder": {
-              "op": "+",
+              "op": "*",
               "args": [
+                2,
                 {
-                  "op": "*",
-                  "args": [
-                    3,
-                    {
-                      "property": "z_order"
-                    }
-                  ]
-                },
-                1
+                  "property": "z_order"
+                }
               ]
             },
             "stroke": {
@@ -264,7 +258,7 @@
           }
         },
         {
-          "$comment": "Below the railway, so that the railway's casing is drawn on the white line, not beneath it",
+          "$comment": "Drawn before the railway on it: each railway of this zOrder is drawn whole, pass -1 before pass 0",
           "selector": {
             "op": "and",
             "args": [
@@ -304,15 +298,6 @@
           },
           "symbolizer": {
             "visibility": true,
-            "zOrder": {
-              "op": "*",
-              "args": [
-                3,
-                {
-                  "property": "z_order"
-                }
-              ]
-            },
             "stroke": {
               "color": [
                 255,
