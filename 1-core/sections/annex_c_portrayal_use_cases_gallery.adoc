@@ -167,3 +167,12 @@ include::../examples/10-protected-areas.adoc[]
 ====
 include::../examples/11-rondane-overview.adoc[]
 ====
+
+=== A world map from Natural Earth
+
+One style for the 31 layers of the Natural Earth 1:10 million data (each named after its file) and a relief, used for the world and for Europe. The base rule hides every layer, and each layer the map uses is turned on by name. Each country has a fill color of its own, selected by its name. At world scale, a rule on the scale denominator (<<req-core-scale>>) hides the labels of the smaller regions and makes the hill shading of the relief stronger (<<rc-hill-shading>>). The relief has no data at sea, where its `Elevation` is NULL, and a NULL number takes the value 0 (<<req-parameter-values-null>>), so the rule `[Elevation IS NULL]` hides those cells, which would otherwise be colored as land at sea level.
+
+.Example style for a world map from the Natural Earth layers and a relief, in CartoSym-CSS
+====
+include::../examples/gallery/natural-earth.adoc[]
+====
