@@ -57,13 +57,13 @@ Standard.
 [width="90%",options="header"]
 |===
 | Construct                      | SE Equivalent
-| visualization                  | N/A
-| visualization.scaleDenominator | `<MaxScaleDenominator>`, `<MinScaleDenominator>`
-| visualization.dateTime         | N/A
-| visualization.date             | N/A
-| visualization.timeOfDay        | N/A
-| visualization.timeInterval     | N/A
-| visualization.pass             | Order of `<FeatureTypeStyles>` in a `<UserStyle>` (sortBy and sortByGroup vendor options in GeoServer for additional control)
+| viz                            | N/A
+| viz.sd                         | `<MaxScaleDenominator>`, `<MinScaleDenominator>`
+| viz.dateTime                   | N/A
+| viz.date                       | N/A
+| viz.timeOfDay                  | N/A
+| viz.timeInterval               | N/A
+| viz.pass                       | Order of `<FeatureTypeStyles>` in a `<UserStyle>` (sortBy and sortByGroup vendor options in GeoServer for additional control)
 | feature.pass                   | Order of symbolizers in the `<Rule>`
 | dataLayer                      | N/A
 | dataLayer.id                   | `<se:FeatureTypeName>` or `<se:CoverageName>`, in `<sld:LayerFeatureConstraints>` / `<sld:LayerCoverageConstraints>` or in the `<se:FeatureTypeStyle>` / `<se:CoverageStyle>` (`<FeatureTypeName>` in SLD 1.0); `<Name>` of the `<NamedLayer>` or `<UserLayer>` only as a fallback, for compatibility
