@@ -527,7 +527,7 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
-| HatchStyle                   | Extended (GeoServer) `<WellknownName>`  prefixed by shape:// (vertline, horline, slash, backslash, plus, times) inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
+| hatch (Hatch)                | Extended (GeoServer) `<WellknownName>`  prefixed by shape:// (vertline, horline, slash, backslash, plus, times) inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
 |===
 
 .SLD Example encoding style using "Hatch fills" requirements class
