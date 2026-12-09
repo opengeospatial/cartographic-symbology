@@ -1275,17 +1275,18 @@ NOTE: For this reason, the same property might be assigned different Parameter V
 
 Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
 
-////
-   Cartographic Symbology Painter's algorithm
+Together, they give the following order, where the elements of a feature (fill, casing, main stroke, center line and marker) are those of <<rc-vector, Basic Vector Features Styling>> and <<rc-casing, Casing and Centerline>>:
 
-      For each viz.pass:
-         For each distinct zOrder:
-            (if applicable, for each built-in Casing pass:)
-               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
-                  For each feature / cell: (of equal z order)
-                     For each feature.pass:
-                        Render feature symbolizer
-////
+* For each visualization pass, in increasing order (<<req-core-passes>>):
+** For each `zOrder`, in increasing order (<<req-core-z-order>>), taken from feature pass 0 (<<req-vector-feature-passes>>):
+*** For each data layer, its features and coverage cells with that `zOrder`:
+**** If a rule that tests `feature.pass` selects one of those features, feature by feature (<<req-vector-feature-passes>>):
+***** For each feature, each of its feature passes in increasing order: its fill, casing, main stroke, center line and marker.
+**** Otherwise, element by element:
+***** The fills of all those features, then their casings, main strokes, center lines and markers (<<req-vector-stroke>>, <<req-vector-marker>>, <<req-casing-casing>>, <<req-casing-center>>).
+* Labels, on top of all features and coverage cells (<<rc-labels>>).
+
+NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all data layers are drawn in a pass before the next pass begins. Data layers whose features are drawn feature by feature and data layers drawn element by element can share a `zOrder`, each being drawn in its own way.
 
 .Cartographic Symbology Visual Ordering Constructs
 [width="90%",options="header"]
