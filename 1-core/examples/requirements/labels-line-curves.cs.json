@@ -71,7 +71,7 @@
                 {
                   "type": "Text",
                   "text": {
-                    "op": "concatenate",
+                    "op": "concat",
                     "args": [
                       "Road ",
                       {

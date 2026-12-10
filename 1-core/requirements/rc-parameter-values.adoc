@@ -40,7 +40,8 @@ include::../examples/requirements/parameter-values-expressions.adoc[]
 | `integer` or `number`, such as `stroke.width`, `opacity` or `zOrder` | 0
 | `boolean`, such as `visibility` | `false`
 | Color | black
-| `string` | the empty string
+| The `text` of a Text | `<null>`, as for a NULL inside an array or an instance (<<table-values-as-text>>)
+| Any other `string` | the empty string
 | Enumeration | the default value of the property
 | Fill or Stroke | `null`, drawing no fill or no stroke
 | Marker or Label | `null`, emptying its graphical elements

@@ -52,7 +52,7 @@ For example, these lines set a title and three keywords, which are `"keywords": 
 
 === Styling Rules and Symbolizers
 
-A styling rule applies zero or more symbolizer properties if its Selector is evaluated to _true_.
+A styling rule applies zero or more symbolizer properties if its Selector selects the feature or coverage cell (see <<req-core-selector>>).
 A styling rule may also include nested rules that are only evaluated when the parent rule itself is selected.
 Symbolizer properties set within a nested rule override symbolizer properties set in the parent rule.
 It is also possible to override only a portion of a property by assigning a value to member of an object,

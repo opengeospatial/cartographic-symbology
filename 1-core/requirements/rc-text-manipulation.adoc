@@ -39,47 +39,48 @@ NOTE: CQL2 does not name a folding table, so implementations can differ on indiv
 // TODO(review): whether to link eC's table and its errata as well (see #152).
 
 [[req-text-manipulation-lower-case]]
-===== Text `lowerCase` function
+===== Text `lower` function
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/text-manipulation/lower-case
-part:: An Encoding SHALL support defining a `lowerCase` function that converts a string to lowercase.
-part:: A Renderer SHALL support converting a string to lowercase using the `lowerCase` function.
+part:: An Encoding SHALL support defining a `lower` function that converts a string to lowercase.
+part:: A Renderer SHALL support converting a string to lowercase using the `lower` function.
 ====
 
 [[req-text-manipulation-upper-case]]
-===== Text `upperCase` function
+===== Text `upper` function
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/text-manipulation/upper-case
-part:: An Encoding SHALL support defining an `upperCase` function that converts a string to uppercase.
-part:: A Renderer SHALL support converting a string to uppercase using the `upperCase` function.
+part:: An Encoding SHALL support defining an `upper` function that converts a string to uppercase.
+part:: A Renderer SHALL support converting a string to uppercase using the `upper` function.
 ====
 
 [[req-text-manipulation-concatenate]]
-===== Text `concatenate` function
+===== Text `concat` function
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/text-manipulation/concatenate
-part:: An Encoding SHALL support defining a `concatenate` function that concatenates strings.
-part:: A Renderer SHALL support concatenating strings using the `concatenate` function.
+part:: An Encoding SHALL support defining a `concat` function that concatenates two or more strings.
+part:: A Renderer SHALL support concatenating strings using the `concat` function.
+part:: A Renderer SHALL support resolving a `concat` function with a NULL argument to NULL.
 ====
 
 [[req-text-manipulation-substitute]]
-===== Text `substitute` function
+===== Text `replace` function
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/text-manipulation/substitute
-part:: An Encoding SHALL support defining a `substitute` function that replaces a substring with another string.
-part:: A Renderer SHALL support replacing a substring with another string using the `substitute` function.
+part:: An Encoding SHALL support defining a `replace` function that replaces a substring with another string.
+part:: A Renderer SHALL support replacing a substring with another string using the `replace` function.
 ====
 
 [[req-text-manipulation-format]]
@@ -91,4 +92,5 @@ part:: A Renderer SHALL support replacing a substring with another string using 
 identifier:: /req/text-manipulation/format
 part:: An Encoding SHALL support defining a `format` function that formats a string.
 part:: A Renderer SHALL support formatting a string using the `format` function, whose format string uses the conversion specifiers of the C `printf` function (ANSI C).
+part:: A Renderer SHALL support an argument of a data type other than `string` for the `%s` conversion specifier of the `format` function, converted to text as specified in <<req-core-text-conversion>>.
 ====
