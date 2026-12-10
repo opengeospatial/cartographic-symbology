@@ -44,8 +44,8 @@ selector:
 // Where an expression is written decides whether it can be a tuple:
 // - value: the value of a property or a variable, a member of an instance (see expInstance), the coordinates of
 //   a WKT geometry, and the arrays, parentheses and operations in them. A tuple can be given here.
-// - expression: a selector, an argument of a function call, an index, a bound of `between`, also inside a value.
-//   No tuple can be given here.
+// - expression: a selector, an argument of a function call, an index, a bound of `between`, the condition of a
+//   conditional (`?:`), also inside a value. No tuple can be given here.
 // A NEGATIVE_NUMERIC_LITERAL (a `-` that follows whitespace and comes directly before a number) after an operand
 // starts a new element of a tuple in a value, and is a subtraction in an expression, as in CQL2-Text:
 // `position: 10 -4` is the point (10, -4), while `[a -4 > 0]` is `[a - 4 > 0]` and `max(a -2, 4)` is `max(a - 2, 4)`.
@@ -110,6 +110,14 @@ factor:
 
 // Where a tuple can be given
 value:
+     valueOperation
+   // The condition is a boolean, so it is an expression, as a selector is: `x -4 > 0 ? 1 : 0` is
+   // `x - 4 > 0 ? 1 : 0`. The results are values: `a ? 10 -4 : 0 0` gives a tuple
+   | expression QUESTION value COLON value
+   ;
+
+// A value without a conditional, other than one in parentheses
+valueOperation:
      valueOperand
 
    // Above the unary operator, so that in `-4 2` the sign belongs to the first element.
@@ -117,17 +125,16 @@ value:
    | tuple
 
    // Operations
-   | value arithmeticOperatorExp value
+   | valueOperation arithmeticOperatorExp valueOperation
    // Below ^, so that `-a ^ 2` is `-(a ^ 2)`, as in mathematics
-   | unaryArithmeticOperator value
-   | value arithmeticOperatorMul value
-   | value arithmeticOperatorAdd value
-   | value relationalOperator value
-   | value betweenOperator betweenBound AND betweenBound
-   | unaryLogicalOperator value
-   | value AND value
-   | value OR value
-   | <assoc=right> value QUESTION value COLON value
+   | unaryArithmeticOperator valueOperation
+   | valueOperation arithmeticOperatorMul valueOperation
+   | valueOperation arithmeticOperatorAdd valueOperation
+   | valueOperation relationalOperator valueOperation
+   | valueOperation betweenOperator betweenBound AND betweenBound
+   | unaryLogicalOperator valueOperation
+   | valueOperation AND valueOperation
+   | valueOperation OR valueOperation
    ;
 
 // An operand of a value, with member access and indexing; an index is an expression
