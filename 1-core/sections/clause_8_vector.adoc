@@ -1,13 +1,13 @@
 [[rc-vector]]
 == Requirements Class "Basic Vector Features Styling"
 
-=== Overview
-
 This requirements class adds support for defining how to Fill and render the Stroke of vector geometry.
 In addition, it defines the ability to specify a Marker consisting of one or more Graphic, to be
 rendered at the exact location of point geometry and, where its placement says so, at the vertices of line geometry or at the centroid of polygon geometry.
 
-==== Symbolizer extension for vector features
+include::../requirements/rc-vector.adoc[tag=class]
+
+=== Vector Symbolizer
 
 [#img-uml-class-vectorFeaturesSymbolizer]
 .Basic Vector Features Extended Symbolizer Class UML Diagram
@@ -38,13 +38,11 @@ The following four new Symbolizer properties are defined by this requirements cl
 | font   | Font of the Text graphics of the marker and label, for the properties they don't set (<<req-vector-font-inheritance>>) | Font | 0..1
 |===
 
-==== Extended Identifiers for vector features
+=== Feature System Identifiers
 
 This requirements class defines as valid identifiers all of the accessible properties for a feature being portrayed with the name of those properties being the text of the identifier.
 Those identifiers are to be resolved with the value of that property.
 An encoding must support an escaping mechanism in cases where the name of a feature property might clash with a syntactic element.
-
-===== Extended System Identifiers
 
 [#img-uml-class-vector-systemIDs]
 .Vector Features System Identifiers UML Class Diagram
@@ -81,17 +79,9 @@ In addition, this requirements class defines the `feature` System Identifier, wh
 | featuresGeometryDimension | Dimension of feature geometry (if same for all features) | 0 (points), 1 (lines), 2 (polygons), 3 (polyhedrons), `null` (mixed)
 |===
 
-====== Feature Rendering Passes
+include::../requirements/rc-vector.adoc[tag=feature-passes]
 
-This requirements class adds support for rendering vector geometry or coverage cells with
-multiple times with different symbolizer properties, as well as for re-ordering the rendering order
-so that either a single feature or an entire data layer is rendered after previous rendering passes have been completed.
-
-See also the _visualization pass_ defined in
-<<rc-core, Core>> requirements class, which allows to render all data layers entire map
-with different symbolizers.
-
-==== Colors
+=== Colors
 
 [#img-uml-class-color]
 .RGB Color class UML Diagram
@@ -115,7 +105,7 @@ The red, green and blue components of a Color express a color in the https://en.
 | b       | Blue component  | number | 1
 |===
 
-==== Fills
+=== Fill
 
 [#img-uml-class-fill]
 .UML Class Diagram of the Symbology Fill
@@ -139,7 +129,9 @@ Separate conformance classes can extend this Fill class with additional properti
 | opacity | Opacity of the fill | number  | 0..1
 |===
 
-==== Strokes
+include::../requirements/rc-vector.adoc[tag=fill]
+
+=== Stroke
 
 [#img-uml-class-stroke]
 .Stroke Class UML Diagram
@@ -188,8 +180,12 @@ A Stroke object inherits from a base _StrokeStyling_ class, which is re-used in 
 | square     | The stroke is extended beyond the end of the line by half its width
 |===
 
+include::../requirements/rc-vector.adoc[tag=stroke]
+
+include::../requirements/rc-vector.adoc[tag=stroke-cap]
+
 [[graphical-units-of-measure]]
-===== Graphical Units of Measure
+=== Graphical Units of Measure
 
 [#img-uml-class-graphicalunits]
 .Graphical Units Enumeration UML Diagram
@@ -230,7 +226,9 @@ Consequently, either the unit of measure is determined through the uom code dire
 (e.g., an uom code defined at the Symbolizer level implies that this unit is applied for all sizing and positioning values inside the Symbolizer).
 ////
 
-==== Markers
+include::../requirements/rc-vector.adoc[tag=units]
+
+=== Marker
 
 [#img-uml-class-marker]
 .Marker Class UML Diagram
@@ -338,7 +336,11 @@ or by a three-dimensional cube. The GraphicSize properties are documented in the
 | y         | Vertical position    | number (uom-qualified) | 1
 |===
 
-===== Dot Graphics
+include::../requirements/rc-vector.adoc[tag=marker]
+
+include::../requirements/rc-vector.adoc[tag=graphics]
+
+=== Dot Graphic
 
 [#img-uml-class-dot]
 .Dot Class UML Diagram
@@ -378,7 +380,9 @@ A Dot inherits from a Shape class allowing to define a `stroke` which controls t
 | stroke     | Stroke with which to render the shape outline | Stroke | 0..1
 |===
 
-===== Image Graphics
+include::../requirements/rc-vector.adoc[tag=dot]
+
+=== Image Graphic
 
 [#img-uml-class-image]
 .Image Class UML Diagram
@@ -433,7 +437,9 @@ The actual image content is defined by a Resource, which can be specified by one
 | sprite         | Name of source sprite file                  | string   | 0..1
 |===
 
-===== Text Graphics
+include::../requirements/rc-vector.adoc[tag=image]
+
+=== Text Graphic
 
 [#img-uml-class-text]
 .Text Class UML Diagram
@@ -541,6 +547,8 @@ The FontClass describes the font properties to apply for the rendering of a text
 (a) Any number of FontFamily parameters may be given and they are assumed to be in preferred order. (b) The size unit is specified by the uom code if defined or by the innermost parent unit of measure definition otherwise.  
 ////
 
-=== Requirements
+include::../requirements/rc-vector.adoc[tag=text]
 
-include::../requirements/rc-vector.adoc[]
+include::../requirements/rc-vector.adoc[tag=fonts]
+
+include::../requirements/rc-vector.adoc[tag=font-inheritance]
