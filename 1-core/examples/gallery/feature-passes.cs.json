@@ -53,26 +53,15 @@
       "nestedRules": [
         {
           "selector": {
-            "op": "or",
+            "op": "in",
             "args": [
               {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "class"
-                  },
-                  "municipal"
-                ]
+                "property": "class"
               },
-              {
-                "op": "=",
-                "args": [
-                  {
-                    "property": "class"
-                  },
-                  "private"
-                ]
-              }
+              [
+                "municipal",
+                "private"
+              ]
             ]
           },
           "symbolizer": {
@@ -263,26 +252,21 @@
             "op": "and",
             "args": [
               {
-                "op": "and",
+                "op": "=",
                 "args": [
                   {
-                    "op": "=",
-                    "args": [
-                      {
-                        "sysId": "feature.pass"
-                      },
-                      -1
-                    ]
+                    "sysId": "feature.pass"
                   },
+                  -1
+                ]
+              },
+              {
+                "op": "=",
+                "args": [
                   {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "railway"
-                    ]
-                  }
+                    "property": "class"
+                  },
+                  "railway"
                 ]
               },
               {
