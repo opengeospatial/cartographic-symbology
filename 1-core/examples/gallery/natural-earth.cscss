@@ -316,7 +316,7 @@ ne_10m_populated_places
          Dot { color: darkOrange; size: 6 },
          Text {
             text: name;
-            position2D: { 10, -4 };
+            position: 10 -4;
             font: { face: 'Tahoma'; size: 12; outline: { color: white; size: 3.5; opacity: 0.75 } };
             alignment: { left, middle }
          }
