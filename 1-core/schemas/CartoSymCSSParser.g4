@@ -8,12 +8,12 @@ options { tokenVocab=CartoSymCSSLexer; }
 styleSheet: metadata* variableDef* stylingRuleList?;
 
 // A unit name (px, m, mm...) is a unit only after a number (see expConstant);
-// anywhere else it is an identifier, as any other name.
-identifier: IDENTIFIER | UNIT;
+// anywhere else it is an identifier, as any other name. So is a WKT geometry type (see functionName).
+identifier: IDENTIFIER | UNIT | WKT_TYPE;
 
 variable: AT_SIGN identifier;
 
-variableDef: variable EQ expression SEMI;
+variableDef: variable EQ value SEMI;
 
 metadata:
     '.' IDENTIFIER CHARACTER_LITERAL;
@@ -40,6 +40,15 @@ selector:
 
 ///////////////////////////////
 // Expressions
+//
+// Where an expression is written decides whether it can be a tuple:
+// - value: the value of a property or a variable, a member of an instance (see expInstance), the coordinates of
+//   a WKT geometry, and the arrays, parentheses and operations in them. A tuple can be given here.
+// - expression: a selector, an argument of a function call, an index, a bound of `between`, also inside a value.
+//   No tuple can be given here.
+// A NEGATIVE_NUMERIC_LITERAL (a `-` that follows whitespace and comes directly before a number) after an operand
+// starts a new element of a tuple in a value, and is a subtraction in an expression, as in CQL2-Text:
+// `position: 10 -4` is the point (10, -4), while `[a -4 > 0]` is `[a - 4 > 0]` and `max(a -2, 4)` is `max(a - 2, 4)`.
 
 idOrConstant:
      identifier
@@ -53,28 +62,9 @@ tuple:
      tupleElement tupleElement
    | tuple tupleElement;
 
+// Where no tuple can be given
 expression:
-     idOrConstant
-   | variable   // Above tuple, so that `@x - 4` is a subtraction, as `x - 4` is
-
-   | expression DOT identifier   // Member access
-
-   | expString
-   | expCall
-   // Above expArray, so that an expression in parentheses is grouping, as in CQL2-Text;
-   // with a comma or empty, as in `(1, 2)` or `()`, the parentheses make an array
-   | LPAR expression RPAR
-   | expArray
-
-   | expInstance
-
-   | expression LSBR expression RSBR  // Indexing
-
-   // Above the unary operator, so that in `-4 2` the sign belongs to the first element.
-   // `a -4` parses as a tuple everywhere; where no tuple can be given (a selector, an argument,
-   // a numeric property), clause 16 reads it as the subtraction `a - 4`, as in CQL2-Text:
-   // `a -4 * 2` is `a - (4 * 2)`
-   | tuple
+     operand
 
    // Operations
    | expression arithmeticOperatorExp expression
@@ -82,12 +72,76 @@ expression:
    | unaryArithmeticOperator expression
    | expression arithmeticOperatorMul expression
    | expression arithmeticOperatorAdd expression
+   | expression subtrahend   // `a -4`, the subtraction `a - 4`
    | expression relationalOperator expression
    | expression betweenOperator betweenBound AND betweenBound
    | unaryLogicalOperator expression
    | expression AND expression
    | expression OR expression
    | <assoc=right> expression QUESTION expression COLON expression
+   ;
+
+// An operand of an expression, with member access and indexing
+operand:
+     idOrConstant
+   | variable
+   | expString
+   | expCall
+   // Above expArray, so that an expression in parentheses is grouping, as in CQL2-Text;
+   // with a comma or empty, as in `(1, 2)` or `()`, the parentheses make an array
+   | LPAR expression RPAR
+   | expArray
+   | expInstance
+   | operand DOT identifier            // Member access
+   | operand LSBR expression RSBR      // Indexing
+   ;
+
+// A NEGATIVE_NUMERIC_LITERAL after an operand, where no tuple can be given, with what binds more tightly than
+// a subtraction: `a -4 * 2` is `a - (4 * 2)`. The number keeps its sign, so the subtraction is the sum of the
+// operand and the subtrahend; as for `-2 ^ 2`, clause 16 applies the sign of `-4 ^ 2` to the result.
+subtrahend:
+     NEGATIVE_NUMERIC_LITERAL UNIT?
+   | subtrahend (arithmeticOperatorExp | arithmeticOperatorMul) factor;
+
+// An operand of `^`, `*`, `/`, `div` or `%` in a subtrahend
+factor:
+     unaryArithmeticOperator factor
+   | operand (arithmeticOperatorExp factor)?;
+
+// Where a tuple can be given
+value:
+     valueOperand
+
+   // Above the unary operator, so that in `-4 2` the sign belongs to the first element.
+   // Below valueOperand, so that `x - 4` and `@x - 4` are subtractions
+   | tuple
+
+   // Operations
+   | value arithmeticOperatorExp value
+   // Below ^, so that `-a ^ 2` is `-(a ^ 2)`, as in mathematics
+   | unaryArithmeticOperator value
+   | value arithmeticOperatorMul value
+   | value arithmeticOperatorAdd value
+   | value relationalOperator value
+   | value betweenOperator betweenBound AND betweenBound
+   | unaryLogicalOperator value
+   | value AND value
+   | value OR value
+   | <assoc=right> value QUESTION value COLON value
+   ;
+
+// An operand of a value, with member access and indexing; an index is an expression
+valueOperand:
+     idOrConstant
+   | variable
+   | expString
+   | expCall
+   // Above valueArray, as in operand
+   | LPAR value RPAR
+   | valueArray
+   | expInstance
+   | valueOperand DOT identifier       // Member access
+   | valueOperand LSBR expression RSBR // Indexing
    ;
 
 // Operands of "between": numeric primary expressions and arithmetic on them
@@ -104,6 +158,7 @@ betweenBound:
    | unaryArithmeticOperator betweenBound   // Below ^, as in expression
    | betweenBound arithmeticOperatorMul betweenBound
    | betweenBound arithmeticOperatorAdd betweenBound
+   | betweenBound subtrahend                // As in expression
    ;
 
 // A sign before a number is part of the constant, also with whitespace between them: `-1` is the number -1,
@@ -114,6 +169,10 @@ expString: CHARACTER_LITERAL;
 
 ///////////////////////////////
 // Expressions: Instances
+// A member of an instance is a value, wherever the instance is written, except a member without a name
+// in parentheses, which is an expression, as an argument of a function call is: in `UnitPoint(x: 10 -4)`
+// the member is a tuple, in `f(1 -4)` a subtraction. The coordinates of a WKT geometry are values:
+// `POINT(10 -4)` is a point.
 
 expInstance:
    identifier?
@@ -121,11 +180,27 @@ expInstance:
       propertyAssignmentInferredList?
       SEMI?
    RCBR |
-   identifier
+   WKT_TYPE
    LPAR
       propertyAssignmentInferredList?
       SEMI?
+   RPAR |
+   functionName
+   LPAR
+      instanceArguments?
+      SEMI?
    RPAR
+   ;
+
+instanceArgument:
+     propertyAssignment
+   | expression
+   ;
+
+instanceArguments:
+     instanceArgument
+   | instanceArguments SEMI instanceArgument
+   | instanceArguments COMMA instanceArgument
    ;
 
 lhValue:
@@ -134,7 +209,7 @@ lhValue:
    | lhValue LSBR expConstant RSBR ;
 
 propertyAssignment:
-   lhValue COLON expression;
+   lhValue COLON value;
 
 propertyAssignmentList:
      propertyAssignment
@@ -142,7 +217,7 @@ propertyAssignmentList:
 
 propertyAssignmentInferred:
      propertyAssignment
-   | expression
+   | value
    ;
 
 propertyAssignmentInferredList:
@@ -162,10 +237,22 @@ arrayElements:
      expression
    | arrayElements COMMA expression ;
 
+// An array in a value: its elements are values too
+valueArray:
+     LSBR valueElements? RSBR
+   | LPAR valueElements? RPAR;
+
+valueElements:
+     value
+   | valueElements COMMA value ;
+
 ///////////////////////////////
 // Expressions: Function calls
 
-expCall: identifier LPAR arguments? RPAR ;
+expCall: functionName LPAR arguments? RPAR ;
+
+// Any identifier but a WKT geometry type, which before parentheses is an instance (see expInstance)
+functionName: IDENTIFIER | UNIT;
 
 arguments:
    expression
