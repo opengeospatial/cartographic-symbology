@@ -103,26 +103,15 @@
             },
             {
               "selector": {
-                "op": "or",
+                "op": "in",
                 "args": [
                   {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "municipal"
-                    ]
+                    "property": "class"
                   },
-                  {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "private"
-                    ]
-                  }
+                  [
+                    "municipal",
+                    "private"
+                  ]
                 ]
               },
               "symbolizer": {
@@ -399,26 +388,15 @@
             },
             {
               "selector": {
-                "op": "or",
+                "op": "in",
                 "args": [
                   {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "municipal"
-                    ]
+                    "property": "class"
                   },
-                  {
-                    "op": "=",
-                    "args": [
-                      {
-                        "property": "class"
-                      },
-                      "private"
-                    ]
-                  }
+                  [
+                    "municipal",
+                    "private"
+                  ]
                 ]
               },
               "symbolizer": {
