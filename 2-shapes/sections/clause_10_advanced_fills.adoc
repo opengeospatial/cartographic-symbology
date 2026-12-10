@@ -40,8 +40,8 @@ Fill *-- Gradient
 Fill *-- ColorKey
 
 ColorKey : color: Color
-ColorKey : opacity: float
-ColorKey : percent: float
+ColorKey : opacity: number
+ColorKey : percent: number
 ColorKey *-- Color
 
 Gradient : type
@@ -75,8 +75,8 @@ This requirements class adds support for gradient fills. A gradient fill is a gr
 |===
 | Name      | Definition       | Data type and value   | Multiplicity
 | color     | Color            | Color                 | 1
-| opacity   | Opacity          | float                 | 0..1
-| percent   | Percent          | float                 | 0..1
+| opacity   | Opacity          | number                | 0..1
+| percent   | Percent          | number                | 0..1
 |===
 
 .GradientType enum
@@ -94,7 +94,7 @@ This requirements class adds support for gradient fills. A gradient fill is a gr
 |===
 | Name         | Definition              | Type            | Multiplicity
 | type         | Type of gradient        | GradientType    | 1
-| angle        | Angle of gradient       | float           | 1
+| angle        | Angle of gradient       | number          | 1
 | position     | Position of gradient    | Position        | 1
 | keys         | Percent                 | ColorKey        | 0..*
 | size         | Size of gradient        | Size            | 1

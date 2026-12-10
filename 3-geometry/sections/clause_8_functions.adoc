@@ -10,16 +10,16 @@
 ....
 interface SpatialRelationFunctions
 SpatialRelationFunctions --|> Function : standard functions
-SpatialRelationFunctions : s_intersects(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_contains(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_crosses(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_disjoint(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_equals(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_overlaps(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_touches(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_within(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_covers(Geometry a, Geometry b) bool
-SpatialRelationFunctions : s_coveredBy(Geometry a, Geometry b) bool
+SpatialRelationFunctions : s_intersects(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_contains(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_crosses(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_disjoint(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_equals(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_overlaps(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_touches(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_within(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_covers(Geometry a, Geometry b) boolean
+SpatialRelationFunctions : s_coveredBy(Geometry a, Geometry b) boolean
 SpatialRelationFunctions --> Geometry
 ....
 
@@ -32,16 +32,16 @@ SpatialRelationFunctions --> Geometry
 [width="90%",options="header"]
 |===
 | Name         | Parameters                          | Return type | Definition
-| s_intersects | s_intersects(Geometry a, Geometry b)| bool        |
-| s_contains   | s_contains(Geometry a, Geometry b)  | bool        |
-| s_crosses    | s_crosses(Geometry a, Geometry b)   | bool        |
-| s_disjoint   | s_disjoint(Geometry a, Geometry b)  | bool        |
-| s_equals     | s_equals(Geometry a, Geometry b)    | bool        |
-| s_overlaps   | s_overlaps(Geometry a, Geometry b)  | bool        |
-| s_touches    | s_touches(Geometry a, Geometry b)   | bool        |
-| s_within     | s_within(Geometry a, Geometry b)    | bool        |
-| s_covers     | s_covers(Geometry a, Geometry b)    | bool        |
-| s_coveredBy  | s_coveredBy(Geometry a, Geometry b) | bool        |
+| s_intersects | s_intersects(Geometry a, Geometry b)| boolean     |
+| s_contains   | s_contains(Geometry a, Geometry b)  | boolean     |
+| s_crosses    | s_crosses(Geometry a, Geometry b)   | boolean     |
+| s_disjoint   | s_disjoint(Geometry a, Geometry b)  | boolean     |
+| s_equals     | s_equals(Geometry a, Geometry b)    | boolean     |
+| s_overlaps   | s_overlaps(Geometry a, Geometry b)  | boolean     |
+| s_touches    | s_touches(Geometry a, Geometry b)   | boolean     |
+| s_within     | s_within(Geometry a, Geometry b)    | boolean     |
+| s_covers     | s_covers(Geometry a, Geometry b)    | boolean     |
+| s_coveredBy  | s_coveredBy(Geometry a, Geometry b) | boolean     |
 |===
 
 NOTE: Although _s_covers()_ and _s_coveredBy()_ are not defined in _Simple Features Access (SFA)_, they are part of the _Dimensionally Extended-9 Intersection Model (DE-9IM)_.
@@ -98,7 +98,7 @@ SpatialRelationFunctions are defined in the https://portal.ogc.org/files/?artifa
 ....
 abstract class Geometry
 
-Point : coordinates: double[2..*]
+Point : coordinates: number[2..*]
 Point --|> Geometry
 
 MultiPoint --|> Geometry
@@ -159,7 +159,7 @@ A Point has an x-coordinate value, a y-coordinate value. If called for by the as
 [width="90%",options="header"]
 |===
 | Name          | Definition       | Type     | Multiplicity
-| coordinates   | coordinates      | double   | 2..*
+| coordinates   | coordinates      | number   | 2..*
 |===
 
 The boundary of a Point is the empty set.
@@ -339,26 +339,26 @@ include::../requirements/rc-spatial-relations.adoc[]
 ....
 interface TemporalRelationFunctions
 TemporalRelationFunctions --|> Function : standard functions
-TemporalRelationFunctions : t_after(TimeInstant a, TimeInstant b) bool
-TemporalRelationFunctions : t_before(TimeInstant a, TimeInstant b) bool
-TemporalRelationFunctions : t_disjoint(TimeInstant a, TimeInstant b) bool
-TemporalRelationFunctions : t_equals(TimeInstant a, TimeInstant b) bool
-TemporalRelationFunctions : t_intersects(TimeInstant a, TimeInstant b) bool
-TemporalRelationFunctions : t_after(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_before(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_disjoint(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_equals(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_intersects(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_contains(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_during(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_finishedBy(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_finishes(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_meets(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_metBy(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_overlappedBy(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_overlaps(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_startedBy(TimeInterval a, TimeInterval b) bool
-TemporalRelationFunctions : t_starts(TimeInterval a, TimeInterval b) bool
+TemporalRelationFunctions : t_after(TimeInstant a, TimeInstant b) boolean
+TemporalRelationFunctions : t_before(TimeInstant a, TimeInstant b) boolean
+TemporalRelationFunctions : t_disjoint(TimeInstant a, TimeInstant b) boolean
+TemporalRelationFunctions : t_equals(TimeInstant a, TimeInstant b) boolean
+TemporalRelationFunctions : t_intersects(TimeInstant a, TimeInstant b) boolean
+TemporalRelationFunctions : t_after(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_before(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_disjoint(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_equals(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_intersects(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_contains(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_during(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_finishedBy(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_finishes(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_meets(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_metBy(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_overlappedBy(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_overlaps(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_startedBy(TimeInterval a, TimeInterval b) boolean
+TemporalRelationFunctions : t_starts(TimeInterval a, TimeInterval b) boolean
 TemporalRelationFunctions --> TimeInstant
 TemporalRelationFunctions --> TimeInterval
 ....
@@ -367,32 +367,32 @@ TemporalRelationFunctions --> TimeInterval
 [width="90%",options="header"]
 |===
 | Name            | Parameters                        | Return type   | Definition
-| t_after         | (TimeInstant a, TimeInstant b)    | bool          |
-| t_before        | (TimeInstant a, TimeInstant b)    | bool          |
-| t_disjoint      | (TimeInstant a, TimeInstant b)    | bool          |
-| t_equals        | (TimeInstant a, TimeInstant b)    | bool          |
-| t_intersects    | (TimeInstant a, TimeInstant b)    | bool          |
+| t_after         | (TimeInstant a, TimeInstant b)    | boolean       |
+| t_before        | (TimeInstant a, TimeInstant b)    | boolean       |
+| t_disjoint      | (TimeInstant a, TimeInstant b)    | boolean       |
+| t_equals        | (TimeInstant a, TimeInstant b)    | boolean       |
+| t_intersects    | (TimeInstant a, TimeInstant b)    | boolean       |
 |===
 
 .Temporal relation functions acting on time intervals
 [width="90%",options="header"]
 |===
 | Name            | Parameters                        | Return type   | Definition
-| t_after         | (TimeInterval a, TimeInterval b)  | bool          |
-| t_before        | (TimeInterval a, TimeInterval b)  | bool          |
-| t_disjoint      | (TimeInterval a, TimeInterval b)  | bool          |
-| t_equals        | (TimeInterval a, TimeInterval b)  | bool          |
-| t_intersects    | (TimeInterval a, TimeInterval b)  | bool          |
-| t_contains      | (TimeInterval a, TimeInterval b)  | bool          |
-| t_during        | (TimeInterval a, TimeInterval b)  | bool          |
-| t_finishedBy    | (TimeInterval a, TimeInterval b)  | bool          |
-| t_finishes      | (TimeInterval a, TimeInterval b)  | bool          |
-| t_meets         | (TimeInterval a, TimeInterval b)  | bool          |
-| t_metBy         | (TimeInterval a, TimeInterval b)  | bool          |
-| t_overlappedBy  | (TimeInterval a, TimeInterval b)  | bool          |
-| t_overlaps      | (TimeInterval a, TimeInterval b)  | bool          |
-| t_startedBy     | (TimeInterval a, TimeInterval b)  | bool          |
-| t_starts        | (TimeInterval a, TimeInterval b)  | bool          |
+| t_after         | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_before        | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_disjoint      | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_equals        | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_intersects    | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_contains      | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_during        | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_finishedBy    | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_finishes      | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_meets         | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_metBy         | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_overlappedBy  | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_overlaps      | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_startedBy     | (TimeInterval a, TimeInterval b)  | boolean       |
+| t_starts        | (TimeInterval a, TimeInterval b)  | boolean       |
 |===
 
 ==== Requirements
@@ -413,11 +413,11 @@ GeometryManipulationFunctions : s_intersection(Geometry a, Geometry b) Geometry
 GeometryManipulationFunctions : s_union(Geometry a, Geometry b) Geometry
 GeometryManipulationFunctions : s_difference(Geometry a, Geometry b) Geometry
 GeometryManipulationFunctions : s_symDifference(Geometry a, Geometry b) Geometry
-GeometryManipulationFunctions : s_buffer(Geometry a, double d) Geometry
+GeometryManipulationFunctions : s_buffer(Geometry a, number d) Geometry
 GeometryManipulationFunctions : s_convexHull(Geometry a) Geometry
 GeometryManipulationFunctions : s_envelope(Geometry a) BoundingBox
 GeometryManipulationFunctions : s_centroid(Geometry a) Point
-GeometryManipulationFunctions : s_offsetCurve(Geometry a, double d) Geometry
+GeometryManipulationFunctions : s_offsetCurve(Geometry a, number d) Geometry
 GeometryManipulationFunctions : s_voronoiLines(Geometry a) Geometry
 GeometryManipulationFunctions : s_voronoiPolygons(Geometry a) Geometry
 GeometryManipulationFunctions : s_delaunayTriangles(Geometry a) Geometry
@@ -433,10 +433,10 @@ GeometryManipulationFunctions --> Geometry
 | s_difference    | (Geometry a, Geometry b) | Geometry     |
 | s_symDifference | (Geometry a, Geometry b) | Geometry     |
 | s_convexHull    | (Geometry a)             | Geometry     |
-| s_buffer        | (Geometry a, double d)   | Geometry     |
+| s_buffer        | (Geometry a, number d)   | Geometry     |
 | s_envelope      | (Geometry a)             | BoundingBox  |
 | s_centroid      | (Geometry a)             | Point        |
-| s_offsetCurve   | (Geometry a, double d)   | Geometry     |
+| s_offsetCurve   | (Geometry a, number d)   | Geometry     |
 | s_voronoiLines  | (Geometry a)             | Geometry     |
 | s_voronoiPolygons | (Geometry a)           | Geometry     |
 | s_delaunayTriangles | (Geometry a)          | Geometry     |

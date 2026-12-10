@@ -50,7 +50,7 @@ part:: A Renderer SHALL support interpolating the color and opacity of the gradi
 ====
 [%metadata]
 identifier:: /req/gradients/angle
-part:: An Encoding SHALL support defining an `angle` Gradient property as a float.
+part:: An Encoding SHALL support defining an `angle` Gradient property as a number.
 part:: A Renderer SHALL support orienting the gradient according to the `angle` property, in degrees, where 0 points to the right and angles turn counter-clockwise as seen on the map.
 ====
 
