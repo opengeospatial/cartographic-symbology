@@ -238,7 +238,7 @@ include::../requirements/rc-vector.adoc[tag=units]
 Marker --|> MultiGraphic
 Marker : placement: MarkerPlacement [0..1]
 Marker *-- MarkerPlacement
-MarkerPlacement : at: Place [1..*]
+MarkerPlacement : at: Place [0..*]
 MarkerPlacement : turnsWithLine: boolean [0..1]
 
 enum Place {
@@ -274,7 +274,7 @@ A Marker adds where it is drawn to a MultiGraphic:
 [width="90%",options="header"]
 |===
 | Name      | Definition        | Data type and value   | Multiplicity
-| at        | The places at which the marker is drawn: `points` (point geometry), `vertices` (each vertex of line geometry and of polygon rings), `interior` (the vertices of line geometry other than its first and last), `first` and `last` (the first and the last vertex of line geometry), `centroids` (the centroid of polygon geometry, or a point inside the polygon where the centroid lies outside it); `lines` is a place for labels only (<<req-labels-placement>>) | Place | 1..*
+| at        | The places at which the marker is drawn: `points` (point geometry), `vertices` (each vertex of line geometry and of polygon rings), `interior` (the vertices of line geometry other than its first and last), `first` and `last` (the first and the last vertex of line geometry), `centroids` (the centroid of polygon geometry, or a point inside the polygon where the centroid lies outside it); `lines` is a place for labels only (<<req-labels-placement>>); `[ points ]` if not set | Place | 0..*
 | turnsWithLine | Whether the marker is turned to the direction of the line at `vertices`, `interior`, `first` and `last`; `true` if not set | boolean | 0..1
 |===
 

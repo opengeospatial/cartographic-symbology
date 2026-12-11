@@ -17,7 +17,7 @@ Label --|> MultiGraphic
 Label : placement: LabelPlacement
 Label *-- LabelPlacement
 
-LabelPlacement : at: Place [1..*]
+LabelPlacement : at: Place [0..*]
 LabelPlacement : turnsWithLine: boolean
 LabelPlacement : priority: number
 LabelPlacement : minSpacing: number
