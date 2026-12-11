@@ -67,8 +67,9 @@ part:: A Renderer SHALL support evaluating CQL2-Text expressions (including WKT 
 ====
 [%metadata]
 identifier:: /req/cscss/include
-part:: A Consumer SHALL support parsing an `.include` directive, followed by a relative path enclosed within single quotes, which includes another style sheet.
-part:: A Renderer SHALL support replacing an `.include` directive by the content of the referenced style sheet, recursively, before interpreting the style.
+part:: A Consumer SHALL support parsing an `.include` directive among the metadata lines, followed by a relative path enclosed within single quotes, which includes another style sheet.
+part:: A Renderer SHALL support merging included style sheets section by section, recursively, in the order of the `.include` directives and before the including style sheet: their metadata lines before its metadata lines, their variables and VariableControls before its variables and VariableControls, and their styling rules before its styling rules.
+part:: A Renderer SHALL support giving a Metadata property that has one value the value set last once the style sheets are merged, and a Metadata property that has several values all of the values, in the merged order.
 part:: A Renderer SHALL support including style sheets encoded as CartoSym-CSS.
 ====
 
@@ -92,10 +93,10 @@ part:: A Renderer SHALL support ignoring comments when interpreting a style shee
 ====
 [%metadata]
 identifier:: /req/cscss/variables
-part:: A Producer supporting the <<rc-variables,Variables>> requirements class SHALL define variables at the top level of the style sheet, after its metadata lines, using the syntax `@<identifier> = <expression>;`, and reference them as an expression using `@<identifier>`.
+part:: A Producer supporting the <<rc-variables,Variables>> requirements class SHALL define variables at the top level of the style sheet, after its metadata lines and before its styling rules, using the syntax `@<identifier> = <expression>;`, and reference them as an expression using `@<identifier>`.
 ====
 
-NOTE: A variable can be defined before, between or after the styling rules. Once an `.include` directive is replaced by the style sheet it includes, the variables defined after the directive come after the styling rules of the included style sheet, and the definition set last gives the variable its value everywhere (<<req-variables-definition,/req/variables/definition>>). A style sheet can thus include a base style sheet and redefine some of its variables.
+NOTE: Since included style sheets are merged section by section (<<req-cscss-include,/req/cscss/include>>), the variables of a style sheet come after those of the style sheets it includes, and the definition set last gives the variable its value everywhere (<<req-variables-definition,/req/variables/definition>>). A style sheet can thus include a base style sheet and redefine some of its variables.
 
 [[req-cscss-variable-controls]]
 ==== Variable controls
@@ -104,6 +105,6 @@ NOTE: A variable can be defined before, between or after the styling rules. Once
 ====
 [%metadata]
 identifier:: /req/cscss/variable-controls
-part:: A Producer encoding a VariableControl (<<req-variables-controls,/req/variables/controls>>) SHALL define it at the top level of the style sheet, after its metadata lines, as the variable followed by the properties of the VariableControl class within curly brackets and a semicolon: `@<identifier> { <property>: <value>; ... };`.
+part:: A Producer encoding a VariableControl (<<req-variables-controls,/req/variables/controls>>) SHALL define it at the top level of the style sheet, after its metadata lines and before its styling rules, as the variable followed by the properties of the VariableControl class within curly brackets and a semicolon: `@<identifier> { <property>: <value>; ... };`.
 part:: A Producer SHALL encode each option of a VariableControl as an instance with a `value` property and an optional `title` property.
 ====

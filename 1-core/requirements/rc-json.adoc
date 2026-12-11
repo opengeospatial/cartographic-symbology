@@ -115,6 +115,7 @@ identifier:: /req/json/include
 part:: A Consumer SHALL support parsing an `$include` property in the top-level object, specified as either a single relative file path string or an array of relative file path strings, which includes base style sheets.
 part:: A Renderer SHALL support considering the styling rules of included style sheets before the styling rules defined by the including file.
 part:: A Renderer SHALL support merging the `$variables` of included style sheets and of the including file in the same order as their styling rules: those of the included style sheets first, in the order of `$include`, then those of the including file, a later definition of a variable replacing an earlier one.
+part:: A Renderer SHALL support merging the Metadata of included style sheets and of the including file in the same order: a Metadata property that has one value takes the value set last, and a Metadata property that has several values takes all of the values.
 part:: A Renderer SHALL support including style sheets encoded as CartoSym-JSON.
 ====
 

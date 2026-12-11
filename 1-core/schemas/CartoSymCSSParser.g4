@@ -5,10 +5,11 @@ options { tokenVocab=CartoSymCSSLexer; }
 // High level style sheet rules
 ///////////////////////////////
 
-// Metadata and variables can follow styling rules, as they do once an
-// .include directive is replaced by the style sheet it includes
-// (/req/cscss/include).
-styleSheet: (metadata | variableDef | variableControl | stylingRule)*;
+// Each style sheet, included or not, has its metadata lines (with its
+// .include directives) first, then its variables and variable controls,
+// then its styling rules. Included style sheets are merged section by
+// section (/req/cscss/include), so the result keeps that order.
+styleSheet: metadata* (variableDef | variableControl)* stylingRuleList?;
 
 // A unit name (px, m, mm...) is a unit only after a number (see expConstant);
 // anywhere else it is an identifier, as any other name.
