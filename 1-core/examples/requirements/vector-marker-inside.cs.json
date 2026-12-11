@@ -1,0 +1,93 @@
+{
+  "stylingRules": [
+    {
+      "$comment": "/req/vector/marker (centroids): the marker is inside the polygon, also where the centroid is not (a curved lake, a lake with islands)",
+      "selector": {
+        "op": "=",
+        "args": [
+          {
+            "sysId": "dataLayer.id"
+          },
+          "Landcover"
+        ]
+      },
+      "symbolizer": {
+        "visibility": false
+      },
+      "nestedRules": [
+        {
+          "selector": {
+            "op": "and",
+            "args": [
+              {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "class"
+                  },
+                  "lake"
+                ]
+              },
+              {
+                "op": ">",
+                "args": [
+                  {
+                    "property": "area"
+                  },
+                  100000
+                ]
+              }
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "fill": {
+              "color": [
+                226,
+                237,
+                244
+              ]
+            },
+            "stroke": {
+              "color": [
+                63,
+                127,
+                179
+              ],
+              "width": {
+                "px": 1.0
+              }
+            },
+            "marker": {
+              "elements": [
+                {
+                  "type": "Dot",
+                  "size": {
+                    "px": 7
+                  },
+                  "color": "white"
+                },
+                {
+                  "type": "Dot",
+                  "size": {
+                    "px": 4.5
+                  },
+                  "color": [
+                    184,
+                    50,
+                    42
+                  ]
+                }
+              ],
+              "placement": {
+                "at": [
+                  "centroids"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

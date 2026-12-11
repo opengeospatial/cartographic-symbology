@@ -48,7 +48,10 @@ NOTE: Whether labels that would extend beyond the edges of the map are placed is
 ====
 [%metadata]
 identifier:: /req/labels/placement
-part:: An Encoding SHALL support defining a `placement` Label property as a LabelPlacement object including a `priority`, a `minSpacing` and a `maxSpacing`.
+part:: An Encoding SHALL support defining a `placement` Label property as a LabelPlacement object including an `at`, a `turnsWithLine`, a `priority`, a `minSpacing` and a `maxSpacing`.
+part:: An Encoding SHALL support defining the `at` of a label's `placement` as a list of one or more of `points`, `lines`, `vertices`, `interior`, `first`, `last` and `centroids`, `[ points, lines, centroids ]` by default, and its `turnsWithLine` as a boolean, `true` by default.
+part:: A Renderer SHALL support placing a label at the places listed in the `at` of its `placement`: `points`, `vertices`, `interior`, `first` and `last` as for a marker (<<req-vector-marker>>), each placed as at a point, `lines` along each line of line geometry (<<req-labels-line>>), and `centroids` at a point inside polygon geometry, chosen by the Renderer.
+part:: A Renderer SHALL support turning a label whose `turnsWithLine` is `true` at `vertices`, `interior`, `first` and `last` to the direction of the line at that vertex, as for a marker (<<req-vector-marker>>), and then turning it round where it would otherwise be upside down.
 part:: A Renderer SHALL support placing labels so that a label with a higher `priority` is placed in preference to a conflicting label with a lower `priority`.
 part:: A Renderer SHALL support repeating a label so that the distance between repetitions of that label is at least `minSpacing` and, where space allows, at most `maxSpacing`, both in pixels unless qualified with another unit (<<graphical-units-of-measure,Graphical Units of Measure>>).
 part:: A Renderer SHALL support treating as repetitions of a label all labels with the same content from the same data layer (so that a road split into several features is labelled as one), and measuring the distance between two repetitions between their bounds (the gap between them): along the line for two repetitions placed along the same line, otherwise the shortest distance between them on the map.
@@ -66,6 +69,8 @@ include::../examples/requirements/labels-placement-priority.adoc[]
 include::../examples/requirements/labels-placement-spacing.adoc[]
 ====
 
+NOTE: The point inside a polygon at which a label is placed for `centroids` need not be its centroid: the best place for a name is often elsewhere, such as the widest part of a lake. Which parts of a multi-polygon get a label is also left to the Renderer.
+
 // TODO(review): confirm that a higher `priority` value means a higher priority (see #148).
 
 [[req-labels-line]]
@@ -76,7 +81,7 @@ include::../examples/requirements/labels-placement-spacing.adoc[]
 [%metadata]
 identifier:: /req/labels/line
 part:: An Encoding SHALL support defining in a label's `placement` a `curvesWithLine` boolean property, `true` by default, and an `alternate` boolean property, `false` by default.
-part:: A Renderer SHALL support placing a label on a line geometry along that line, with each Text element of the label following the curve of the line, and each other graphical element turned to the direction of the line where it is placed.
+part:: A Renderer SHALL support placing a label whose `at` lists `lines` on a line geometry along that line, with each Text element of the label following the curve of the line, and each other graphical element turned to the direction of the line where it is placed.
 part:: A Renderer SHALL support placing each Text element of a label whose `curvesWithLine` is `false` along a line without bending it, turned to the direction of the line at the middle of the text, as other graphical elements are.
 part:: A Renderer SHALL support placing a label along a line so that it reads from left to right and is never upside down, whatever the direction in which the line is defined.
 part:: A Renderer SHALL support joining, before placing their labels, the line geometries of a data layer that have the same label and meet at their end points, so that a line split into several features (such as a road) is labelled along the joined line.
