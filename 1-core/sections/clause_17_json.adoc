@@ -55,7 +55,7 @@ or an array of relative file path strings to include. The styling rules from the
 defined by the current file, allowing to override the symbolization fully or partially.
 The `$variables` of the included files are merged in the same order: a variable defined by the current file replaces one of the same name in an included file,
 and its value applies wherever the variable is referenced, also in the styling rules of the included files.
-The controls an application can offer to override variables (see <<rc-variable-controls>>) are given in a top-level `"$variableControls"` object, keyed by variable name, and merged in the same order.
+The controls an application can offer to override variables (see <<req-variables-controls,/req/variables/controls>>) are given in a top-level `"$variableControls"` object, keyed by variable name, and merged in the same order.
 
 For example, this style sheet includes a base style, draws all of its bands 3 wide, and gives a shared outline used by its own rules:
 

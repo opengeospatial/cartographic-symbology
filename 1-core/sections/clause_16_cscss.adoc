@@ -26,7 +26,7 @@ A style sheet can also contain comments either using C-style multi-line comments
 
 === Metadata
 
-A style sheet can start with metadata lines, before its variables and styling rules. Each line is a dot (`.`), a name, and a value as a text literal (see <<cscss-text-literals>>). The line sets the Metadata property of the Style given in the following table. A property that has several values takes one line per value.
+A style sheet can start with metadata lines, before its variables and styling rules. Each line is a dot (`.`), a name, and a value as a text literal (see <<cscss-text-literals>>). The line sets the Metadata property of the Style given in the following table. A property that has several values takes one line per value. Once an `.include` directive is replaced by the style sheet it includes (see <<req-cscss-include,/req/cscss/include>>), the metadata lines of that style sheet can follow styling rules. They don't change the Metadata of the including Style.
 
 .Metadata lines
 [width="90%",options="header"]
@@ -109,7 +109,7 @@ A variable has a single value: the one set last in the style sheet once each `.i
 @breiteBand = 3;
 ----
 
-A variable can be described for the control an application offers to override it (see <<rc-variable-controls>>), with the variable followed by the properties of the VariableControl within curly brackets. Such a block does not set the value of the variable, so a style sheet that includes another can give one without repeating the value:
+A variable can be described for the control an application offers to override it (see <<req-variables-controls,/req/variables/controls>>), with the variable followed by the properties of the VariableControl within curly brackets. Such a block does not set the value of the variable, so a style sheet that includes another can give one without repeating the value:
 
 [source,cscss]
 ----

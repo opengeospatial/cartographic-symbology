@@ -104,6 +104,6 @@ NOTE: A variable can be defined before, between or after the styling rules. Once
 ====
 [%metadata]
 identifier:: /req/cscss/variable-controls
-part:: A Producer supporting the <<rc-variable-controls,Variable Controls>> requirements class SHALL define a VariableControl at the top level of the style sheet, after its metadata lines, as the variable followed by the properties of the VariableControl class within curly brackets and a semicolon: `@<identifier> { <property>: <value>; ... };`.
+part:: A Producer encoding a VariableControl (<<req-variables-controls,/req/variables/controls>>) SHALL define it at the top level of the style sheet, after its metadata lines, as the variable followed by the properties of the VariableControl class within curly brackets and a semicolon: `@<identifier> { <property>: <value>; ... };`.
 part:: A Producer SHALL encode each option of a VariableControl as an instance with a `value` property and an optional `title` property.
 ====

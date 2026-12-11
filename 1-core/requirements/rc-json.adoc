@@ -101,7 +101,7 @@ NOTE: A variable is referenced by its name, not by a location in a file: whichev
 ====
 [%metadata]
 identifier:: /req/json/variable-controls
-part:: A Producer supporting the <<rc-variable-controls,Variable Controls>> requirements class SHALL encode VariableControls as members of a top-level `$variableControls` object, each member named after the variable it describes and holding an object with the properties of the VariableControl class.
+part:: A Producer encoding VariableControls (<<req-variables-controls,/req/variables/controls>>) SHALL encode them as members of a top-level `$variableControls` object, each member named after the variable it describes and holding an object with the properties of the VariableControl class.
 part:: A Producer SHALL encode each option of a VariableControl as an object with a `value` property and an optional `title` property.
 ====
 

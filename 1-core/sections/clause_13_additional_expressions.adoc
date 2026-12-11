@@ -85,13 +85,7 @@ elements that can be associated with application control such as a slider or dro
 
 // __NOTE:__ Consider adding a member and array element access expression
 
-==== Requirements
-
-include::../requirements/rc-variables.adoc[]
-
-[[rc-variable-controls]]
-=== Requirements Class "Variable Controls"
-==== Overview
+===== Variable controls
 
 [#img-uml-class-variable-control]
 .Variable Controls UML Class Diagram
@@ -116,10 +110,9 @@ enum VariableOverride {
 @enduml
 ....
 
-This requirements class adds support for describing the control an application can offer to override a variable, such as a slider or a drop-down control: a title and description a user can read, a range for a slider, or the values to choose from.
+A variable can be described by a VariableControl, for the control an application can offer to override it, such as a slider or a drop-down control: a title and description a user can read, a range for a slider, or the values to choose from.
 A VariableControl is associated with a variable by the name of the variable. It never changes what is drawn: the value of the variable is still set by its definition, or by the application at run time.
 
-===== Variable controls
 .VariableControl class
 [width="90%",options="header"]
 |===
@@ -143,4 +136,4 @@ A VariableControl is associated with a variable by the name of the variable. It 
 
 ==== Requirements
 
-include::../requirements/rc-variable-controls.adoc[]
+include::../requirements/rc-variables.adoc[]
