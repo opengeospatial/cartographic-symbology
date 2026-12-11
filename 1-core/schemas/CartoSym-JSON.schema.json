@@ -31,7 +31,14 @@
             "type": "array",
             "items": { "$ref": "#/$defs/stylingRule" }
          },
-         "$variables": { "type": "object" }
+         "$variables": {
+            "$comment": "Each member is a variable's value: an expression, or the object a property taking an instance would hold (/req/json/variables).",
+            "type": "object"
+         },
+         "$variableControls": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/$defs/variableControl" }
+         }
       }
     },
     "stylingRule": {
@@ -374,7 +381,7 @@
         { "required": [ "op" ] },
         { "required": [ "property" ] },
         { "required": [ "sysId" ] },
-        { "required": [ "$ref" ] }
+        { "required": [ "variable" ] }
       ]
     },
     "image": {
@@ -1523,11 +1530,35 @@
       }
     },
     "variableRef": {
-      "$comment": "A variable, as a JSON Pointer to the $variables of this style or of an included one (clause 16, /req/variables/expression). The member is matched by patternProperties so that tools resolving JSON references do not take it for one in this schema.",
+      "$comment": "A variable, referenced by its name (/req/json/variables). It has a single value, whichever style sheet defines it (/req/variables/definition).",
       "type": "object",
-      "required": [ "$ref" ],
-      "patternProperties": {
-        "^\\$ref$": { "type": "string", "pattern": "^[^#]*#/\\$variables/[^/]+$" }
+      "required": [ "variable" ],
+      "properties": {
+        "variable": { "type": "string" }
+      }
+    },
+    "variableControl": {
+      "$comment": "The control an application can offer to override a variable (/req/json/variable-controls).",
+      "type": "object",
+      "properties": {
+        "$comment": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "minimum": { "type": "number" },
+        "maximum": { "type": "number" },
+        "step": { "type": "number", "exclusiveMinimum": 0 },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "value" ],
+            "properties": {
+              "value": true,
+              "title": { "type": "string" }
+            }
+          }
+        },
+        "override": { "enum": [ "user", "application" ] }
       }
     },
     "casei": {

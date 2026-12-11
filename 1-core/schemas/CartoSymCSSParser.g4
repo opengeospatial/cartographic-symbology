@@ -5,7 +5,11 @@ options { tokenVocab=CartoSymCSSLexer; }
 // High level style sheet rules
 ///////////////////////////////
 
-styleSheet: metadata* variableDef* stylingRuleList?;
+// Each style sheet, included or not, has its metadata lines (with its
+// .include directives) first, then its variables and variable controls,
+// then its styling rules. Included style sheets are merged section by
+// section (/req/cscss/include), so the result keeps that order.
+styleSheet: metadata* (variableDef | variableControl)* stylingRuleList?;
 
 // A unit name (px, m, mm...) is a unit only after a number (see expConstant);
 // anywhere else it is an identifier, as any other name.
@@ -14,6 +18,10 @@ identifier: IDENTIFIER | UNIT;
 variable: AT_SIGN identifier;
 
 variableDef: variable EQ expression SEMI;
+
+// The control an application can offer to override a variable
+// (/req/cscss/variable-controls); it does not set the variable's value.
+variableControl: variable LCBR propertyAssignmentList? SEMI? RCBR SEMI;
 
 metadata:
     '.' IDENTIFIER CHARACTER_LITERAL;

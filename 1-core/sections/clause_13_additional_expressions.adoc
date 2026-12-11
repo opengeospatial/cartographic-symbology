@@ -85,6 +85,55 @@ elements that can be associated with application control such as a slider or dro
 
 // __NOTE:__ Consider adding a member and array element access expression
 
+===== Variable controls
+
+[#img-uml-class-variable-control]
+.Variable Controls UML Class Diagram
+[plantuml, target=diagram-classes, format=png]
+....
+@startuml
+class VariableControl
+VariableControl : title: string [0..1]
+VariableControl : description: string [0..1]
+VariableControl : minimum: number [0..1]
+VariableControl : maximum: number [0..1]
+VariableControl : step: number [0..1]
+VariableControl : override: VariableOverride [0..1]
+class VariableControlOption
+VariableControlOption : value: Expression
+VariableControlOption : title: string [0..1]
+VariableControl "1" *-- "0..*" VariableControlOption : options
+enum VariableOverride {
+  user
+  application
+}
+@enduml
+....
+
+A variable can be described by a VariableControl, for the control an application can offer to override it, such as a slider or a drop-down control: a title and description a user can read, a range for a slider, or the values to choose from.
+A VariableControl is associated with a variable by the name of the variable. It never changes what is drawn: the value of the variable is still set by its definition, or by the application at run time.
+
+.VariableControl class
+[width="90%",options="header"]
+|===
+| Name        | Definition                                                         | Type                    | Multiplicity
+| title       | Name of the variable for display                                   | string                  | 0..1
+| description | What the variable controls                                         | string                  | 0..1
+| minimum     | Smallest value of a numeric variable, for a slider                 | number                  | 0..1
+| maximum     | Largest value of a numeric variable, for a slider                  | number                  | 0..1
+| step        | Step between the values of a numeric variable, for a slider        | number                  | 0..1
+| options     | Values to choose from, for a drop-down control                     | VariableControlOption   | 0..*
+| override    | Whom an override is meant for: `user` (offered to users, e.g. as a slider or drop-down control) or `application` (set by the application from its own context, not offered to users) | VariableOverride | 0..1
+|===
+
+.VariableControlOption class
+[width="90%",options="header"]
+|===
+| Name        | Definition                                     | Type          | Multiplicity
+| value       | A value the variable can take                  | Expression    | 1
+| title       | Name of the value for display                  | string        | 0..1
+|===
+
 ==== Requirements
 
 include::../requirements/rc-variables.adoc[]

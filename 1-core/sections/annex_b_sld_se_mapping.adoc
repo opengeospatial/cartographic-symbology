@@ -712,6 +712,7 @@ version="1.0.0">
 |===
 | Construct                    | SE Equivalent
 | VariableExpression           | N/A
+| VariableControl              | N/A
 |===
 
 === Requirements Class "Arithmetic Operators"

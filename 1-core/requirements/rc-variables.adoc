@@ -21,7 +21,12 @@ subject:: Style encodings and Renderers
 identifier:: /req/variables/definition
 part:: An Encoding SHALL support defining named variables, each associated with an Expression providing its value.
 part:: A Renderer SHALL support allowing an application to override the value of a defined variable at run time (e.g., from a slider or drop-down control).
+part:: A Renderer SHALL support giving each variable a single value: the value set by the application at run time if there is one, and otherwise the value set last in the style sheet once the style sheets it includes are merged into it (see <<req-json-include,/req/json/include>> and <<req-cscss-include,/req/cscss/include>>).
+part:: A Renderer SHALL support using that value wherever the variable is referenced, including in the styling rules of included style sheets and in the values of other variables.
+part:: A style sheet defining a variable whose value references itself, directly or through other variables (as `@a = @b; @b = @a;`), SHALL NOT be considered valid.
 ====
+
+NOTE: Variables are resolved once the whole style sheet is read, not while it is parsed, so the value of a variable can reference variables defined before or after it. When the application overrides a variable, the variables whose values reference it change with it: with `@versatzBand = @breiteBand / 2;`, overriding `@breiteBand` with 3 gives `@versatzBand` the value 1.5. A single value is a single definition, not a single result: the value of a variable can be any Expression the implemented requirements classes allow, as for a Symbolizer property, and with <<rc-table-right-hand,Any right-hand operands>> it can read feature properties. It is then evaluated for each feature where the variable is referenced: with `@groesse = 3 * massstabFaktor;`, each feature gets its own size.
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
 .Example style for `/req/variables/definition`, in CartoSym-CSS
@@ -45,3 +50,17 @@ part:: A Renderer SHALL support resolving a VariableExpression to the current va
 ====
 include::../examples/requirements/variables-expression.adoc[]
 ====
+
+[[req-variables-controls]]
+===== Variable controls
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/variables/controls
+part:: An Encoding SHALL support associating a VariableControl with a variable, by the name of the variable.
+part:: A Renderer SHALL support merging the VariableControls of a style sheet and of the style sheets it includes in the same order as the values of variables, a later VariableControl for a variable replacing an earlier one.
+part:: A Renderer SHALL support ignoring VariableControls when portraying a style: a VariableControl does not set the value of its variable.
+====
+
+NOTE: An application can override a variable that has no VariableControl (<<req-variables-definition,/req/variables/definition>>), and it can choose to offer users only the variables that have one. The `override` member is a hint, not a restriction: it says whom an override is meant for. A theme that includes a style sheet can change the value of a variable without repeating its VariableControl, and give a VariableControl of its own without repeating the value.

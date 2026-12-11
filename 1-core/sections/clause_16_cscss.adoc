@@ -11,8 +11,8 @@ Parsing this encoding requires a custom parser.
 A style is encoded as a series of styling rules into a _style sheet_ document.
 Symbolizer properties set further down in rules override those set by rules at the same level apearing earlier (higher up).
 
-It is also possible to include another style sheet using the `.include` directive followed by a relative path enclosed within single quotes (`'` `'`), separated by a space e.g., `.include '../baseStyle.cscss'`.
-The include directive is replaced by the content of that file in a pre-processing step in a recursive manner, so that style sheets can be _cascaded_.
+It is also possible to include another style sheet using the `.include` directive followed by a relative path enclosed within single quotes (`'` `'`), separated by a space e.g., `.include '../baseStyle.cscss'`. An `.include` directive is written among the metadata lines.
+The included style sheets are merged into the including one section by section, in a recursive manner, so that style sheets can be _cascaded_: their metadata lines, variables and styling rules come before those of the including style sheet, in the order of the `.include` directives.
 
 Because later rules allow to override earlier ones, this cascading allows to apply for example:
 
@@ -26,7 +26,7 @@ A style sheet can also contain comments either using C-style multi-line comments
 
 === Metadata
 
-A style sheet can start with metadata lines, before its variables and styling rules. Each line is a dot (`.`), a name, and a value as a text literal (see <<cscss-text-literals>>). The line sets the Metadata property of the Style given in the following table. A property that has several values takes one line per value.
+A style sheet can start with metadata lines, before its variables and styling rules. Each line is a dot (`.`), a name, and a value as a text literal (see <<cscss-text-literals>>). The line sets the Metadata property of the Style given in the following table. A property that has several values takes one line per value. The metadata lines of included style sheets come before those of the including style sheet (see <<req-cscss-include,/req/cscss/include>>): a property that has one value takes the value set last, so the including style sheet's `.title` replaces those of the style sheets it includes, and a property that has several values takes all of them.
 
 .Metadata lines
 [width="90%",options="header"]
@@ -94,11 +94,30 @@ Roads Railways[viz.sd < 10000][level < 4]
 
 === Variables
 
-Variables can be defined before styling rule names with this syntax:
+Variables are defined at the top level of a style sheet, after its metadata lines and before its styling rules, with this syntax:
 
 `@` <identifier> '`=`' <expression> '`;`'
 
 A variable (`@` <identifier>) can then be used as an expression.
+
+A variable has a single value: the one set last once the included style sheets are merged in, their variables before those of the including style sheet, unless the application overrides it at run time. That value applies wherever the variable is used, also in the styling rules of the included style sheets and in the values of other variables. For example, this style sheet includes a base style and draws all of its bands 3 wide, where the base sets `@breiteBand = 2;`:
+
+[source,cscss]
+----
+.include 'xplan.cscss'
+
+@breiteBand = 3;
+----
+
+A variable can be described for the control an application offers to override it (see <<req-variables-controls,/req/variables/controls>>), with the variable followed by the properties of the VariableControl within curly brackets. Such a block does not set the value of the variable, so a style sheet that includes another can give one without repeating the value:
+
+[source,cscss]
+----
+@breiteBand = 2;
+@farbeWohnbauflaeche = #E6A082;
+@breiteBand { title: 'Breite der Bänder'; description: 'In m, beim Grundmaßstab 1:1000'; minimum: 0.5; maximum: 5; step: 0.5; override: user };
+@farbeWohnbauflaeche { title: 'Wohnbauflächen'; options: [ { value: #E6A082; title: 'Standard' }, { value: #C0504D; title: 'Kräftig' } ] };
+----
 
 === Expressions
 
@@ -146,6 +165,7 @@ Parentheses change the order.
 
 For example, `a is not null and b = 1` is `(a is not null) and (b = 1)`, and `a + 1 > 2 * b or c` is `((a + 1) > (2 * b)) or c`.
 
+[[cscss-instance-expressions]]
 ==== Instance expressions
 
 The concept of an object instance is introduced, with the grammar:

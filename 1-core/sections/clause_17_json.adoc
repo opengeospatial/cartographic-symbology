@@ -48,11 +48,36 @@ For example, the following is equivalent to the _CartoSym CSS_ representation of
 }
 ```
 
-Variables are encoded as JSON Pointer to a top-level `"$variables"` section in the same source file, or in an included file e.g.,
-`{ "$ref": "#/$variables/myVariable" }`.
+Variables are defined as members of a top-level `"$variables"` object, and referenced by name as `{ "variable": "myVariable" }`.
+A variable whose value is an instance, such as a Stroke, holds the object the property referencing it would hold.
 Base style sheets can be included using an "$include" property in the top-level object followed by either a single relative file path string
 or an array of relative file path strings to include. The styling rules from the included files will be included before any styling rules
 defined by the current file, allowing to override the symbolization fully or partially.
+The `$variables` of the included files are merged in the same order: a variable defined by the current file replaces one of the same name in an included file,
+and its value applies wherever the variable is referenced, also in the styling rules of the included files.
+Metadata is merged in the same order: a property that has one value, such as `title`, takes the value set last, and one that has several values, such as `keywords`, takes all of them.
+The controls an application can offer to override variables (see <<req-variables-controls,/req/variables/controls>>) are given in a top-level `"$variableControls"` object, keyed by variable name, and merged in the same order.
+
+For example, this style sheet includes a base style, draws all of its bands 3 wide, and gives a shared outline used by its own rules:
+
+```json
+{
+   "$include": "xplan.cs.json",
+   "$variables": {
+      "breiteBand": 3,
+      "umriss": { "color": "#232323", "width": { "m": 0.2 } }
+   },
+   "$variableControls": {
+      "breiteBand": { "title": "Breite der Bänder", "minimum": 0.5, "maximum": 5, "step": 0.5, "override": "user" }
+   },
+   "stylingRules": [
+      {
+         "selector": { "op": ">=", "args": [ { "property": "ebene" }, 0 ] },
+         "symbolizer": { "stroke": { "variable": "umriss" } }
+      }
+   ]
+}
+```
 
 === Example
 
