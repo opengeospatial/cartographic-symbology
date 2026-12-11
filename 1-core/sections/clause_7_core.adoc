@@ -1255,7 +1255,7 @@ The following default values are defined by this encoding.
 |===
 | Name           | Default value
 | elements       | Single default Dot
-| placement      | `{ at: [ points ] }`
+| placement      | `{ at: [ points ], turnsWithLine: true }`
 |===
 
 .Dot class default values

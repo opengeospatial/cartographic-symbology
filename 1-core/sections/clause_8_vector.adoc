@@ -238,10 +238,12 @@ include::../requirements/rc-vector.adoc[tag=units]
 Marker --|> MultiGraphic
 Marker : placement: MarkerPlacement [0..1]
 Marker *-- MarkerPlacement
-MarkerPlacement : at: MarkerPlace [1..*]
+MarkerPlacement : at: Place [1..*]
+MarkerPlacement : turnsWithLine: boolean [0..1]
 
-enum MarkerPlace {
+enum Place {
   points
+  lines
   vertices
   interior
   first
@@ -265,17 +267,18 @@ A Marker adds where it is drawn to a MultiGraphic:
 [width="90%",options="header"]
 |===
 | Name      | Definition        | Data type and value   | Multiplicity
-| placement | Where the marker is drawn (<<req-vector-marker>>); `{ at: [ points ] }` if not set | MarkerPlacement | 0..1
+| placement | Where the marker is drawn (<<req-vector-marker>>); `{ at: [ points ], turnsWithLine: true }` if not set | MarkerPlacement | 0..1
 |===
 
 .MarkerPlacement class
 [width="90%",options="header"]
 |===
 | Name      | Definition        | Data type and value   | Multiplicity
-| at        | The places at which the marker is drawn: `points` (point geometry), `vertices` (each vertex of line geometry and of polygon rings), `interior` (the vertices of line geometry other than its first and last), `first` and `last` (the first and the last vertex of line geometry), `centroids` (the centroid of polygon geometry) | MarkerPlace | 1..*
+| at        | The places at which the marker is drawn: `points` (point geometry), `vertices` (each vertex of line geometry and of polygon rings), `interior` (the vertices of line geometry other than its first and last), `first` and `last` (the first and the last vertex of line geometry), `centroids` (the centroid of polygon geometry, or a point inside the polygon where the centroid lies outside it); `lines` is a place for labels only (<<req-labels-placement>>) | Place | 1..*
+| turnsWithLine | Whether the marker is turned to the direction of the line at `vertices`, `interior`, `first` and `last`; `true` if not set | boolean | 0..1
 |===
 
-The graphics of a marker are placed as a whole at each place, as for a single point.
+The graphics of a marker are placed as a whole at each place, as for a single point, and turned with the line at the vertices of lines and polygon rings unless `turnsWithLine` is `false`.
 
 A Marker inherits from a MultiGraphic which can contain multiple graphical elements:
 
