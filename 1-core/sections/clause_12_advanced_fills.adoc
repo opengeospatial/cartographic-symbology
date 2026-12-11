@@ -19,9 +19,9 @@ class Fill <<extended>>
 Fill : hatch: Hatch
 Fill *-- Hatch
 
-Hatch : width: number
+Hatch : width: UnitValue
 Hatch : angle: number
-Hatch : distance: number
+Hatch : distance: UnitValue
 @enduml
 ....
 
