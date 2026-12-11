@@ -777,21 +777,21 @@ Class Capabilities
 Capabilities   : vector: boolean
 Capabilities   : coverage: boolean
 Capabilities   : labels: boolean
-Capabilities   : hillshading: boolean
-Capabilities   : fontoutlines: boolean
+Capabilities   : hillShading: boolean
+Capabilities   : fontOutlines: boolean
 Capabilities   : hatches: boolean
-Capabilities   : randomdots: boolean
+Capabilities   : randomDots: boolean
 Capabilities   : stipples: boolean
 Capabilities   : dashes: boolean
 Capabilities   : casing: boolean
-Capabilities   : parametervalues: boolean
+Capabilities   : parameterValues: boolean
 Capabilities   : functions: boolean
 Capabilities   : math: boolean
-Capabilities   : arrayrelations: boolean
-Capabilities   : textmanipulation: boolean
+Capabilities   : arrayRelations: boolean
+Capabilities   : textManipulation: boolean
 Capabilities   : arithmetic: boolean
-Capabilities   : textrelation: boolean
-Capabilities   : righthand: boolean
+Capabilities   : textRelation: boolean
+Capabilities   : rightHand: boolean
 Capabilities   : conditional: boolean
 Capabilities   : variables: boolean
 Capabilities   : vendor: VendorCapabilities
@@ -805,21 +805,21 @@ Capabilities   : vendor: VendorCapabilities
 | vector | Support for <<rc-vector,Basic Vector Features Styling>> | boolean (true if supported, false otherwise)
 | coverage | Support for <<rc-coverage,Basic Coverage Styling>> | boolean (true if supported, false otherwise)
 | labels | Support for <<rc-labels,Basic Labeling>> | boolean (true if supported, false otherwise)
-| hillshading | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
-| fontoutlines | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
+| hillShading | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
+| fontOutlines | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
 | hatches | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
-| randomdots | Support for <<rc-random-dot-fills,Density Random Dot Fills>> | boolean (true if supported, false otherwise)
+| randomDots | Support for <<rc-random-dot-fills,Density Random Dot Fills>> | boolean (true if supported, false otherwise)
 | stipples | Support for <<rc-stipple-fills,Stipple Fills>> | boolean (true if supported, false otherwise)
 | dashes | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
 | casing | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
-| parametervalues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
+| parameterValues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
 | functions | Support for <<rc-functions,Function Expressions>> | boolean (true if supported, false otherwise)
 | math | Support for <<rc-math,Math Functions>> | boolean (true if supported, false otherwise)
-| arrayrelations | Support for <<rc-array-relations,Array Relation Functions>> | boolean (true if supported, false otherwise)
-| textmanipulation | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
+| arrayRelations | Support for <<rc-array-relations,Array Relation Functions>> | boolean (true if supported, false otherwise)
+| textManipulation | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
 | arithmetic | Support for <<rc-arithmetic,Arithmetic Operators>> | boolean (true if supported, false otherwise)
-| textrelation | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
-| righthand | Support for <<rc-right-hand,Any right-hand operands>> | boolean (true if supported, false otherwise)
+| textRelation | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
+| rightHand | Support for <<rc-right-hand,Any right-hand operands>> | boolean (true if supported, false otherwise)
 | conditional | Support for <<rc-conditional,Conditional Expressions>> | boolean (true if supported, false otherwise)
 | variables | Support for <<rc-variables,Variables>> | boolean (true if supported, false otherwise)
 |===
