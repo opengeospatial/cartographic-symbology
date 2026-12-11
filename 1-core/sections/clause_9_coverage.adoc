@@ -44,6 +44,7 @@ Color : b: number
 This requirements class defines as valid identifiers all of the accessible properties (the values of its range, as defined by the range type)
 for a coverage being portrayed with the name of those properties being the text of the identifier.
 Those identifiers are to be resolved with the value of that property.
+A cell that has no value for a property, such as a cell whose value is the no-data value declared for that property, resolves the identifier to NULL.
 An encoding must support an escaping mechanism in cases where the name of a feature property might clash with a syntactic element.
 
 ===== Extended Symbolizer

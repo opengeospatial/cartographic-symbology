@@ -19,6 +19,7 @@ subject:: Style encodings and Renderers
 identifier:: /req/coverage/color-channels
 part:: An Encoding SHALL support defining a `colorChannels` Symbolizer property as a Color object.
 part:: A Renderer SHALL support portraying each coverage cell with the red, green and blue components resolved from the `colorChannels` property for that cell, each in the range 0 to 1.
+part:: A Renderer SHALL support drawing nothing for a coverage cell whose `colorChannels` is `null`, or whose `r`, `g` and `b` all evaluate to NULL, whatever its `alphaChannel`.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -57,6 +58,7 @@ part:: An Encoding SHALL support defining a `singleChannel` Symbolizer property 
 part:: A Renderer SHALL support using the value resolved from the `singleChannel` property for each coverage cell as the input value to the `colorMap` and `opacityMap` properties.
 part:: A Renderer SHALL support portraying each coverage cell over the area of that cell.
 part:: A Renderer SHALL support portraying each cell of a variable that is not continuous (for example a land cover classification) with the color and opacity mapped from that cell's own value, without interpolating between the values of neighbouring cells.
+part:: A Renderer SHALL support drawing nothing for a coverage cell whose `singleChannel` is `null`, whatever its `alphaChannel`, `opacityMap` and `hillShading`.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -64,6 +66,8 @@ part:: A Renderer SHALL support portraying each cell of a variable that is not c
 ====
 include::../examples/requirements/coverage-single-channel.adoc[]
 ====
+
+NOTE: The identifier of a field is NULL for a cell without data for that field, such as the sea in an elevation model. So with `singleChannel: Elevation`, or with the default `singleChannel`, the cells without elevation are not drawn, and no `[Elevation is null]` rule is needed to hide them. To draw such cells, the style gives `singleChannel` a value for them, e.g. `singleChannel: NDVI is null ? -2 : NDVI` with an entry for -2 in the `colorMap`.
 
 [[per-coverage-interpolation]]
 [permission]

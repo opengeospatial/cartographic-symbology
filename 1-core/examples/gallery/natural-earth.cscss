@@ -543,6 +543,5 @@ SRTM_ViewFinderPanorama
    singleChannel: Elevation;
    colorMap: [0 247 244 238, 9000 247 244 238];
    hillShading: { factor: 6; sun: { azimuth: 315; elevation: 55 } };
-   [Elevation IS NULL] { visibility: false; }
    [viz.sd > 30000000] { hillShading: { factor: 25; sun: { azimuth: 315; elevation: 55 } }; }
 }
