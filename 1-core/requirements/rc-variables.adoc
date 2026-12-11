@@ -59,7 +59,7 @@ include::../examples/requirements/variables-expression.adoc[]
 [%metadata]
 identifier:: /req/variables/controls
 part:: An Encoding SHALL support associating a VariableControl with a variable, by the name of the variable.
-part:: A Renderer SHALL support merging the VariableControls of a style sheet and of the style sheets it includes in the same order as the values of variables, a later VariableControl for a variable replacing an earlier one.
+part:: A Consumer SHALL support merging the VariableControls of a style sheet and of the style sheets it includes in the same order as the values of variables, a later VariableControl for a variable replacing an earlier one.
 part:: A Renderer SHALL support ignoring VariableControls when portraying a style: a VariableControl does not set the value of its variable.
 ====
 

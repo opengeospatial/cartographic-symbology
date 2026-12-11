@@ -43,7 +43,7 @@ part:: A Renderer SHALL support symbolizer properties set further down in rules 
 [%metadata]
 identifier:: /req/cscss/selectors
 part:: A Consumer SHALL support parsing selectors defined either as expressions enclosed within `[` `]`, or as a short-hand data layer name.
-part:: A Renderer SHALL support combining multiple expression selectors of a rule with a logical AND, combining multiple short-hand data layer name selectors with a logical OR, and combining those two groups with a logical AND.
+part:: A Consumer SHALL support combining multiple expression selectors of a rule with a logical AND, combining multiple short-hand data layer name selectors with a logical OR, and combining those two groups with a logical AND.
 ====
 
 NOTE: Only the short-hand data layer names are combined with a logical OR. In `[dataLayer.id = 'Roads'][dataLayer.id = 'Railways']`, the two selectors are expressions, combined with a logical AND, so the rule never matches.
@@ -68,9 +68,9 @@ part:: A Renderer SHALL support evaluating CQL2-Text expressions (including WKT 
 [%metadata]
 identifier:: /req/cscss/include
 part:: A Consumer SHALL support parsing an `.include` directive among the metadata lines, followed by a relative path enclosed within single quotes, which includes another style sheet.
-part:: A Renderer SHALL support merging included style sheets section by section, recursively, in the order of the `.include` directives and before the including style sheet: their metadata lines before its metadata lines, their variables and VariableControls before its variables and VariableControls, and their styling rules before its styling rules.
-part:: A Renderer SHALL support giving a Metadata property that has one value the value set last once the style sheets are merged, and a Metadata property that has several values all of the values, in the merged order.
-part:: A Renderer SHALL support including style sheets encoded as CartoSym-CSS.
+part:: A Consumer SHALL support merging included style sheets section by section, recursively, in the order of the `.include` directives and before the including style sheet: their metadata lines before its metadata lines, their variables and VariableControls before its variables and VariableControls, and their styling rules before its styling rules.
+part:: A Consumer SHALL support giving a Metadata property that has one value the value set last once the style sheets are merged, and a Metadata property that has several values all of the values, in the merged order.
+part:: A Consumer SHALL support including style sheets encoded as CartoSym-CSS.
 ====
 
 NOTE: A style that includes a style sheet in another encoding is not guaranteed to work with all implementations.
@@ -83,7 +83,7 @@ NOTE: A style that includes a style sheet in another encoding is not guaranteed 
 [%metadata]
 identifier:: /req/cscss/comments
 part:: A Consumer SHALL support parsing C-style multi-line comments (between `/\*` and `*/`) and C++-style single-line comments (starting with `//`).
-part:: A Renderer SHALL support ignoring comments when interpreting a style sheet.
+part:: A Consumer SHALL support ignoring comments when interpreting a style sheet.
 ====
 
 [[req-cscss-variables]]
