@@ -16,7 +16,7 @@ variable: AT_SIGN identifier;
 variableDef: variable EQ value SEMI;
 
 metadata:
-    '.' IDENTIFIER CHARACTER_LITERAL;
+    '.' (IDENTIFIER | WKT_TYPE) CHARACTER_LITERAL;
 
 // NOTE: Only .name is valid for stylingRuleName
 stylingRuleName:
@@ -59,21 +59,27 @@ tuple:
 
 // Where no tuple can be given
 expression:
+     condition
+   | condition QUESTION expression COLON expression
+   ;
+
+// An expression without a conditional, other than one in parentheses. As the condition of a conditional,
+// it lets `?:` group to the right: `p ? 1 : q ? 2 : 3` is `p ? 1 : (q ? 2 : 3)`.
+condition:
      operand
 
    // Operations
-   | expression arithmeticOperatorExp expression
+   | condition arithmeticOperatorExp condition
    // Below ^, so that `-a ^ 2` is `-(a ^ 2)`, as in mathematics
-   | unaryArithmeticOperator expression
-   | expression arithmeticOperatorMul expression
-   | expression arithmeticOperatorAdd expression
-   | expression subtrahend   // `a -4`, the subtraction `a - 4`
-   | expression relationalOperator expression
-   | expression betweenOperator betweenBound AND betweenBound
-   | unaryLogicalOperator expression
-   | expression AND expression
-   | expression OR expression
-   | <assoc=right> expression QUESTION expression COLON expression
+   | unaryArithmeticOperator condition
+   | condition arithmeticOperatorMul condition
+   | condition arithmeticOperatorAdd condition
+   | condition subtrahend   // `a -4`, the subtraction `a - 4`
+   | condition relationalOperator condition
+   | condition betweenOperator betweenBound AND betweenBound
+   | unaryLogicalOperator condition
+   | condition AND condition
+   | condition OR condition
    ;
 
 // An operand of an expression, with member access and indexing
@@ -104,8 +110,8 @@ factor:
 // Where a tuple can be given
 value:
      valueOperation
-   // The condition is a boolean, as a selector is, so it is an expression
-   | expression QUESTION value COLON value
+   // The condition is a boolean, as a selector is, so no tuple can be given in it
+   | condition QUESTION value COLON value
    ;
 
 // A value without a conditional, other than one in parentheses
