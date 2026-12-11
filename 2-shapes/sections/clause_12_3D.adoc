@@ -15,18 +15,18 @@ Transform3D *-- Quaternion
 Transform3D *-- Vector3D
 Transform3D *-- FloatVector3D
 
-Quaternion : x: double
-Quaternion : y: double
-Quaternion : z: double
-Quaternion : w: double
+Quaternion : x: number
+Quaternion : y: number
+Quaternion : z: number
+Quaternion : w: number
 
-Vector3D : x: double
-Vector3D : y: double
-Vector3D : z: double
+Vector3D : x: number
+Vector3D : y: number
+Vector3D : z: number
 
-FloatVector3D : x: float
-FloatVector3D : y: float
-FloatVector3D : z: float
+FloatVector3D : x: number
+FloatVector3D : y: number
+FloatVector3D : z: number
 
 Model --|> Graphic
 Model : model: Resource
@@ -66,28 +66,28 @@ NOTE: The 2D position, orientation and scaling properties defined in the _MultiG
 [width="90%",options="header"]
 |===
 | Name       | Definition       | Data type and value | Multiplicity
-| x          | x coordinate     | double              | 1
-| y          | y coordinate     | double              | 1
-| z          | z coordinate     | double              | 1
+| x          | x coordinate     | number              | 1
+| y          | y coordinate     | number              | 1
+| z          | z coordinate     | number              | 1
 |===
 
 .FloatVector3D class
 [width="90%",options="header"]
 |===
 | Name       | Definition         | Data type and value | Multiplicity
-| x          | x coordinate       | float               | 1
-| y          | y coordinate       | float               | 1
-| z          | z coordinate       | float               | 1
+| x          | x coordinate       | number              | 1
+| y          | y coordinate       | number              | 1
+| z          | z coordinate       | number              | 1
 |===
 
 .Quaternion class
 [width="90%",options="header"]
 |===
 | Name       | Definition         | Data type and value | Multiplicity
-| x          | x coordinate       | double              | 1
-| y          | y coordinate       | double              | 1
-| z          | z coordinate       | double              | 1
-| w          | w coordinate       | double              | 1
+| x          | x coordinate       | number              | 1
+| y          | y coordinate       | number              | 1
+| z          | z coordinate       | number              | 1
+| w          | w coordinate       | number              | 1
 |===
 
 ==== Symbolizer extension for "3D Extrusion"
@@ -96,8 +96,8 @@ NOTE: The 2D position, orientation and scaling properties defined in the _MultiG
 ....
 class Extrusion <<extended>>
 Extrusion : terrain-relative: boolean
-Extrusion : height: float
-Extrusion : base: float
+Extrusion : height: number
+Extrusion : base: number
 ....
 
 .Extrusion class
@@ -105,8 +105,8 @@ Extrusion : base: float
 |===
 | Name       | Definition         | Data type and value | Multiplicity
 | terrain-relative | terrain-relative | boolean         | 1
-| height     | height             | float               | 1
-| base       | base               | float               | 1
+| height     | height             | number              | 1
+| base       | base               | number              | 1
 |===
 
 === Requirements

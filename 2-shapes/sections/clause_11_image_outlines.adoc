@@ -10,8 +10,8 @@
 Image *-- ImageOutline
 Image : outline: ImageOutline
 
-ImageOutline : size: float
-ImageOutline : opacity: float
+ImageOutline : size: number
+ImageOutline : opacity: number
 ImageOutline : color: Color
 ImageOutline *-- Color
 ....
@@ -22,8 +22,8 @@ This requirements class adds support for Image outlines to improve readability o
 [width="90%",options="header"]
 |===
 | Name      | Definition               | Data type and value   | Multiplicity
-| size      | Size of the outline      | float                 | 0..1
-| opacity   | Opacity of the outline   | float                 | 0..1
+| size      | Size of the outline      | number                | 0..1
+| opacity   | Opacity of the outline   | number                | 0..1
 | color     | Color of the outline     | Color                 | 0..1
 |===
 

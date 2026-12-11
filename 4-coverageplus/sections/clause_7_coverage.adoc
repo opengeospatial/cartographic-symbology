@@ -47,10 +47,10 @@ This requirements class adds the capability to render a coverage as contours, as
 ....
 
 class ContourSettings
-ContourSettings : contourMinValue: double
-ContourSettings : contourMaxValue: double
-ContourSettings : contourGap: double
-ContourSettings : contourValue: double -- IdentifierExpression
+ContourSettings : contourMinValue: number
+ContourSettings : contourMaxValue: number
+ContourSettings : contourGap: number
+ContourSettings : contourValue: number -- IdentifierExpression
 
 class Symbolizer <<extended>>
 Symbolizer : coverageContours: ContourSettings
@@ -64,10 +64,10 @@ Symbolizer *-- Stroke
 [width="90%",options="header"]
 |===
 | Name             | Definition	                                       | Data type and value   | Multiplicity
-| contourMinValue  | Minimum value for which to start drawing contours  | double                | 1
-| contourMaxValue  | Maximum value for which to end drawing contours    | double                | 0..1
-| contourGap       | Gap in values for drawing contours                 | double                | 1
-| contourValue     | Value for which to draw contours                   | double                | 1
+| contourMinValue  | Minimum value for which to start drawing contours  | number                | 1
+| contourMaxValue  | Maximum value for which to end drawing contours    | number                | 0..1
+| contourGap       | Gap in values for drawing contours                 | number                | 1
+| contourValue     | Value for which to draw contours                   | number                | 1
 |===
 
 .Coverages as contours Symbolizer properties
@@ -138,9 +138,9 @@ class Symbolizer <<extended>>
 Symbolizer : hsvModifier: HSVModifier
 
 class HSVModifier
-HSVModifier : hue: double
-HSVModifier : saturation: double
-HSVModifier : value: double
+HSVModifier : hue: number
+HSVModifier : saturation: number
+HSVModifier : value: number
 ....
 
 .HSV modifier Symbolizer properties
@@ -154,9 +154,9 @@ HSVModifier : value: double
 [width="90%",options="header"]
 |===
 | Name               | Definition	                                  | Data type and value   | Multiplicity
-| hue                | Hue modifier to apply to the coverage. Values range from -360 to 360 (degrees).          | double                | 0..1
-| saturation         | Saturation modifier to apply to the coverage (multiplication factor)   | double                | 0..1
-| value          | Value modifier to apply to the coverage (multiplication factor)    | double                | 0..1
+| hue                | Hue modifier to apply to the coverage. Values range from -360 to 360 (degrees).          | number                | 0..1
+| saturation         | Saturation modifier to apply to the coverage (multiplication factor)   | number                | 0..1
+| value          | Value modifier to apply to the coverage (multiplication factor)    | number                | 0..1
 |===
 
 ==== Requirements

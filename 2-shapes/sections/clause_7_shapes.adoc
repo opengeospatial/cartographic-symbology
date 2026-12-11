@@ -23,18 +23,18 @@ Rectangle : bottomRight: UnitPoint
 Rectangle *-- UnitPoint
 
 RoundedRectangle --|> Rectangle
-RoundedRectangle : rx: float -- uom-qualified
-RoundedRectangle : ry: float -- uom-qualified
+RoundedRectangle : rx: UnitValue
+RoundedRectangle : ry: UnitValue
 
 Circle --|> ClosedShape
 Circle : center: UnitPoint
-Circle : radius: float -- uom-qualified
+Circle : radius: UnitValue
 Circle *-- UnitPoint
 
 Ellipse --|> ClosedShape
 Ellipse : center: UnitPoint
-Ellipse : radiusX: float -- uom-qualified
-Ellipse : radiusY: float -- uom-qualified
+Ellipse : radiusX: UnitValue
+Ellipse : radiusY: UnitValue
 Ellipse *-- UnitPoint
 ....
 
@@ -61,8 +61,8 @@ Ellipse *-- UnitPoint
 [width="90%",options="header"]
 |===
 | Name          | Definition                               | Data type and value   | Multiplicity
-| rx            | Horizontal radius of the rounded corners | float (uom-qualified) | 1
-| ry            | Vertical radius of the rounded corners   | float (uom-qualified) | 1
+| rx            | Horizontal radius of the rounded corners | UnitValue             | 1
+| ry            | Vertical radius of the rounded corners   | UnitValue             | 1
 |===
 
 ====== Circles
@@ -72,7 +72,7 @@ Ellipse *-- UnitPoint
 |===
 | Name     | Definition             | Data type and value  | Multiplicity
 | center   | Center of the circle   | UnitPoint            | 1
-| radius   | Radius of the circle   | float (uom-qualified)| 1
+| radius   | Radius of the circle   | UnitValue             | 1
 |===
 
 ====== Ellipses
@@ -82,8 +82,8 @@ Ellipse *-- UnitPoint
 |===
 | Name      | Definition            | Data type and value  | Multiplicity
 | center    | Center of the ellipse | UnitPoint            | 1
-| radiusX   | Horizontal radius     | float (uom-qualified)| 1
-| radiusY   | Vertical radius       | float (uom-qualified)| 1
+| radiusX   | Horizontal radius     | UnitValue             | 1
+| radiusY   | Vertical radius       | UnitValue             | 1
 |===
 
 ===== Arcs
@@ -94,14 +94,14 @@ Ellipse *-- UnitPoint
 ....
 Arc --|> Shape
 Arc : center: UnitPoint
-Arc : radius: float -- uom-qualified
+Arc : radius: UnitValue
 Arc : startAngle: Angle
 Arc : deltaAngle: Angle
 Arc *-- UnitPoint
 
 SectorArc --|> Arc
 SectorArc --|> ClosedShape
-SectorArc : innerRadius: float -- uom-qualified
+SectorArc : innerRadius: UnitValue
 
 ChordArc --|> Arc
 ChordArc --|> ClosedShape
@@ -112,7 +112,7 @@ ChordArc --|> ClosedShape
 |===
 | Name        | Definition          | Type                  | Multiplicity
 | center      | Center              | UnitPoint             | 1
-| radius      | Radius              | float (uom-qualified) | 1
+| radius      | Radius              | UnitValue             | 1
 | startAngle  | Start angle         | Angle                 | 1
 | deltaAngle  | Delta angle         | Angle                 | 1
 |===
@@ -121,7 +121,7 @@ ChordArc --|> ClosedShape
 [width="90%",options="header"]
 |===
 | Name        | Definition          | Type                  | Multiplicity
-| innerRadius | Inner radius        | float (uom-qualified) | 1
+| innerRadius | Inner radius        | UnitValue             | 1
 |===
 
 .ChordArc class
@@ -184,8 +184,8 @@ include::../requirements/rc-shape-graphics.adoc[]
 |===
 | Name     | Definition                   | Type                  | Multiplicity
 | color    | Color of the outline         | Color                 | 0..1
-| opacity  | Opacity of the outline       | float (0..1)          | 0..1
-| thickness| Thickness of the outline     | float (uom-qualified) | 0..1
+| opacity  | Opacity of the outline       | number (0..1)          | 0..1
+| thickness| Thickness of the outline     | UnitValue             | 0..1
 |===
 
 .Extended Shape class

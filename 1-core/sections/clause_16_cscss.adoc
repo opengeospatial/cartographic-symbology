@@ -306,7 +306,7 @@ The following are equivalent example definitions where a _TextAlignment_ is expe
 ==== Units of measure
 
 The following abbreviations are used, following a value, to qualify it with a unit of measure.
-These are mainly used for _UnitPoint_ coordinates, as well as with distance value such as those specified for Shape graphics e.g., the radius of a circle.
+They qualify a _UnitValue_: the coordinates of a _UnitPoint_, or a length such as the width of a stroke or the radius of a circle.
 
 An abbreviation is a unit only when it follows a number (`10 m`, `2 px`).
 Elsewhere it is an identifier like any other, so a property or a data layer can be named `m`, `mm` or `pt` without quotes.

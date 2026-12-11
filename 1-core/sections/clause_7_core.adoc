@@ -42,9 +42,6 @@ Symbolizer : zOrder: integer[0..1]
 StylingRule "1" *-- "0..1" Symbolizer : symbolizer
 Symbolizer --> Expression : parameter values
 
-/'Note: zOrder needs discussion on whether it should be relative or float
-and how to relate to encodings where the visual priority order
-comes from the order of the rules.'/
 @enduml
 ....
 
@@ -855,7 +852,7 @@ If a vendor System Identifier is used in the selector of a styling rule, the ent
 ==== Data Types
 
 Every value has a data type: literal values in the style, the values of System Identifiers, data properties and Symbolizer properties, and the values that expressions compute, including the arguments and return values of Functions.
-The basic data types are named after the types that the `/functions` resource of OGC API - Features - Part 3: Filtering uses for the arguments and return values of functions, so that a Function described in this Standard reads the same as its description in `/functions`:
+The basic data types are named after the types that the `/functions` resource of OGC API - Features - Part 3: Filtering (<<OGC19-079r2>>) uses for the arguments and return values of functions, so that a Function described in this Standard reads the same as its description in `/functions`:
 
 * `string`: a sequence of Unicode characters (text).
 * `integer`: a whole number, in the range of a signed 64-bit integer.

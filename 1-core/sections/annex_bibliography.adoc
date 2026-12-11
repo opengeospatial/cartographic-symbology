@@ -3,7 +3,7 @@
 [bibliography]
 == Bibliography
 
-This Standard is deeply inspired by the work from the following documents that preceded it:
+The following documents are cited informatively in this Standard, or inspired it:
 
 * [[[BocherE_ErtzO_Redesign,10.7717/peerj-cs.143,1]]], Bocher E, Ertz O. 2018. A redesign of OGC Symbology Encoding standard for sharing cartography. PeerJ Computer Science 4:e143, https://doi.org/10.7717/peerj-cs.143
 
@@ -14,6 +14,8 @@ This Standard is deeply inspired by the work from the following documents that p
 * [[[OGC18-029,OGC 18-029]]], OGC Testbed-14: Symbology Engineering Report
 
 * [[[OGC19-019,OGC 19-019]]], OGC Testbed-15: Portrayal Summary ER
+
+* [[[OGC19-079r2,OGC 19-079r2]]], _OGC API - Features - Part 3: Filtering_. Open Geospatial Consortium (2024). https://docs.ogc.org/is/19-079r2/19-079r2.html
 
 * [[[OGC17-094r1,OGC 17-094r1]]], OGC Portrayal Concept Development Study
 

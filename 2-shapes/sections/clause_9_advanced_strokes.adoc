@@ -50,8 +50,8 @@ include::../requirements/rc-joins.adoc[]
 ....
 class Stroke <<extended>>
 Stroke : pattern: Graphic [0..1]
-Stroke : patternGap: float [0..1]
-Stroke : patternInitialGap: float [0..1]
+Stroke : patternGap: number [0..1]
+Stroke : patternInitialGap: number [0..1]
 Stroke *-- Graphic
 ....
 
@@ -62,8 +62,8 @@ This requirements class adds support for Strokes with a pattern defined by a Gra
 |===
 | Name               | Definition                                 | Type         | Multiplicity
 | pattern            | Pattern graphic                            | Graphic      | 0..1
-| patternGap         | Gap between instances of pattern graphic   | float        | 0..1
-| patternInitialGap  | Initial gap before first pattern graphic   | float        | 0..1
+| patternGap         | Gap between instances of pattern graphic   | number       | 0..1
+| patternInitialGap  | Initial gap before first pattern graphic   | number       | 0..1
 |===
 
 ==== Requirements
