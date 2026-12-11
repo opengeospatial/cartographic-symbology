@@ -37,9 +37,11 @@ include::../examples/requirements/parameter-values-expressions.adoc[]
 [width="90%",options="header"]
 |===
 | Data type of the property | Value
-| `integer` or `number`, such as `stroke.width`, `opacity` or `zOrder` | 0
+| `singleChannel` | `null`, drawing nothing for that coverage cell (<<req-coverage-single-channel>>)
+| Any other `integer` or `number`, such as `stroke.width`, `opacity`, `zOrder` or `alphaChannel` | 0
 | `boolean`, such as `visibility` | `false`
-| Color | black
+| `colorChannels`, or all three of its `r`, `g` and `b` | `null`, drawing nothing for that coverage cell (<<req-coverage-color-channels>>)
+| Any other Color | black
 | The `text` of a Text | `<null>`, as for a NULL inside an array or an instance (<<table-values-as-text>>)
 | Any other `string` | the empty string
 | Enumeration | the default value of the property
@@ -65,5 +67,5 @@ include::../examples/requirements/parameter-values-null.adoc[]
 ====
 [%metadata]
 identifier:: /rec/parameter-values/report-null
-part:: A Renderer SHOULD report a Symbolizer property whose Expression evaluates to NULL, unless the property is set to `null` directly.
+part:: A Renderer SHOULD report a Symbolizer property whose Expression evaluates to NULL, unless the property is set to `null` directly or is the `singleChannel` or `colorChannels` of a coverage cell.
 ====

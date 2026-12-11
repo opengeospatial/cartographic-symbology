@@ -6249,19 +6249,6 @@
       "nestedRules": [
         {
           "selector": {
-            "op": "isNull",
-            "args": [
-              {
-                "property": "Elevation"
-              }
-            ]
-          },
-          "symbolizer": {
-            "visibility": false
-          }
-        },
-        {
-          "selector": {
             "op": ">",
             "args": [
               {
