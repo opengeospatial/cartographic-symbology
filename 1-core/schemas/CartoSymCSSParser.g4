@@ -41,14 +41,9 @@ selector:
 ///////////////////////////////
 // Expressions
 //
-// Where an expression is written decides whether it can be a tuple:
-// - value: the value of a property or a variable, a member of an instance (see expInstance), the coordinates of
-//   a WKT geometry, and the arrays, parentheses and operations in them. A tuple can be given here.
-// - expression: a selector, an argument of a function call, an index, a bound of `between`, the condition of a
-//   conditional (`?:`), also inside a value. No tuple can be given here.
-// A NEGATIVE_NUMERIC_LITERAL (a `-` that follows whitespace and comes directly before a number) after an operand
-// starts a new element of a tuple in a value, and is a subtraction in an expression, as in CQL2-Text:
-// `position: 10 -4` is the point (10, -4), while `[a -4 > 0]` is `[a - 4 > 0]` and `max(a -2, 4)` is `max(a - 2, 4)`.
+// Two sets of rules, by where an expression is written (clause 16, "Tuples and related implications"):
+// value where a tuple can be given, as in `position: 10 -4`, and expression where none can, as in `[a -4 > 0]`,
+// which is `[a - 4 > 0]`, as in CQL2-Text.
 
 idOrConstant:
      identifier
@@ -96,9 +91,7 @@ operand:
    | operand LSBR expression RSBR      // Indexing
    ;
 
-// A NEGATIVE_NUMERIC_LITERAL after an operand, where no tuple can be given, with what binds more tightly than
-// a subtraction: `a -4 * 2` is `a - (4 * 2)`. The number keeps its sign, so the subtraction is the sum of the
-// operand and the subtrahend; as for `-2 ^ 2`, clause 16 applies the sign of `-4 ^ 2` to the result.
+// `-4 * 2` in `a -4 * 2`, with what binds more tightly than a subtraction, so that it is `a - (4 * 2)`
 subtrahend:
      NEGATIVE_NUMERIC_LITERAL UNIT?
    | subtrahend (arithmeticOperatorExp | arithmeticOperatorMul) factor;
@@ -111,8 +104,7 @@ factor:
 // Where a tuple can be given
 value:
      valueOperation
-   // The condition is a boolean, so it is an expression, as a selector is: `x -4 > 0 ? 1 : 0` is
-   // `x - 4 > 0 ? 1 : 0`. The results are values: `a ? 10 -4 : 0 0` gives a tuple
+   // The condition is a boolean, as a selector is, so it is an expression
    | expression QUESTION value COLON value
    ;
 
@@ -176,10 +168,8 @@ expString: CHARACTER_LITERAL;
 
 ///////////////////////////////
 // Expressions: Instances
-// A member of an instance is a value, wherever the instance is written, except a member without a name
-// in parentheses, which is an expression, as an argument of a function call is: in `UnitPoint(x: 10 -4)`
-// the member is a tuple, in `f(1 -4)` a subtraction. The coordinates of a WKT geometry are values:
-// `POINT(10 -4)` is a point.
+// A member of an instance is a value, except a member without a name in `Name(...)`, which is read as an
+// argument of a function call. The coordinates of a WKT geometry are values: `POINT(10 -4)` is a point.
 
 expInstance:
    identifier?

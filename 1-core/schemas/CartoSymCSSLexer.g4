@@ -60,11 +60,9 @@ NUMERIC_LITERAL :
         '.' [0-9]+ )
     ([eE] ('+'|'-')? [0-9]+)?;
 
-// A '-' that follows whitespace and comes directly before a number. In a value, it is the sign of that number,
-// which starts a new element of a tuple: `position: 10 -4` is the point (10, -4). Elsewhere, after an operand, it
-// is a subtraction: `[a -4 > 0]` is `[a - 4 > 0]` (see value and expression in the parser). `10 - 4` and `10-4`
-// are subtractions everywhere. The whitespace is part of the token: as the longest match, it wins over WS only
-// where a number directly follows the '-'.
+// A '-' that follows whitespace and comes directly before a number: a new element of a tuple in a value
+// (`position: 10 -4`), a subtraction in an expression (`[a -4 > 0]`); see the parser. The whitespace is part of
+// the token: as the longest match, it wins over WS only where a number directly follows the '-'.
 NEGATIVE_NUMERIC_LITERAL : [ \t\r\n]+ '-' NUMERIC_LITERAL;
 
 // Character Literals
