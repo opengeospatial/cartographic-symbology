@@ -462,7 +462,7 @@
           { "$ref": "#/$defs/idOrFnExpression" },
           {
             "type": "string",
-            "enum": [ "top", "middle", "bottom" ]
+            "enum": [ "top", "middle", "baseline", "bottom" ]
           }
        ]
     },
