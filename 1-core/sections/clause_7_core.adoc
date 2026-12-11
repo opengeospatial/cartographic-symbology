@@ -61,7 +61,7 @@ Metadata is a container for descriptive information about a Style. It might incl
 | description  | Detailed description of the style         | string              | 0..1
 | authors      | Authors of the style                   | string              | 0..*
 | keywords     | List of keywords                  | string              | 0..*
-| geoDataClasses | Comma-separated URIs of GeoDataClasses allowing to identify data sources for which the style is suitable         | string              | 0..*
+| geoDataClasses | URIs of GeoDataClasses allowing to identify data sources for which the style is suitable         | string              | 0..*
 |===
 
 === Styles
@@ -302,7 +302,7 @@ LabelSymbolizer to render the road name along a line.
 identifier:: /req/core/symbolizer
 part:: An Encoding SHALL support defining a Symbolizer for a StylingRule, specifying any subset of the Symbolizer properties.
 part:: A Renderer SHALL support portraying data using the Symbolizer properties resulting from all selected StylingRules, using the default values for properties not set by any selected rule.
-part:: A Renderer SHALL support portraying, with the default values, the features and coverage cells that no StylingRule selects, so that a style hides data only by setting `visibility` to false (as the style of <<fig-example-11-rondane-overview>> does with `{ visibility: false; }` at its start).
+part:: A Renderer SHALL support portraying, with the default values, the features and coverage cells that no StylingRule selects, so that a style hides data only by setting `visibility` to false (as the style of <<fig-example-rondane-overview>> does with `{ visibility: false; }` at its start).
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -355,7 +355,7 @@ identifier:: /rec/core/opacity-together
 part:: A Renderer SHOULD apply the Symbolizer `opacity` to the fill, the stroke and the graphics of markers together, so that they do not show through each other where they overlap, either for each feature or for all features of a data layer with the same `zOrder` drawn at once.
 ====
 
-NOTE: Applying the opacity per feature lets overlapping features of the same data layer show through each other, but can be costly for many features; applying it to all features of a data layer and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `visualization.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
+NOTE: Applying the opacity per feature lets overlapping features of the same data layer show through each other, but can be costly for many features; applying it to all features of a data layer and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `viz.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
 
 [[req-core-z-order]]
 ==== Symbolizer `zOrder` property
@@ -473,13 +473,17 @@ SystemIdentifierExpression --|> IdentifierExpression
 SystemIdentifierExpression --> Visualization : viz
 SystemIdentifierExpression --> DataLayer : dataLayer
 SystemIdentifierExpression --> Capabilities : capabilities
+SystemIdentifierExpression --> VendorIdentifiers : vendor
 
 Visualization : sd: number
 Visualization : pass: integer
 Visualization *-- TimeInstant : dateTime
 Visualization *-- TimeInterval : timeInterval
-Visualization --o Date : date
-Visualization --o TimeOfDay : timeOfDay
+Visualization *-- Date : date
+Visualization *-- TimeOfDay : timeOfDay
+
+class VendorIdentifiers
+VendorIdentifiers : vendorName.identifier
 
 class DataLayer
 DataLayer : id: string
@@ -589,9 +593,9 @@ include::../examples/requirements/core-scale.adoc[]
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| dateTime | Current visualization date and time | DateTime
+| dateTime | Current visualization date and time | TimeInstant
 | date | Current visualization date | Date
-| timeOfDay | Current visualization time of day | Time
+| timeOfDay | Current visualization time of day | TimeOfDay
 | timeInterval | Current visualization time interval | TimeInterval
 |===
 
@@ -706,7 +710,7 @@ The order in which `zOrder`, visualization passes and feature passes apply is de
 |===
 | Name | Definition | Data type and value
 | id | Identifier of data layers | string
-| type | Data type of data layers | enumeration: vector, coverage, ...
+| type | Data type of data layers | enumeration: map, vector, coverage
 |===
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers
@@ -776,6 +780,7 @@ Capabilities   : labels: boolean
 Capabilities   : hillshading: boolean
 Capabilities   : fontoutlines: boolean
 Capabilities   : hatches: boolean
+Capabilities   : randomdots: boolean
 Capabilities   : stipples: boolean
 Capabilities   : dashes: boolean
 Capabilities   : casing: boolean
@@ -803,7 +808,8 @@ Capabilities   : vendor: VendorCapabilities
 | hillshading | Support for <<rc-hill-shading,Hill Shading>> | boolean (true if supported, false otherwise)
 | fontoutlines | Support for <<rc-font-outlines,Font Outlines>> | boolean (true if supported, false otherwise)
 | hatches | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
-| stipples | Support for <<rc-stipples, Stipple Fills>> | boolean (true if supported, false otherwise)
+| randomdots | Support for <<rc-random-dot-fills,Density Random Dot Fills>> | boolean (true if supported, false otherwise)
+| stipples | Support for <<rc-stipple-fills,Stipple Fills>> | boolean (true if supported, false otherwise)
 | dashes | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
 | casing | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
 | parametervalues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
@@ -907,7 +913,7 @@ The following types of literals are defined:
 * An integer literal represents a whole numeric value, of type `integer` (CSCSS example: `123`)
 * A real literal represents a real number (integer, fractional or irrational number), of type `number` (CSCSS example: `0.85`)
 * Text literals are Unicode character strings, of type `string` (CSCSS example: `'København'`)
-* A null literal represents an unset value (CSCSS example: `null`)
+* A null literal represents a missing or unknown value, as NULL in CQL2 (CSCSS example: `null`). A Symbolizer property set to `null` has that value: it is not left to the other StylingRules or to the default values (see <<req-parameter-values-null>>)
 * Enumeration value literals allow to refer by name to a set of pre-defined values associated with the context where they are used (CSCSS example: `vector`)
 * Boolean literals are a specialized type of enumeration literals which are either true or false, of type `boolean` (CSCSS example: `false`)
 * Array literals (see <<array-expressions,Array Expressions>>) (CSCSS example: `(1, 2, 3)`)
@@ -1105,9 +1111,6 @@ CSCSS examples:
 * `DateTime(year: 2022, month: april, day: 6)`
 * `Color(r: 20, g: 100, b: 80)`)
 
-// We should probably consider including operators for accessing instance members, and indexing array elements.
-// As new requirements classes ?
-
 An _instance literal_ is a special type of instance expression assigning only literal expressions to its member components.
 
 A Symbolizer may either set an object property with a complete new instance, or specifically override a particular member of that object property.
@@ -1149,6 +1152,61 @@ part:: A Renderer SHALL support resolving instance expressions to an object of t
 .Example style for `/req/core/instances`, in CartoSym-CSS
 ====
 include::../examples/requirements/core-instances.adoc[]
+====
+
+[[member-access-expressions]]
+==== Member Access and Indexing Expressions
+
+A _member access_ expression takes the value of a member of the object that an expression evaluates to, for example a member of an instance, by the name of that member.
+An _indexing_ expression takes the element of the array that an expression evaluates to, at a given position, the first element being at position 0.
+Both work on any expression, not only on a property: a member access can follow an indexing, and the other way round.
+
+CSCSS examples:
+
+* `drehwinkel.value`
+* `zweckbestimmung[0].allgemein`
+* `elements[n - 1]`
+
+In CartoSym-CSS, an unquoted `a.b` is a member access, as is `a[0].b` for the member of an element; a quoted `"a.b"` is a single property whose name contains a dot, as in CQL2.
+
+[[req-core-member-access]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/member-access
+part:: An Encoding SHALL support defining a member access expression on any expression, given the name of a member.
+part:: A Renderer SHALL support evaluating a member access expression to the value of the member of that name of the object that its first operand evaluates to.
+part:: A Renderer SHALL support evaluating a member access expression to NULL when its first operand is NULL, is not an object, or has no member of that name.
+====
+
+[[req-core-indexing]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/indexing
+part:: An Encoding SHALL support defining an indexing expression on any expression, given an index that is any expression.
+part:: A Renderer SHALL support evaluating an indexing expression to the element of the array that its first operand evaluates to, at the position that the index evaluates to, the first element being at position 0.
+part:: A Renderer SHALL support evaluating an indexing expression to NULL when its first operand is NULL or is not an array, or when the index is NULL, is not an integer, or is outside the array.
+====
+
+NOTE: Testing with `isNull` the value of a path such as `zweckbestimmung[0].allgemein` tells whether any of its steps is missing.
+
+In CartoSym-JSON, a member access is an operation with `"op": "."`, whose arguments are the expression and the name of the member as a string; an indexing is an operation with `"op": "[]"`, whose arguments are the expression and the index.
+The path `zweckbestimmung[0].allgemein` is written as follows.
+A `{ "property": "a.b" }` remains a single property whose name contains a dot, as in CQL2-JSON.
+
+.Member access and indexing in CartoSym-JSON
+====
+[source,json]
+----
+{
+   "op": ".",
+   "args": [
+      { "op": "[]", "args": [ { "property": "zweckbestimmung" }, 0 ] },
+      "allgemein"
+   ]
+}
+----
 ====
 
 [[cscss-default-values]]
@@ -1197,6 +1255,7 @@ The following default values are defined by this encoding.
 |===
 | Name           | Default value
 | elements       | Single default Dot
+| placement      | `{ at: [ points ] }`
 |===
 
 .Dot class default values
@@ -1249,7 +1308,9 @@ include::../examples/requirements/core-default-values.adoc[]
 
 <<fig-example-1-core>> in the CartoSym-CSS clause shows the default values applied to land cover polygons.
 
-NOTE: The default Marker applies to features of every geometry type, so that every feature is visible by default. A style that sets no marker therefore draws a Dot at each point, at each vertex of a line and at the centroid of each polygon. A typical base style unsets the marker for lines and polygons, unless it wants this default behavior, for example with `[dataLayer.featuresGeometryDimension > 0] { marker: null; }` in CSCSS. An empty list of elements (`marker: { elements: [] }`) also unsets it, while an empty `marker: { }` still yields the default Dot.
+NOTE: The default Marker is drawn at points only (`placement: { at: [ points ] }`), so that every feature is visible by default: lines and polygons have their default stroke and fill, and points the default Dot. A style that wants a marker at the vertices of lines or at the centroids of polygons lists them in the `at` of the marker's `placement` (<<req-vector-marker>>). An empty list of elements (`marker: { elements: [] }`) unsets the marker, while an empty `marker: { }` still yields the default Dot.
+
+NOTE: A property set to `null` by a selected StylingRule is set, so the default value does not apply to it: `fill: null`, `stroke: null` and `marker: null` draw no fill, no stroke and no marker (<<req-vector-fill>>, <<req-vector-stroke>>, <<req-vector-marker>>), and a later selected rule can set them again. A style converted from a format where a rule draws only the symbols it lists, such as QGIS, SLD/SE or MapLibre, can therefore start with a base rule that removes the default Fill, Stroke and Marker for every feature and every rendering pass: `{ fill: null; stroke: null; marker: null; }` in CSCSS.
 
 [[vendor-extensions]]
 === Vendor Extensions
@@ -1273,17 +1334,18 @@ NOTE: For this reason, the same property might be assigned different Parameter V
 
 Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
 
-////
-   Cartographic Symbology Painter's algorithm
+Together, they give the following order, where the elements of a feature (fill, casing, main stroke, center line and marker) are those of <<rc-vector, Basic Vector Features Styling>> and <<rc-casing, Casing and Centerline>>:
 
-      For each viz.pass:
-         For each distinct zOrder:
-            (if applicable, for each built-in Casing pass:)
-               For each data layer: (part of that zOrder -- layers may automatically be organized on separate zOrder by default)
-                  For each feature / cell: (of equal z order)
-                     For each feature.pass:
-                        Render feature symbolizer
-////
+* For each visualization pass, in increasing order (<<req-core-passes>>):
+** For each `zOrder`, in increasing order (<<req-core-z-order>>), taken from feature pass 0 (<<req-vector-feature-passes>>):
+*** For each data layer, its features and coverage cells with that `zOrder`:
+**** If a rule that tests `feature.pass` selects one of those features, feature by feature (<<req-vector-feature-passes>>):
+***** For each feature, each of its feature passes in increasing order: its fill, casing, main stroke, center line and marker.
+**** Otherwise, element by element:
+***** The fills of all those features, then their casings, main strokes, center lines and markers (<<req-vector-stroke>>, <<req-vector-marker>>, <<req-casing-casing>>, <<req-casing-center>>).
+* Labels, on top of all features and coverage cells (<<rc-labels>>).
+
+NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all data layers are drawn in a pass before the next pass begins. Data layers whose features are drawn feature by feature and data layers drawn element by element can share a `zOrder`, each being drawn in its own way.
 
 .Cartographic Symbology Visual Ordering Constructs
 [width="90%",options="header"]
@@ -1296,3 +1358,39 @@ Three constructs change the order in which features and coverage cells are drawn
 | pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
                                                                       different symbolization before rendering next data point.
 |===
+
+[[visualization-passes]]
+==== Visualization passes
+
+The visualization passes of a style are pass 0 and each pass whose number a selector of the style compares `viz.pass` to with the `=` operator, such as pass 1 for `[viz.pass = 1]`. The number can depend on the properties of a feature, as in `[viz.pass = 2 * level + 1]`, and can be negative. A selector that tests `viz.pass` in another way, such as `[viz.pass > 0]`, chooses among these passes, but adds none of its own.
+
+In each pass, the selectors are evaluated with `viz.pass` set to that pass, and the Symbolizer of a feature or coverage cell results from all the StylingRules that select it, starting from the same default values in every pass. Which passes draw a feature or coverage cell is a separate matter, and changes no property: pass 0 draws all of them, as specified by <<req-core-symbolizer>>, while a pass other than 0 draws only those selected by a rule that tests `viz.pass` in that pass.
+
+[[req-core-passes]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/passes
+part:: A Renderer SHALL support rendering visualization pass 0 and each visualization pass whose number a selector of the style compares `viz.pass` to with the `=` operator, in increasing order, drawing all data layers in a pass before the next pass begins.
+part:: A Renderer SHALL support resolving the Symbolizer of a feature or coverage cell in each visualization pass from all the StylingRules that select it with `viz.pass` set to that pass, using the same default values in every pass.
+part:: A Renderer SHALL support portraying every feature and coverage cell in visualization pass 0, as specified by <<req-core-symbolizer>>.
+part:: A Renderer SHALL support portraying a feature or coverage cell in a visualization pass other than 0 only if at least one StylingRule that selects it in that pass sets a Symbolizer property and has a `selector`, or a parent rule with a `selector`, that refers to `viz.pass`.
+====
+
+.CartoSym-CSS example: a rule that does not test `viz.pass` draws in pass 0 only
+[source]
+----
+// Drawn in pass 0 only: no rule that selects the zones tests viz.pass
+Zones { marker: null; fill: { color: lightGray; }; }
+
+// Drawn in passes 0 and 1, with zOrder 2 in both
+Roads
+{
+   zOrder: 2;
+   marker: null;
+   [viz.pass = 0] { stroke: { color: black; width: 5 px; }; }
+   [viz.pass = 1] { stroke: { color: white; width: 3 px; }; }
+}
+----
+
+NOTE: A rule that does not test `viz.pass`, such as the `Zones` rule or the `zOrder` of the `Roads` rule above, still sets properties in every pass, but does not by itself draw anything in a pass other than 0. Without that condition, the zones would be drawn a second time in pass 1, over the black strokes of pass 0. A nested rule is the same as a rule whose selector combines its own with those of its parent rules, so a nested rule tests `viz.pass` when one of its parents does. A rule such as `[viz.pass > 0] { ... }` draws in every pass after 0 that the style has, without adding a pass. Feature passes (<<req-vector-feature-passes>>) work the same way within each visualization pass, and are checked separately: a rule that tests only `viz.pass` draws in feature pass 0 only.

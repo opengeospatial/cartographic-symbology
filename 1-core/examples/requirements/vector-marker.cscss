@@ -1,5 +1,5 @@
-// /req/vector/marker: the same marker at a point (the cabin), the vertices of a line (the path) and the centroid of a polygon (the lake)
-[dataLayer.type = vector] { marker: { elements: [ Dot { size: 7 px, color: white }, Dot { size: 4.5 px, color: #b8322a } ] }; }
+// /req/vector/marker: the same marker at a point (the cabin), the vertices of a line (the path), and the vertices and centroid of a polygon (the lake)
+[dataLayer.type = vector] { marker: { elements: [ Dot { size: 7 px, color: white }, Dot { size: 4.5 px, color: #b8322a } ], placement: { at: [ points, vertices, centroids ] } }; }
 Landcover
 {
    visibility: false;

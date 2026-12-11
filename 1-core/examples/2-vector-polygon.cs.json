@@ -43,9 +43,8 @@
         ]
       },
       "symbolizer": {
-        "$comment": "Do not show Landcover layer by default\nNo default Dot at each polygon's centroid",
-        "visibility": false,
-        "marker": null
+        "$comment": "Do not show Landcover layer by default",
+        "visibility": false
       },
       "nestedRules": [
         {
@@ -254,7 +253,12 @@
                         ]
                       }
                     }
-                  ]
+                  ],
+                  "placement": {
+                    "at": [
+                      "centroids"
+                    ]
+                  }
                 }
               },
               "nestedRules": [

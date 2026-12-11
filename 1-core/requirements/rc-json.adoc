@@ -54,9 +54,9 @@ part:: A Renderer SHALL support preserving the values of the properties not spec
 ====
 [%metadata]
 identifier:: /req/json/array-element-update
-part:: A Consumer SHALL support parsing updates to elements of an array property, represented by an array of updates: objects each with an `index` property set to the zero-based index of an element of the array property, and a `value` property set to the new value of that element.
+part:: A Consumer SHALL support parsing updates to elements of an array property, represented by an array of updates: objects each with an `index` property set to the zero-based index of an element of the array property, or to the number of elements of that array to add an element at its end, and a `value` property set to the new value of that element.
 part:: A Producer SHALL NOT mix updates and new elements in the same array: either every element of the array is an update, or none is.
-part:: A Renderer SHALL support updating only the array elements identified by `index`, preserving the other elements of the array, and applying the updates in the order of the array, so that when two updates have the same `index`, the later one applies.
+part:: A Renderer SHALL support updating only the array elements identified by `index`, preserving the other elements of the array, and applying the updates in the order of the array, so that when two updates have the same `index`, the later one applies. An update whose `index` is the number of elements the array has when that update applies adds its `value` as a new element at the end of the array.
 ====
 
 [[rec-json-array-element-update-same-index]]
@@ -104,3 +104,16 @@ part:: A Renderer SHALL support including style sheets encoded as CartoSym-JSON.
 ====
 
 NOTE: A style that includes a style sheet in another encoding is not guaranteed to work with all implementations.
+
+[[req-json-null]]
+==== Members set to `null`
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/json/null
+part:: A Consumer SHALL support parsing a member whose value is `null` as a property set to `null`, which is not the same as an absent member.
+part:: A Producer SHALL encode a property set to `null` as a member whose value is `null`, not by leaving the member out.
+====
+
+NOTE: A member whose value is `null` sets the property: `"fill": null`, `"stroke": null`, `"marker": null` and `"label": null` mean that there is no fill, stroke, marker or label. An absent member leaves the value to the other selected styling rules and to the default values. Data models generated from a JSON Schema often turn both into the same empty value when a style is read, and leave both out when it is written again; such tools need a separate value for `null` to keep the difference.

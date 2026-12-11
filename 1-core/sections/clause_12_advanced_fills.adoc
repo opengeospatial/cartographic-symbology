@@ -29,62 +29,36 @@ Hatch : distance: number
 
 include::../requirements/rc-hatches.adoc[]
 
-[[rc-dot-patterns]]
-=== Requirements Class "Dot pattern fills"
+[[rc-random-dot-fills]]
+=== Requirements Class "Density random dot fills"
 ==== Overview
 
-[#img-uml-dotpatterns]
-.Dotpattern Fills UML Diagram
+This requirements class adds support for random dot fills: dots of one pixel placed at random over the area to be filled, covering a given fraction of it (the `density`).
+
+[#img-uml-random-dot-fills]
+.Density Random Dot Fills UML Diagram
 [plantuml, target=diagram-classes, format=png]
 ....
 @startuml
 class Fill <<extended>>
-Fill : dotpattern: Dotpattern
-Fill *-- Dotpattern
+Fill : randomDots: RandomDots
+Fill *-- RandomDots
 
-Dotpattern : distance: Distance
-Dotpattern *-- Distance
-
-Distance : horizontal: number
-Distance : vertical: number
+RandomDots : density: number
 @enduml
 ....
 
-This requirements class extends Fill capabilities by adding support for dot fills with a point-based pattern.
-
-.Fill class extended for dot patterns
-[width="90%",options="header"]
-|===
-| Name           | Definition       | Type         | Multiplicity
-| dotpattern   | Point-based pattern fill    | Dotpattern | 0..1
-|===
-
-.Dotpattern class
-[width="90%",options="header"]
-|===
-| Name       | Definition      | Data type and value   | Multiplicity
-| distance      | Distance between rendered points in the fill           | Distance                 | 0..1
-|===
-
-.Distance class
-[width="90%",options="header"]
-|===
-| Name       | Definition      | Data type and value   | Multiplicity
-| horizontal    | Horizontal distance between rendered points in the fill.           | number                | 0..1
-| vertical      | vertical distance between rendered points in the fill.           | number                | 0..1
-|===
-
 ==== Requirements
 
-include::../requirements/rc-dotpatterns.adoc[]
+include::../requirements/rc-random-dot-fills.adoc[]
 
-[[rc-stipples]]
+[[rc-stipple-fills]]
 === Requirements Class "Stipple fills"
 ==== Overview
 
-This requirements class adds support for stipple fills. A stipple fill is a pattern of dots defined by a ratio property.
+This requirements class adds support for stipple fills: a bitmask of 32 × 32 pixels, repeated over the area to be filled, in which each bit that is set paints one pixel in the color of the Fill. The bitmask is given as 32 integers, one per row, or by one of six names, from `faint` to `veryHeavy`.
 
-[#img-uml-stipples]
+[#img-uml-stipple-fills]
 .Stipple Fills UML Diagram
 [plantuml, target=diagram-classes, format=png]
 ....
@@ -93,10 +67,21 @@ class Fill <<extended>>
 Fill : stipple: Stipple
 Fill *-- Stipple
 
-Stipple : ratio
+class Stipple <<Union>>
+Stipple : bitmask: integer [32]
+Stipple : name: StippleName
+Stipple -- StippleName
+
+enum StippleName
+StippleName : faint
+StippleName : light
+StippleName : medium
+StippleName : dense
+StippleName : heavy
+StippleName : veryHeavy
 @enduml
 ....
 
 ==== Requirements
 
-include::../requirements/rc-stipples.adoc[]
+include::../requirements/rc-stipple-fills.adoc[]

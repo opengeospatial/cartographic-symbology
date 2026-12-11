@@ -21,6 +21,7 @@ subject:: Style encodings and Renderers
 identifier:: /req/vector/fill
 part:: An Encoding SHALL support defining a `fill` Symbolizer property as an object including a `color` and an `opacity`.
 part:: A Renderer SHALL support filling vector geometry based on a `fill` property specifying a `color` and an `opacity`.
+part:: A Renderer SHALL support drawing no fill for a `fill` property set to `null`.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -41,15 +42,29 @@ image::figures/fill_opacity.png[]
 identifier:: /req/vector/stroke
 part:: An Encoding SHALL support defining a `stroke` Symbolizer property as an object including a `color` and a units of measure-qualified ("uom-qualified") `width`.
 part:: A Renderer SHALL support drawing the stroke of vector geometry based on a `stroke` property specifying a `color` and a uom-qualified `width`.
-part:: A Renderer SHALL support drawing strokes with round caps at the ends of open lines and round joins at their vertices.
+part:: A Renderer SHALL support drawing strokes with round joins at their vertices.
 part:: A Renderer SHALL support drawing nothing for a stroke whose `width` is 0 or less.
-part:: A Renderer SHALL support drawing, within a single visualization pass, the strokes of all features with the same `zOrder` on top of the fills of all those features.
+part:: A Renderer SHALL support drawing, within a single visualization pass, the strokes of all features of a data layer with the same `zOrder` on top of the fills of all those features, unless those features are drawn feature by feature (<<req-vector-feature-passes>>).
+part:: A Renderer SHALL support drawing no stroke, and neither a casing nor a center line (<<rc-casing>>), for a `stroke` property set to `null`.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
 .Example style for `/req/vector/stroke`, in CartoSym-CSS
 ====
 include::../examples/requirements/vector-stroke.adoc[]
+====
+
+[[req-vector-stroke-cap]]
+===== Stroke `cap` property
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/vector/stroke-cap
+part:: An Encoding SHALL support defining a `cap` property of a StrokeStyling object as one of `butt`, `round` or `square`.
+part:: A Renderer SHALL support drawing the ends of open lines with the cap given by the `cap` property of the stroke (as `stroke-linecap` in SVG and SE 1.1): with `butt`, the stroke ends at the end of the line; with `round`, a half circle whose diameter is the width of the stroke is added at the end; with `square`, the stroke is extended beyond the end by half its width.
+part:: A Renderer SHALL support drawing round caps for a stroke without a `cap` property.
+part:: A Renderer SHALL support drawing the casing and the center line of a stroke (<<rc-casing>>) with the cap of the main stroke when their own StrokeStyling has no `cap` property.
 ====
 
 [[req-vector-units]]
@@ -77,8 +92,12 @@ include::../examples/requirements/vector-units.adoc[]
 [%metadata]
 identifier:: /req/vector/marker
 part:: An Encoding SHALL support defining a `marker` Symbolizer property as an array of graphical elements (Graphics).
-part:: A Renderer SHALL support drawing the graphical elements of a marker at the points of vector geometry (for points and line strings) and at the centroid of polygons.
-part:: A Renderer SHALL support drawing, within a single visualization pass, the markers of all features with the same `zOrder` on top of the fills and strokes of all those features, including their casings and center lines. The fill and stroke of a Graphic itself, such as the stroke of a Dot, are part of the marker.
+part:: An Encoding SHALL support defining a `placement` of a marker, whose `at` member lists one or more of `points`, `vertices`, `interior`, `first`, `last` and `centroids`.
+part:: A Renderer SHALL support drawing the graphical elements of a marker at the places listed in the `at` of its `placement`: `points` at each point of point geometry, `vertices` at each vertex of line geometry and of the rings of polygon geometry, `interior` at each vertex of line geometry other than its first and last, `first` and `last` at the first and the last vertex of line geometry, and `centroids` at the centroid of polygon geometry.
+part:: A Renderer SHALL support treating each point, line and polygon of a multi-geometry as one geometry for these places, and drawing a marker only once at a place listed more than once.
+part:: A Renderer SHALL support drawing, within a single visualization pass, the markers of all features of a data layer with the same `zOrder` on top of the fills and strokes of all those features, including their casings and center lines, unless those features are drawn feature by feature (<<req-vector-feature-passes>>). The fill and stroke of a Graphic itself, such as the stroke of a Dot, are part of the marker.
+part:: A Renderer SHALL support drawing no marker for a `marker` property set to `null`.
+part:: A Renderer SHALL support ignoring an update of a member of a marker element that the marker does not have, so that, for example, `marker.elements[0].size: 4 px` after `marker: null` leaves the marker `null`, and no marker is drawn.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -87,7 +106,7 @@ part:: A Renderer SHALL support drawing, within a single visualization pass, the
 include::../examples/requirements/vector-marker.adoc[]
 ====
 
-NOTE: Within a single visualization pass, the features with the same `zOrder` are therefore drawn in this order: the fills of all features, then their casings (<<rc-casing>>), main strokes, center lines and markers. Labels are drawn after all of them (<<rc-labels>>).
+NOTE: Within a single visualization pass, the features of a data layer with the same `zOrder` are therefore drawn in this order: the fills of all features, then their casings (<<rc-casing>>), main strokes, center lines and markers. Features drawn feature by feature (<<req-vector-feature-passes>>) keep this order within each feature pass of each feature. Labels are drawn after all of them (<<rc-labels>>). The whole order is outlined in <<rendering-order>>.
 
 [[req-vector-graphics]]
 ===== Graphics
@@ -228,6 +247,35 @@ part:: A Renderer SHALL support lengths in `em`, one em being the `size` of the 
 ====
 
 NOTE: Each level can set some properties of the font and leave the others to the next one: a Symbolizer can set the `face` of all the Text Graphics of its `marker` and `label`, and a MultiGraphic only change their `size`. This holds however the font is written: on a Text, `font: { size: 8 pt }` and `font.size: 8 pt` both inherit `face`, `bold` and `italic` from the next level. The two forms differ only in the cascade, as for any object property: `font: { size: 8 pt }` replaces a `font` that an earlier rule set on the same Text, while `font.size: 8 pt` changes only its `size`.
+
+[[req-vector-feature-passes]]
+===== Feature passes
+
+The feature passes of a style are pass 0 and each pass whose number a selector of the style compares `feature.pass` to with the `=` operator, as for visualization passes (<<visualization-passes>>). Negative feature passes are drawn before pass 0, as in `[feature.pass = -1]`.
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/vector/feature-passes
+part:: A Renderer SHALL support rendering, within each visualization pass, feature pass 0 and each feature pass whose number a selector of the style compares `feature.pass` to with the `=` operator, in increasing order for each feature, as described in <<rendering-order>>.
+part:: A Renderer SHALL support resolving the Symbolizer of a feature in each feature pass from all the StylingRules that select it with `feature.pass` set to that pass, using the same default values in every feature pass.
+part:: A Renderer SHALL support portraying a feature in a feature pass other than 0 only if at least one StylingRule that selects it in that pass sets a Symbolizer property and has a `selector`, or a parent rule with a `selector`, that refers to `feature.pass`.
+part:: A Renderer SHALL support portraying a feature, in every feature pass, at the `zOrder` resolved for it in feature pass 0 of the same visualization pass, ignoring the `zOrder` resolved for it in other feature passes.
+part:: A Renderer SHALL support drawing the features of a data layer that have the same `zOrder` in a visualization pass feature by feature, if a StylingRule that sets a Symbolizer property and has a `selector`, or a parent rule with a `selector`, that refers to `feature.pass` selects at least one of those features: all the feature passes of a feature, in increasing order, before the next feature, and in each feature pass, the fill, casing, main stroke, center line and marker of that feature, in that order.
+====
+
+NOTE: The condition on feature passes applies in addition to the condition on visualization passes of <<req-core-passes>>, and each is checked on its own. A rule such as `[viz.pass = 1] { stroke: { color: white; width: 3 px; } }` that does not test `feature.pass` draws in feature pass 0 only, so the stroke is not drawn again in each feature pass of the style. A rule such as `[feature.pass = 1] { ... }` that does not test `viz.pass` draws in visualization pass 0 only.
+
+NOTE: Whether features are drawn feature by feature is therefore decided for each `zOrder` of each data layer, not for each feature. In a `zOrder` of a data layer drawn feature by feature, a feature that no rule testing `feature.pass` selects is drawn whole as well, in feature pass 0 only, as if its rules had `[feature.pass = 0]` in their selectors. Another `zOrder` of the same data layer whose features no such rule selects is drawn element by element, as described for the `stroke` (<<req-vector-stroke>>) and `marker` (<<req-vector-marker>>) properties, so that the casings of its crossing and joining lines still merge (<<rc-casing>>). A feature drawn whole lies on top of the features of its group drawn before it, its casing included.
+
+[[rec-vector-feature-passes]]
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/vector/feature-passes
+part:: A style SHOULD NOT set the `zOrder` property in a StylingRule that has a `selector`, or a parent rule with a `selector`, that refers to `feature.pass`, since only the `zOrder` of feature pass 0 applies; a `zOrder` set in a rule that does not test `feature.pass` applies to all feature passes of a feature alike.
+part:: In a `zOrder` of a data layer drawn feature by feature, a style SHOULD write `[feature.pass = 0]` in the selector of each rule that sets a `fill`, `stroke` or `marker` without otherwise testing `feature.pass`, to show that the rule draws in feature pass 0 only.
+====
 
 ////
 Below are the old requirements from SymCore 1.0 for the Core conformance class.

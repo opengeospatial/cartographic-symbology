@@ -1,0 +1,15 @@
+// Rendered by cartosym-draft-check (tools/natural_earth.py); edit the .cscss instead.
+[[fig-example-natural-earth]]
+.The world from the Natural Earth layers and the relief, in the Wagner VI projection
+image::figures/examples/gallery/natural-earth.jpg[]
+
+[[fig-example-natural-earth-europe]]
+.Europe with the same style, in the Lambert azimuthal equal-area projection (EPSG:3035)
+image::figures/examples/gallery/natural-earth-europe.jpg[]
+
+Rendered by the draft renderer of cartosym-draft-check. Made with Natural Earth (version 5.1.1, public domain), https://www.naturalearthdata.com/; digital elevation model from Viewfinder Panoramas (SRTM/USGS, Jonathan de Ferranti), https://viewfinderpanoramas.org/.
+
+[source,cscss]
+----
+include::natural-earth.cscss[]
+----

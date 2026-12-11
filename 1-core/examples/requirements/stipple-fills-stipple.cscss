@@ -1,0 +1,20 @@
+// /req/stipple-fills/stipple: a stipple fill on the forest, one pixel set every 4 pixels across and down
+Landcover
+{
+   marker: null;
+   visibility: false;
+   [class = 'forest']
+   {
+      visibility: true;
+      fill: { color: #5e8f52; stipple: [
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000,
+         #88888888, #00000000, #00000000, #00000000 ] };
+      stroke: { color: #5e8f52; width: 0.5 px };
+   }
+}

@@ -1,0 +1,41 @@
+.title 'Roads and railways in visualization passes'
+.description 'Roads and railways at Oslo S and Kværner, Oslo, drawn in four visualization passes per z_order level: '
+             'the outer lines, the white of the railway bridges, the railway, then the inner lines. '
+             'z_order is 0 in a tunnel, 1 on the ground and 2 on a bridge.'
+
+// Nothing is drawn unless a pass selects it; roads in tunnels are faded
+Transport
+{
+   visibility: false;
+   marker: null;
+   opacity: tunnel = true ? 0.4 : 1;
+
+   // Within a pass, larger roads are drawn over smaller ones (zOrder)
+   [viz.pass = 4 * z_order + 0]
+   {
+      [class = 'railway'][bridge = true]  { visibility: true; stroke: { color: #3d4450; width: 8 px; cap: butt }; }
+      [class in ('municipal','private')]  { visibility: true; zOrder: 1; stroke: { color: #b3a998; width: 4.5 px; cap: butt }; }
+      [class = 'county']                  { visibility: true; zOrder: 2; stroke: { color: #c49a3c; width: 6 px; cap: butt }; }
+      [class = 'national']                { visibility: true; zOrder: 3; stroke: { color: #b8742a; width: 8 px; cap: butt }; }
+      [class = 'european']                { visibility: true; zOrder: 4; stroke: { color: #a8452a; width: 9 px; cap: butt }; }
+   }
+
+   [viz.pass = 4 * z_order + 1]
+   {
+      [class = 'railway'][bridge = true]  { visibility: true; stroke: { color: #ffffff; width: 6 px; cap: butt }; }
+   }
+
+   [viz.pass = 4 * z_order + 2]
+   {
+      [class = 'railway']                 { visibility: true; stroke: { color: #3d4450; width: 3 px; cap: butt }; }
+   }
+
+   [viz.pass = 4 * z_order + 3]
+   {
+      [class = 'railway']                 { visibility: true; stroke: { color: #ffffff; width: 1.5 px; dashPattern: [ 5 px, 5 px ]; cap: butt }; }
+      [class in ('municipal','private')]  { visibility: true; zOrder: 1; stroke: { color: #ffffff; width: 3 px }; }
+      [class = 'county']                  { visibility: true; zOrder: 2; stroke: { color: #fde7a0; width: 4.5 px }; }
+      [class = 'national']                { visibility: true; zOrder: 3; stroke: { color: #f9bf63; width: 6.5 px }; }
+      [class = 'european']                { visibility: true; zOrder: 4; stroke: { color: #f08a5d; width: 7.5 px }; }
+   }
+}

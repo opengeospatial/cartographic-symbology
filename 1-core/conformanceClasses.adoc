@@ -1,6 +1,6 @@
 == Conformance Classes
 
-Initial take at organizing https://github.com/opengeospatial/styles-and-symbology/tree/main/core/UML/mermaid[new Styling UML Model] as conformance classes
+Initial take at organizing the new Styling UML Model as conformance classes
 
 === Conformance Classes for basic rendering
 
@@ -22,7 +22,7 @@ Initial take at organizing https://github.com/opengeospatial/styles-and-symbolog
 ==== Basic Vector Features Styling
 
 * Solid fills
-* Solid stroke
+* Solid stroke, with its cap
 * Markers (only translation transform)
 * Dot, Image & Text Graphic (only usable in Markers, only translation)
 * Fonts, Alignment, Colors
@@ -55,13 +55,14 @@ Initial take at organizing https://github.com/opengeospatial/styles-and-symbolog
 
 * Dash pattern Strokes
 * Hatch fills
+* Density random dot fills
 * Stipple fills
 
 Gradient fills are defined in Part 2 (see #86).
 
-==== Joins and Caps
+==== Joins
 
-* Custom Joins and Caps on Strokes
+* Custom Joins on Strokes
 
 ==== Casing and Centerline
 

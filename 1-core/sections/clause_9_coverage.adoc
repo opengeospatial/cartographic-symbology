@@ -55,8 +55,8 @@ An encoding must support an escaping mechanism in cases where the name of a feat
 | colorChannels     | Value of the Red, Green and Blue color channels | Color                 | 0..1
 | alphaChannel      | Value of the alpha (opacity) channel            | number                | 0..1
 | singleChannel     | Value of a single (gray-scale) output channel   | number                | 0..1
-| colorMap          | Color map to be applied based on singleCannel   | ValueColor            | 0..*
-| opacityMap        | Opacity map to be applied based on singleCannel | ValueOpacity          | 0..*
+| colorMap          | Color map to be applied based on singleChannel   | ValueColor            | 0..*
+| opacityMap        | Opacity map to be applied based on singleChannel | ValueOpacity          | 0..*
 |===
 
 This requirements class requires support for identifier parameter value expression for the red (`r`), green (`g`) and blue (`b`) components of
@@ -107,7 +107,7 @@ include::../requirements/rc-coverage.adoc[]
 
 ==== Examples
 
-<<fig-example-5-coverage-dem>>, <<fig-example-6-coverage-sentinel2>> and <<fig-example-7-coverage-ndvi>> in the CartoSym-CSS clause show `singleChannel`, `colorMap`, `colorChannels` and `alphaChannel`.
+<<fig-example-5-coverage-dem>>, <<fig-example-6-coverage-sentinel2>> and <<fig-example-7-coverage-ndvi>> in the CartoSym-CSS clause show `singleChannel`, `colorMap`, `colorChannels` and `alphaChannel`. <<fig-example-14-coverage-rem>> shows a `colorMap` with unevenly spaced entries, and values outside the range of the map taking the color of its first or last entry.
 
 [[rc-hill-shading]]
 === Requirements Class "Hill Shading"
@@ -120,7 +120,7 @@ include::../requirements/rc-coverage.adoc[]
 @startuml
 AzimuthElevation : azimuth: Angle
 AzimuthElevation : elevation: Angle
-AzimuthElevation --* Angle
+AzimuthElevation *-- Angle
 
 HillShading : factor: number
 HillShading : sun: AzimuthElevation

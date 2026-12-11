@@ -1,0 +1,52 @@
+
+[[rc-table-random-dot-fills]]
+
+[requirements_class]
+.Density random dot fills
+====
+[%metadata]
+identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/random-dot-fills
+inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
+subject:: Style encodings and Renderers
+====
+
+.Fill class extended for random dot fills
+[width="90%",options="header"]
+|===
+| Name        | Definition                              | Type        | Multiplicity
+| randomDots  | Fill of dots placed at random           | RandomDots  | 0..1
+|===
+
+.RandomDots class
+[width="90%",options="header"]
+|===
+| Name     | Definition                                 | Type                     | Multiplicity
+| density  | Fraction of the area covered by the dots   | number (between 0 and 1) | 0..1
+|===
+
+[[req-random-dot-fills-density]]
+===== RandomDots `density` property
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/random-dot-fills/density
+part:: An Encoding SHALL support defining a `randomDots` property within the `Fill` class, defined as a `RandomDots` class with a `density` number between 0 and 1.
+part:: A Renderer SHALL support filling vector geometry with dots of one pixel placed at random, based on a `randomDots` property, in the `color` and `opacity` of the Fill, covering the `density` fraction of the area, without painting the area between the dots.
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/random-dot-fills/density`, in CartoSym-CSS
+====
+include::../examples/requirements/random-dot-fills-density.adoc[]
+====
+
+[[rec-random-dot-fills-same-dots]]
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/random-dot-fills/same-dots
+part:: A Renderer SHOULD draw the same dots each time the same map is drawn, with the dots of neighbouring tiles meeting at the tile edges as if the map had been drawn in one piece.
+====
+
+NOTE: One way to meet `/rec/random-dot-fills/same-dots` is to repeat one tile of dots placed at random with a fixed seed, for example of 256 × 256 pixels, aligned with the tiles of the current zoom level. The randomized fills of GeoServer work this way (<<rc-random-dot-fills-sld>>).

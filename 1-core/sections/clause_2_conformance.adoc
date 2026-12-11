@@ -56,13 +56,13 @@ The Font Outlines Requirements Class specifies requirements for displaying fonts
 
 The Hatch Fills Requirements Class specifies requirements for defining fils using hatches
 
-*<<rc-stipples,Requirements Class "Stipple Fills">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/stipples)
+*<<rc-random-dot-fills,Requirements Class "Density Random Dot Fills">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/random-dot-fills)
 
-The Stipple Fills Requirements Class specifies requirements for defining fils using stipples
+The Density Random Dot Fills Requirements Class specifies requirements for defining fills using dots placed at random, covering a given fraction of the area.
 
-*<<rc-dot-patterns,Requirements Class "Dot Pattern Fills">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/dot-patterns)
+*<<rc-stipple-fills,Requirements Class "Stipple Fills">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/stipple-fills)
 
-The Dot Pattern Fills Requirements Class specifies requirements for defining fills using a regular pattern of points.
+The Stipple Fills Requirements Class specifies requirements for defining fills using a repeated bitmask of 32 × 32 pixels.
 
 *<<rc-dashes,Requirements Class "Dashed Stroke">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/dashes)
 
@@ -154,8 +154,8 @@ is declared by appending `-partial-concept` to the conformance URI.
 |<<rc-dashes,Dashed Strokes>>                                     |http://www.opengis.net/spec/cartosym-1/2.0/conf/dashes
 |<<rc-casing,Casing and Centerline>>                              |http://www.opengis.net/spec/cartosym-1/2.0/conf/casing
 |<<rc-hatches,Hatch Fills>>                                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/hatches
-|<<rc-stipples, Stipple Fills>>                                   |http://www.opengis.net/spec/cartosym-1/2.0/conf/stipples
-|<<rc-dot-patterns,Dot Pattern Fills>>                             |http://www.opengis.net/spec/cartosym-1/2.0/conf/dot-patterns
+|<<rc-random-dot-fills,Density Random Dot Fills>>                  |http://www.opengis.net/spec/cartosym-1/2.0/conf/random-dot-fills
+|<<rc-stipple-fills,Stipple Fills>>                                |http://www.opengis.net/spec/cartosym-1/2.0/conf/stipple-fills
 |<<rc-parameter-values,Parameter Values>>                          |http://www.opengis.net/spec/cartosym-1/2.0/conf/parameter-values
 |<<rc-right-hand,Any right-hand operands>>                         |http://www.opengis.net/spec/cartosym-1/2.0/conf/right-hand
 |<<rc-conditional,Conditional Expressions>>                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/conditional

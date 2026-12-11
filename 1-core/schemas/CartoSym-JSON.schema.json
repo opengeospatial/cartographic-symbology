@@ -89,47 +89,11 @@
                   "opacity": { "$ref": "#/$defs/zeroToOne" },
                   "pattern": { "$ref": "#/$defs/graphic" },
                   "hatch": { "$ref": "#/$defs/hatch" },
-                  "dotpattern": { "$ref": "#/$defs/dotpattern" },
+                  "randomDots": { "$ref": "#/$defs/randomDots" },
                   "stipple": { "$ref": "#/$defs/stipple" }
                }
             }
           ]
-       }
-    },
-    "dotpattern":
-    {
-       "if": { "$ref": "#/$defs/isExpressionObject" },
-       "then": { "$ref": "#/$defs/idOrFnExpression" },
-       "else": {
-          "type": "object",
-          "properties":
-          {
-             "distance": {
-                "oneOf": [
-                   { "$ref": "#/$defs/idOrFnExpression" },
-                   {
-                      "type": "array",
-                      "minItems": 2,
-                      "maxItems": 2,
-                      "items": false,
-                      "prefixItems": [
-                         { "$ref": "#/$defs/unitValue" },
-                         { "$ref": "#/$defs/unitValue" }
-                      ]
-                   },
-                   {
-                      "type": "object",
-                      "properties":
-                      {
-                         "horizontal": { "$ref": "#/$defs/unitValue" },
-                         "vertical": { "$ref": "#/$defs/unitValue" },
-                         "alter": { "type": "boolean" }
-                      },
-                      "additionalProperties": false
-                   }
-                ]
-             }
-          }
        }
     },
     "hatch":
@@ -145,15 +109,31 @@
         }
       }
     },
-    "stipple":
+    "randomDots":
     {
       "if": { "$ref": "#/$defs/isExpressionObject" },
       "then": { "$ref": "#/$defs/idOrFnExpression" },
       "else": {
         "type": "object",
         "properties": {
-          "ratio": { "$ref":  "#/$defs/numericExpression" }
+          "density": { "$ref":  "#/$defs/numericExpression" }
         }
+      }
+    },
+    "stipple":
+    {
+      "if": { "$ref": "#/$defs/isExpressionObject" },
+      "then": { "$ref": "#/$defs/idOrFnExpression" },
+      "else": {
+        "oneOf": [
+          {
+            "type": "array",
+            "minItems": 32,
+            "maxItems": 32,
+            "items": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+          },
+          { "type": "string", "enum": [ "faint", "light", "medium", "dense", "heavy", "veryHeavy" ] }
+        ]
       }
     },
     "stroke":
@@ -205,7 +185,8 @@
        ]
     },
     "marker": {
-       "$comment": "An expression, a MultiGraphic if it has elements, otherwise null or properties overriding those of the graphic (see graphic).",
+       "$comment": "An expression, a MultiGraphic if it has elements, otherwise null or properties overriding those of the graphic (see graphic). Its placement says where it is drawn (/req/vector/marker).",
+       "properties": { "placement": { "$ref": "#/$defs/markerPlacement" } },
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
        "else": {
@@ -575,6 +556,22 @@
           "sprite": { "$ref": "#/$defs/characterExpression" }
        }
     },
+    "markerPlacement": {
+       "$comment": "Where a marker is drawn (/req/vector/marker); without it, or without at, at points only.",
+       "if": { "$ref": "#/$defs/isExpressionObject" },
+       "then": { "$ref": "#/$defs/idOrFnExpression" },
+       "else": {
+          "type": "object",
+          "properties":
+          {
+             "at": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "enum": [ "points", "vertices", "interior", "first", "last", "centroids" ] }
+             }
+          }
+       }
+    },
     "labelPlacement": {
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
@@ -602,9 +599,17 @@
              "alter": { "type": "boolean" },
              "color": { "$ref": "#/$defs/color" },
              "opacity": { "$ref": "#/$defs/zeroToOne" },
-             "width": { "$ref": "#/$defs/unitValue" }
+             "width": { "$ref": "#/$defs/unitValue" },
+             "cap": { "$ref": "#/$defs/strokeCap" }
           }
        }
+    },
+    "strokeCap":
+    {
+       "oneOf": [
+         { "$ref": "#/$defs/idOrFnExpression" },
+         { "type": "string", "enum": [ "butt", "round", "square" ] }
+       ]
     },
     "angle":
     {
@@ -1066,8 +1071,8 @@
                "capabilities.hillshading",
                "capabilities.fontoutlines",
                "capabilities.hatches",
+               "capabilities.randomdots",
                "capabilities.stipples",
-               "capabilities.dotpatterns",
                "capabilities.dashes",
                "capabilities.casing",
                "capabilities.parametervalues",
@@ -1137,8 +1142,10 @@
         { "if": { "properties": { "op": { "const": "substitute" } } }, "then": { "$ref": "#/$defs/substitute" } },
         { "if": { "properties": { "op": { "const": "format" } } }, "then": { "$ref": "#/$defs/format" } },
         { "if": { "properties": { "op": { "const": "?:" } } }, "then": { "$ref": "#/$defs/conditionalExpression" } },
+        { "if": { "properties": { "op": { "const": "." } } }, "then": { "$ref": "#/$defs/memberAccess" } },
+        { "if": { "properties": { "op": { "const": "[]" } } }, "then": { "$ref": "#/$defs/indexing" } },
         {
-          "if": { "properties": { "op": { "not": { "anyOf": [ { "$ref": "#/$defs/booleanOperators" }, { "$ref": "#/$defs/numericOperators" }, { "$ref": "#/$defs/characterOperators" }, { "const": "?:" } ] } } } },
+          "if": { "properties": { "op": { "not": { "anyOf": [ { "$ref": "#/$defs/booleanOperators" }, { "$ref": "#/$defs/numericOperators" }, { "$ref": "#/$defs/characterOperators" }, { "enum": [ "?:", ".", "[]" ] } ] } } } },
           "then": { "$ref": "#/$defs/functionCall" }
         }
       ]
@@ -1713,6 +1720,40 @@
              { "$ref": "#/$defs/boolExpression" },
              { "$ref": "#/$defs/anyExpression" },
              { "$ref": "#/$defs/anyExpression" }
+          ]
+        }
+      }
+    },
+    "memberAccess": {
+      "$comment": "The member of the object that an expression evaluates to: the second argument is the name of the member.",
+      "type": "object",
+      "required": [ "op", "args" ],
+      "properties": {
+        "op": { "type": "string", "enum": [ "." ] },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+             { "$ref": "#/$defs/argument" },
+             { "type": "string" }
+          ]
+        }
+      }
+    },
+    "indexing": {
+      "$comment": "The element of the array that an expression evaluates to: the second argument is the position, counted from 0, as any numeric expression.",
+      "type": "object",
+      "required": [ "op", "args" ],
+      "properties": {
+        "op": { "type": "string", "enum": [ "[]" ] },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+             { "$ref": "#/$defs/argument" },
+             { "$ref": "#/$defs/numericExpression" }
           ]
         }
       }

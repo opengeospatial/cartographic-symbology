@@ -57,13 +57,13 @@ Standard.
 [width="90%",options="header"]
 |===
 | Construct                      | SE Equivalent
-| visualization                  | N/A
-| visualization.scaleDenominator | `<MaxScaleDenominator>`, `<MinScaleDenominator>`
-| visualization.dateTime         | N/A
-| visualization.date             | N/A
-| visualization.timeOfDay        | N/A
-| visualization.timeInterval     | N/A
-| visualization.pass             | Order of `<FeatureTypeStyles>` in a `<UserStyle>` (sortBy and sortByGroup vendor options in GeoServer for additional control)
+| viz                            | N/A
+| viz.sd                         | `<MaxScaleDenominator>`, `<MinScaleDenominator>`
+| viz.dateTime                   | N/A
+| viz.date                       | N/A
+| viz.timeOfDay                  | N/A
+| viz.timeInterval               | N/A
+| viz.pass                       | Order of `<FeatureTypeStyles>` in a `<UserStyle>` (sortBy and sortByGroup vendor options in GeoServer for additional control)
 | feature.pass                   | Order of symbolizers in the `<Rule>`
 | dataLayer                      | N/A
 | dataLayer.id                   | `<se:FeatureTypeName>` or `<se:CoverageName>`, in `<sld:LayerFeatureConstraints>` / `<sld:LayerCoverageConstraints>` or in the `<se:FeatureTypeStyle>` / `<se:CoverageStyle>` (`<FeatureTypeName>` in SLD 1.0); `<Name>` of the `<NamedLayer>` or `<UserLayer>` only as a fallback, for compatibility
@@ -115,7 +115,8 @@ Standard.
    <NamedLayer>
       <Name>Landuse</Name>
       <UserStyle>
-         <Name>Styling a land use layer</Name>
+         <Name>Landuse</Name>
+         <Title>Styling a land use layer</Title>
          <Abstract>Styling land use data with Style &amp; Symbology Core</Abstract>
          <FeatureTypeStyle>
             <Rule>
@@ -158,7 +159,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
   <NamedLayer>
     <Name>Landuse</Name>
     <UserStyle>
-      <Name>Styling a land use layer</Name>
+      <Name>Landuse</Name>
       <Title>Styling a land use layer</Title>
       <Abstract>Styling land use data with Style &amp; Symbology Parameter Values</Abstract>
       <FeatureTypeStyle>
@@ -211,6 +212,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
 | Stroke opacity              | `<SvgParameter name="stroke-opacity">` for SE 1.1.0, `<CssParameter name="stroke-opacity">` for SLD 1.0.0
 | Stroke color                | `<SvgParameter name="stroke">` for SE 1.1.0, `<CssParameter name="stroke">` for SLD 1.0.0
 | Stroke width                | `<SvgParameter name="stroke-width">` for SE 1.1.0, `<CssParameter name="stroke-width">` for SLD 1.0.0
+| Stroke cap                  | `<SvgParameter name="stroke-linecap">` for SE 1.1.0, `<CssParameter name="stroke-linecap">` for SLD 1.0.0 (whose default is `butt`, so a stroke without `cap` maps to `round`)
 | Fill                        | `<Fill>`
 | Fill opacity                | `<SvgParameter name="fill-opacity">` for SE 1.1.0, `<CssParameter name="fill-opacity">` for SLD 1.0.0
 | Fill color                  | `<SvgParameter name="fill">` for SE 1.1.0, `<CssParameter name="fill">` for SLD 1.0.0
@@ -226,7 +228,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
   <NamedLayer>
     <Name>Landuse</Name>
     <UserStyle>
-      <Name>Styling a land use layer</Name>
+      <Name>Landuse</Name>
       <Title>Styling a land use layer</Title>
       <Abstract>Styling land use data with Style &amp; Symbology Parameter Values</Abstract>
       <FeatureTypeStyle>
@@ -373,8 +375,9 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Basic Labeling</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -439,8 +442,9 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Dashes</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -524,7 +528,7 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
-| HatchStyle                   | Extended (GeoServer) `<WellknownName>`  prefixed by shape:// (vertline, horline, slash, backslash, plus, times) inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
+| hatch (Hatch)                | Extended (GeoServer) `<WellknownName>`  prefixed by shape:// (vertline, horline, slash, backslash, plus, times) inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
 |===
 
 .SLD Example encoding style using "Hatch fills" requirements class
@@ -576,16 +580,18 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 ----
 ====
 
-=== Requirements Class "Stipple fills"
+[[rc-random-dot-fills-sld]]
+=== Requirements Class "Density random dot fills"
 
-.Mapping of the "Stipple fills" requirements class to SLD/SE constructs
+.Mapping of the "Density random dot fills" requirements class to SLD/SE constructs
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
-| StippleStyle                 | Extended (GeoServer) `<WellknownName>`  shape://dot inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
+| `randomDots` / `RandomDots`  | Extended (GeoServer, randomized fills): a `<Mark>` `square` of `<Size>` 1 inside `<Graphic>` inside `<GraphicFill>`, with the `<VendorOption>` `random` set to `free` on the `<PolygonSymbolizer>`. GeoServer repeats one tile of symbols placed at random (`random-tile-size`, 256 pixels by default) with a fixed `random-seed`, so the dots are the same across calls and tiles (`/rec/random-dot-fills/same-dots`).
+| `density`                    | Extended (GeoServer): the `<VendorOption>` `random-symbol-count` divided by the area of the tile, for example 19661 symbols in a tile of 256 × 256 pixels for a `density` of 0.3. Only close to it, as GeoServer leaves out symbols that would overlap.
 |===
 
-.SLD Example encoding style using "Stipple fills" requirements class
+.SLD Example encoding style using "Density random dot fills" requirements class
 ====
 [source,sld]
 ----
@@ -594,37 +600,36 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 xmlns="http://www.opengis.net/sld"
 xmlns:sld="http://www.opengis.net/sld"
 xmlns:ogc="http://www.opengis.net/ogc"
-xmlns:gml="http://www.opengis.net/gml"
-xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
+version="1.0.0">
   <NamedLayer>
+    <Name>Landcover</Name>
     <UserStyle>
-      <Name>tl 2010 08013 arealm</Name>
-      <Title/>
       <FeatureTypeStyle>
         <Rule>
-          <Name>cemeteries</Name>
+          <Name>forest</Name>
           <ogc:Filter>
             <ogc:PropertyIsEqualTo>
-              <ogc:PropertyName>MTFCC</ogc:PropertyName>
-              <ogc:Literal>K2582</ogc:Literal>
+              <ogc:PropertyName>class</ogc:PropertyName>
+              <ogc:Literal>forest</ogc:Literal>
             </ogc:PropertyIsEqualTo>
           </ogc:Filter>
-          <MaxScaleDenominator>500000.0</MaxScaleDenominator>
           <sld:PolygonSymbolizer>
             <Fill>
               <GraphicFill>
                 <Graphic>
                   <Mark>
-                    <WellKnownName>shape://dot</WellKnownName>
-                    <Fill/>
-                    <Stroke>
-                      <CssParameter name="stroke">#ADD8E6</CssParameter>
-                      <CssParameter name="stroke-width">1.0</CssParameter>
-                    </Stroke>
+                    <WellKnownName>square</WellKnownName>
+                    <Fill>
+                      <CssParameter name="fill">#5e8f52</CssParameter>
+                    </Fill>
                   </Mark>
+                  <Size>1</Size>
                 </Graphic>
               </GraphicFill>
             </Fill>
+            <VendorOption name="random">free</VendorOption>
+            <VendorOption name="random-tile-size">256</VendorOption>
+            <VendorOption name="random-symbol-count">19661</VendorOption>
           </sld:PolygonSymbolizer>
         </Rule>
       </FeatureTypeStyle>
@@ -633,6 +638,15 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 </StyledLayerDescriptor>
 ----
 ====
+
+=== Requirements Class "Stipple fills"
+
+.Mapping of the "Stipple fills" requirements class to SLD/SE constructs
+[width="90%",options="header"]
+|===
+| Construct                    | SE Equivalent
+| `stipple`                    | N/A. An `<ExternalGraphic>` image of 32 × 32 pixels, transparent where the bits are not set, inside `<Graphic>` inside `<GraphicFill>` draws the same pattern, but in the colors of the image rather than in the `color` of the Fill.
+|===
 
 // === Requirements Class "Any right-hand operands"
 // Unnecessary, as the examples are already provided in the "Core" requirements class.
@@ -657,8 +671,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Conditional Expressions</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -727,8 +742,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Arithmetic Operators</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -781,8 +797,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Text Relation Operators</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -832,8 +849,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Function Expressions</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -881,7 +899,6 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | log10                        | N/A
 | max                          | N/A
 | min                          | N/A
-| pow                          | N/A
 | random                       | N/A
 | round                        | N/A
 | seededRandom                 | N/A
@@ -903,8 +920,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Math Functions</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -955,8 +973,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Array Relation Functions</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
@@ -1011,8 +1030,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
    <NamedLayer>
       <se:Name>Landuse</se:Name>
       <UserStyle>
-         <se:Name>Styling a land use layer</se:Name>
+         <se:Name>Landuse</se:Name>
          <se:Description>
+            <se:Title>Styling a land use layer</se:Title>
             <se:Abstract>Styling land use data with Style &amp; Symbology Text Manipulation Functions</se:Abstract>
          </se:Description>
          <se:FeatureTypeStyle>
