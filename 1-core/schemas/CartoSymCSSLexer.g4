@@ -30,6 +30,10 @@ OR options { caseInsensitive = true; } : 'or';
 MUL: '*';
 DIV: '/';
 IDIV options { caseInsensitive = true; } : 'div';
+// The WKT geometry types of CQL2-Text. Before parentheses, one is an instance, never a function call, so that
+// its coordinates can be tuples (see expInstance in the parser); anywhere else it is an identifier.
+WKT_TYPE options { caseInsensitive = true; } :
+   'point' | 'linestring' | 'polygon' | 'multipoint' | 'multilinestring' | 'multipolygon' | 'geometrycollection' | 'bbox';
 MOD: '%';
 POW: '^';
 MINUS: '-';
@@ -56,9 +60,9 @@ NUMERIC_LITERAL :
         '.' [0-9]+ )
     ([eE] ('+'|'-')? [0-9]+)?;
 
-// A '-' that follows whitespace and comes directly before a number is the sign of that number, so that
-// `10 -4` is the tuple (10, -4), while `10 - 4` and `10-4` are subtractions. The whitespace is part of the
-// token: as the longest match, it wins over WS only where a number directly follows the '-'.
+// A '-' that follows whitespace and comes directly before a number: a new element of a tuple in a value
+// (`position: 10 -4`), a subtraction in an expression (`[a -4 > 0]`); see the parser. The whitespace is part of
+// the token: as the longest match, it wins over WS only where a number directly follows the '-'.
 NEGATIVE_NUMERIC_LITERAL : [ \t\r\n]+ '-' NUMERIC_LITERAL;
 
 // Character Literals

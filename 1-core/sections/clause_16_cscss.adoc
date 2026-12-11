@@ -204,6 +204,10 @@ but also supports `(` `)` in these contexts for compatibility with the CQL2-Text
 A CQL2-Text expression (including WKT geometry) can therefore be used directly as an expression in a selector or symbolizer parameter value.
 However, a CartoSym-CSS expression making use of the curly and/or square brackets will not be a valid CQL2 expression.
 
+An expression in parentheses without a comma, such as `(1 + 2)` or `(a = 1)`, is grouping, as in CQL2-Text: `(1 + 2) * 3` is 9. With a comma, as in `(1, 2)`, or with nothing between them, as in `()`, the parentheses make an array. An array of one element is written in square brackets, as in `[x]`.
+
+On the right of `in` and `not in`, an expression in parentheses is a list of one element, as in CQL2-Text: `a in (1 + 2)` tests whether `a` is 3, and is written to CartoSym-JSON as `{"op": "in", "args": [{"property": "a"}, [{"op": "+", "args": [1, 2]}]]}`. Any other expression on the right of `in` and `not in`, such as `[3]`, a variable or a function call, gives the array itself.
+
 ==== Tuples and related implications
 
 The concept of a tuple is introduced, corresponding to the CQL2-Text Well-Known Text (WKT) coordinates in the above polygon examples.
@@ -264,9 +268,13 @@ The following are some equivalent examples of valid definitions where a polygon 
 Each element of a tuple is an identifier, a variable (as in `position: @dx @dy`), a hexadecimal color such as `#ff0000`, or a number, which can have a sign and a unit, as in `-50 pc`.
 
 [[cscss-tuples-sign]]
-A `+` or `-` directly before a number, where a value is expected, is the sign of that number: `-1` is one constant, the number -1, and not an operation on 1. So `[a=-1]` compares `a` with the number -1, which is `-1` in CartoSym-JSON, and `position:-4 2` is the point (-4, 2). A `-` that follows whitespace and comes directly before a number is also the sign of that number, which then starts a new element of the tuple, as in CSS: `position: 10 -4` is the point (10, -4). With whitespace after the `-`, as in `10 - 4`, or none before it, as in `10-4`, the `-` is a subtraction. In the grammar, the token `NEGATIVE_NUMERIC_LITERAL` makes this distinction. A `+` is only allowed as the sign of a number, as in CQL2: `+1` is the number 1, while `+x` and `+(1)` are not valid.
+A `+` or `-` before a number, where a value is expected, is the sign of that number, with or without whitespace between them: `-1` and `- 1` are one constant, the number -1, and not an operation on 1. So `[a=-1]` compares `a` with the number -1, which is `-1` in CartoSym-JSON, and `position:-4 2` is the point (-4, 2).
 
-When the base of `^` is a number with a `-` sign, the sign applies to the result, as a negation would: `-2 ^ 2` is -4, just as `-b ^ 2` is -4 when `b` is 2. A converter writes it to CartoSym-JSON as `{"op": "-", "args": [{"op": "^", "args": [2, 2]}]}`. To raise a negative number to a power, write it in parentheses: `(-2) ^ 2` is 4.
+Whether a tuple can be given depends on where an expression is written, not on the property. A tuple can be given in the value of a property or of a variable, in a member of an instance, and in the coordinates of a WKT geometry, as well as in the arrays, parentheses and operations within them. No tuple can be given in a selector, an argument of a function call, an index, a bound of `between` or the condition of a conditional expression, including where these are within a value. A member without a name, in an instance written with parentheses whose class is not a WKT geometry type, is read as an argument of a function call, since the two are written the same way: in `f(1 -4)` it is a subtraction, while in `UnitPoint(x: 10 -4)` the member `x` is a tuple. So `UnitPoint(10 20)` is not valid: a tuple as a member without a name is written in an instance with braces, where such a member is a value, or with the member's name. The coordinates of a WKT geometry can be tuples wherever the geometry is written, also in a selector: `POINT(10 -4)` is a point.
+
+Where a tuple can be given, a `-` that follows whitespace and comes directly before a number is also the sign of that number, which then starts a new element of the tuple, as in CSS: `position: 10 -4` is the point (10, -4). `size: 4 -3` is a tuple as well, which is not a valid `size` for a Dot. Where no tuple can be given, it is a subtraction, read as if it were written with whitespace after the `-`, with the usual priorities, as in CQL2-Text: `[a -4 > 0]` is `[a - 4 > 0]`, `max(a -2, 4)` is `max(a - 2, 4)`, and `a -4 * 2` is `a - (4 * 2)`. With whitespace after the `-`, as in `10 - 4`, or none before it, as in `10-4`, the `-` is always a subtraction. In the grammar, the token `NEGATIVE_NUMERIC_LITERAL` marks a `-` that follows whitespace and comes directly before a number; the rule `value` is an expression where a tuple can be given, `expression` one where none can, and `subtrahend` such a subtraction. A `+` is only allowed as the sign of a number, as in CQL2: `+1` is the number 1, while `+x` and `+(1)` are not valid.
+
+When the base of `^` is a number with a `-` sign, the sign applies to the result, as a negation would: `-2 ^ 2` is -4, just as `-b ^ 2` is -4 when `b` is 2. The grammar alone does not show this: since `-2` is one constant, a parse tree reads `(-2) ^ 2`, and the rule in this paragraph applies on top of it. A converter writes it to CartoSym-JSON as `{"op": "-", "args": [{"op": "^", "args": [2, 2]}]}`. To raise a negative number to a power, write it in parentheses: `(-2) ^ 2` is 4.
 
 The classes defined in this Standard that can be encoded as tuples are:
 
@@ -325,6 +333,8 @@ The CQL2-Text keywords, such as `in`, remain reserved: a property with such a na
 As an extension to CQL2-Text, this encoding adds support for conditional expressions using the grammar:
 
 <if-expression> '`?`' <then-expression> '`:`' <else-expression>
+
+The _if-expression_ is a boolean, as a selector is, so no tuple can be given in it, also where the conditional expression is a value: in `opacity: x -4 > 0 ? 1 : 0` the condition is `x - 4 > 0`. The _then-expression_ and _else-expression_ are values, so in `position: a > 0 ? 10 -4 : 0 0` each is a point.
 
 [[cscss-enumeration-values]]
 ===== Enumeration values
