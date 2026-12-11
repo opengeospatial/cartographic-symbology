@@ -1,0 +1,12 @@
+// /req/vector/marker (centroids): the marker is inside the polygon, also where the centroid is not (a curved lake, a lake with islands)
+Landcover
+{
+   visibility: false;
+   [class = 'lake' and area > 100000]
+   {
+      visibility: true;
+      fill: { color: #e2edf4 };
+      stroke: { color: #3f7fb3; width: 1 px };
+      marker: { elements: [ Dot { size: 7 px, color: white }, Dot { size: 4.5 px, color: #b8322a } ], placement: { at: [ centroids ] } };
+   }
+}

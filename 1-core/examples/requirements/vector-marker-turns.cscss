@@ -1,0 +1,12 @@
+// /req/vector/marker (placement.turnsWithLine): an arrow at the first and last vertex of a path, turned to the direction of the path
+Roads
+{
+   visibility: false;
+   [class = 'path']
+   {
+      visibility: true;
+      stroke: { color: #b8442f; width: 1 px };
+      marker: { elements: [ Text { text: '►', alignment: center middle, font: { face: 'Arial', size: 16, color: #1f4e79 } } ],
+                placement: { at: [ first, last ], turnsWithLine: true } };
+   }
+}

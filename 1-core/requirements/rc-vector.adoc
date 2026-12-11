@@ -98,8 +98,12 @@ include::../examples/requirements/vector-units.adoc[]
 [%metadata]
 identifier:: /req/vector/marker
 part:: An Encoding SHALL support defining a `marker` Symbolizer property as an array of graphical elements (Graphics).
-part:: An Encoding SHALL support defining a `placement` of a marker, whose `at` member lists one or more of `points`, `vertices`, `interior`, `first`, `last` and `centroids`.
-part:: A Renderer SHALL support drawing the graphical elements of a marker at the places listed in the `at` of its `placement`: `points` at each point of point geometry, `vertices` at each vertex of line geometry and of the rings of polygon geometry, `interior` at each vertex of line geometry other than its first and last, `first` and `last` at the first and the last vertex of line geometry, and `centroids` at the centroid of polygon geometry.
+part:: An Encoding SHALL support defining a `placement` of a marker, whose `at` member lists one or more of `points`, `vertices`, `interior`, `first`, `last` and `centroids`, `[ points ]` by default, and whose `turnsWithLine` member is a boolean, `true` by default.
+part:: A Renderer SHALL support drawing the graphical elements of a marker at the places listed in the `at` of its `placement`: `points` at each point of point geometry, `vertices` at each vertex of line geometry and of the rings of polygon geometry, `interior` at each vertex of line geometry other than its first and last, `first` and `last` at the first and the last vertex of line geometry, and `centroids` at the centroid of polygon geometry where the centroid lies inside the polygon, otherwise at a point inside the polygon chosen by the Renderer.
+part:: A Renderer SHALL support turning the graphical elements of a marker whose `turnsWithLine` is `true` at `vertices`, `interior`, `first` and `last` to the direction of the line at that vertex, as a label's graphical elements are turned along a line (<<req-labels-line>>): the direction of the first segment at the first vertex, of the last segment at the last vertex, and the direction halfway between those of the two segments meeting at any other vertex, including the vertex at which a polygon ring starts and ends, with a line running from its first vertex to its last.
+part:: A Renderer SHALL support, in finding the direction of the line at a vertex, treating two or more vertices that follow each other at the same position as one vertex, taking the direction of the segment into the vertex where the line turns back on itself there, and drawing a marker without turning it on a line whose vertices are all at the same position.
+part:: A Renderer SHALL support drawing a marker turned with the line without turning it round to keep it upright, and drawing a marker at `points` and `centroids` without turning it.
+part:: A Renderer SHALL support drawing no marker at `lines`, which is a place of the `at` of a label's `placement` (<<req-labels-placement>>).
 part:: A Renderer SHALL support treating each point, line and polygon of a multi-geometry as one geometry for these places, and drawing a marker only once at a place listed more than once.
 part:: A Renderer SHALL support drawing, within a single visualization pass, the markers of all features of a data layer with the same `zOrder` on top of the fills and strokes of all those features, including their casings and center lines, unless those features are drawn feature by feature (<<req-vector-feature-passes>>). The fill and stroke of a Graphic itself, such as the stroke of a Dot, are part of the marker.
 part:: A Renderer SHALL support drawing no marker for a `marker` property set to `null`.
@@ -112,7 +116,23 @@ part:: A Renderer SHALL support ignoring an update of a member of a marker eleme
 include::../examples/requirements/vector-marker.adoc[]
 ====
 
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/vector/marker`, in CartoSym-CSS
+====
+include::../examples/requirements/vector-marker-turns.adoc[]
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/vector/marker`, in CartoSym-CSS
+====
+include::../examples/requirements/vector-marker-inside.adoc[]
+====
+
 NOTE: Within a single visualization pass, the features of a data layer with the same `zOrder` are therefore drawn in this order: the fills of all features, then their casings (<<rc-casing>>), main strokes, center lines and markers. Features drawn feature by feature (<<req-vector-feature-passes>>) keep this order within each feature pass of each feature. Labels are drawn after all of them (<<rc-labels>>). The whole order is outlined in <<rendering-order>>.
+
+NOTE: A marker that turns with the line has its x axis along the line, in the direction from the first vertex to the last, so that an arrow pointing to the right on its own points onwards past the end of the line at `last`. With the _Multi Graphics and Transforms_ requirements class of Part 2, the `orientation` of a Graphic's `transform` is added to the direction of the line, so that arrows pointing outwards at both ends of a line are drawn by two feature passes (<<req-vector-feature-passes>>): the arrow at `last`, and the same arrow at `first` with an `orientation` of 180°. `turnsWithLine: false` keeps a marker that should not turn, such as a sign, upright on the map.
+
+NOTE: The centroid of a concave polygon, such as a U-shaped one, or of a polygon with holes may lie outside the polygon. A point inside the polygon, chosen by the Renderer where the centroid lies outside, keeps the marker on its feature; the _Vector Geometry Properties_ requirements class of Part 2 defines one such point, `pointOnSurface`.
 // end::marker[]
 
 // tag::graphics[]

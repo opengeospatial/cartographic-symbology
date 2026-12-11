@@ -17,6 +17,8 @@ Label --|> MultiGraphic
 Label : placement: LabelPlacement
 Label *-- LabelPlacement
 
+LabelPlacement : at: Place [0..*]
+LabelPlacement : turnsWithLine: boolean
 LabelPlacement : priority: number
 LabelPlacement : minSpacing: number
 LabelPlacement : maxSpacing: number
@@ -28,6 +30,7 @@ LabelPlacement : alternate: boolean
 This requirements class adds support for labels that are placed using a placement algorithm (and may not always be placed)
 drawn as a separate pass on top of styled vector features and coverages.
 Like Markers, Labels inherit from the MultiGraphic class and may contain multiple graphical elements.
+The `at` of a label's `placement` lists where it is placed, with the places of a Marker's `placement` (<<req-vector-marker>>) and `lines`, by default `[ points, lines, centroids ]`: every feature is labelled, whatever its geometry.
 A label on a line is placed along the line, with its text following the curve of the line unless `curvesWithLine` is `false`, and with its graphical elements together, or one at each repetition with `alternate`.
 
 .Extended Symbolizer Class
