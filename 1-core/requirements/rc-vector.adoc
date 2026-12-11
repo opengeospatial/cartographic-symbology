@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Basic Vector Features Styling
-
+// tag::class[]
 [[rc-table-vector]]
 
 [requirements_class]
@@ -11,9 +9,11 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/vector
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
+// tag::fill[]
 [[req-vector-fill]]
-===== Symbolizer `fill` property
+==== Symbolizer `fill` property
 
 [requirement]
 ====
@@ -32,9 +32,11 @@ include::../examples/requirements/vector-fill.adoc[]
 
 .A shape area with fill properties (on the left a green color and 100% opacity, on the right 50% opacity)
 image::figures/fill_opacity.png[]
+// end::fill[]
 
+// tag::stroke[]
 [[req-vector-stroke]]
-===== Symbolizer `stroke` property
+==== Symbolizer `stroke` property
 
 [requirement]
 ====
@@ -53,9 +55,11 @@ part:: A Renderer SHALL support drawing no stroke, and neither a casing nor a ce
 ====
 include::../examples/requirements/vector-stroke.adoc[]
 ====
+// end::stroke[]
 
+// tag::stroke-cap[]
 [[req-vector-stroke-cap]]
-===== Stroke `cap` property
+==== Stroke `cap` property
 
 [requirement]
 ====
@@ -66,10 +70,10 @@ part:: A Renderer SHALL support drawing the ends of open lines with the cap give
 part:: A Renderer SHALL support drawing round caps for a stroke without a `cap` property.
 part:: A Renderer SHALL support drawing the casing and the center line of a stroke (<<rc-casing>>) with the cap of the main stroke when their own StrokeStyling has no `cap` property.
 ====
+// end::stroke-cap[]
 
+// tag::units[]
 [[req-vector-units]]
-===== Graphical Units of Measure
-
 [requirement]
 ====
 [%metadata]
@@ -83,9 +87,11 @@ part:: A Renderer SHALL support applying the appropriate unit transformation whe
 ====
 include::../examples/requirements/vector-units.adoc[]
 ====
+// end::units[]
 
+// tag::marker[]
 [[req-vector-marker]]
-===== Symbolizer `marker` property
+==== Symbolizer `marker` property
 
 [requirement]
 ====
@@ -107,9 +113,11 @@ include::../examples/requirements/vector-marker.adoc[]
 ====
 
 NOTE: Within a single visualization pass, the features of a data layer with the same `zOrder` are therefore drawn in this order: the fills of all features, then their casings (<<rc-casing>>), main strokes, center lines and markers. Features drawn feature by feature (<<req-vector-feature-passes>>) keep this order within each feature pass of each feature. Labels are drawn after all of them (<<rc-labels>>). The whole order is outlined in <<rendering-order>>.
+// end::marker[]
 
+// tag::graphics[]
 [[req-vector-graphics]]
-===== Graphics
+==== Graphics
 
 [requirement]
 ====
@@ -125,10 +133,10 @@ part:: A Renderer SHALL support interpreting a positive `x` of the position as a
 ====
 include::../examples/requirements/vector-graphics.adoc[]
 ====
+// end::graphics[]
 
+// tag::dot[]
 [[req-vector-dot]]
-===== Dot Graphics
-
 [requirement]
 ====
 [%metadata]
@@ -153,10 +161,10 @@ NOTE: A Dot is a stroke drawn on a single point, as if a pen were put down and l
 identifier:: /per/vector/dot-outline
 part:: A Renderer MAY draw a hairline outline, no wider than 1 pixel, around a Dot in a color that contrasts with the Dot's `color`, so that the Dot remains visible on a background of its own color (such as the default white Dot on a white map).
 ====
+// end::dot[]
 
+// tag::image[]
 [[req-vector-image]]
-===== Image Graphics
-
 [requirement]
 ====
 [%metadata]
@@ -198,10 +206,10 @@ part:: A Renderer MAY use `alphaThreshold` as the threshold of an alpha test, by
 identifier:: /per/vector/image-linear-light
 part:: A Renderer MAY convert the sRGB components of the image, `tint` and `blackTint` to linear light, recolor the image there, and convert the result back to sRGB for output.
 ====
+// end::image[]
 
+// tag::text[]
 [[req-vector-text]]
-===== Text Graphics
-
 [requirement]
 ====
 [%metadata]
@@ -216,9 +224,11 @@ part:: A Renderer SHALL support aligning the text so that the edge or center of 
 ====
 include::../examples/requirements/vector-text.adoc[]
 ====
+// end::text[]
 
+// tag::fonts[]
 [[req-vector-fonts]]
-===== Fonts
+==== Fonts
 
 [requirement]
 ====
@@ -233,9 +243,11 @@ part:: A Renderer SHALL support drawing text using the fonts specified.
 ====
 include::../examples/requirements/vector-fonts.adoc[]
 ====
+// end::fonts[]
 
+// tag::font-inheritance[]
 [[req-vector-font-inheritance]]
-===== Font inheritance
+==== Font inheritance
 
 [requirement]
 ====
@@ -247,9 +259,19 @@ part:: A Renderer SHALL support lengths in `em`, one em being the `size` of the 
 ====
 
 NOTE: Each level can set some properties of the font and leave the others to the next one: a Symbolizer can set the `face` of all the Text Graphics of its `marker` and `label`, and a MultiGraphic only change their `size`. This holds however the font is written: on a Text, `font: { size: 8 pt }` and `font.size: 8 pt` both inherit `face`, `bold` and `italic` from the next level. The two forms differ only in the cascade, as for any object property: `font: { size: 8 pt }` replaces a `font` that an earlier rule set on the same Text, while `font.size: 8 pt` changes only its `size`.
+// end::font-inheritance[]
 
+// tag::feature-passes[]
 [[req-vector-feature-passes]]
-===== Feature passes
+==== Feature passes
+
+This requirements class adds support for rendering vector geometry or coverage cells with
+multiple times with different symbolizer properties, as well as for re-ordering the rendering order
+so that either a single feature or an entire data layer is rendered after previous rendering passes have been completed.
+
+See also the _visualization pass_ defined in
+<<rc-core, Core>> requirements class, which allows to render all data layers entire map
+with different symbolizers.
 
 The feature passes of a style are pass 0 and each pass whose number a selector of the style compares `feature.pass` to with the `=` operator, as for visualization passes (<<visualization-passes>>). Negative feature passes are drawn before pass 0, as in `[feature.pass = -1]`.
 
@@ -276,6 +298,7 @@ identifier:: /rec/vector/feature-passes
 part:: A style SHOULD NOT set the `zOrder` property in a StylingRule that has a `selector`, or a parent rule with a `selector`, that refers to `feature.pass`, since only the `zOrder` of feature pass 0 applies; a `zOrder` set in a rule that does not test `feature.pass` applies to all feature passes of a feature alike.
 part:: In a `zOrder` of a data layer drawn feature by feature, a style SHOULD write `[feature.pass = 0]` in the selector of each rule that sets a `fill`, `stroke` or `marker` without otherwise testing `feature.pass`, to show that the rule draws in feature pass 0 only.
 ====
+// end::feature-passes[]
 
 ////
 Below are the old requirements from SymCore 1.0 for the Core conformance class.
