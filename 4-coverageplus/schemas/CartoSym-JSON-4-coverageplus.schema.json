@@ -4,6 +4,58 @@
     "$defs": {
       "allOf": [
            { "$ref": "../1-core/schema/CartoSym-JSON.schema.json" }
-      ]
+      ],
+      "bitwiseLogical": {
+        "type": "object",
+        "required": [ "op", "args" ],
+        "properties": {
+          "op": { "type": "string", "enum": [ "bitAnd", "bitOr", "bitXor" ] },
+          "args": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "$ref": "#/$defs/bitwiseOperand" }
+          }
+        }
+      },
+      "bitwiseNot": {
+        "type": "object",
+        "required": [ "op", "args" ],
+        "properties": {
+          "op": { "type": "string", "enum": [ "bitNot" ] },
+          "args": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": { "$ref": "#/$defs/bitwiseOperand" }
+          }
+        }
+      },
+      "bitwiseShift": {
+        "type": "object",
+        "required": [ "op", "args" ],
+        "properties": {
+          "op": { "type": "string", "enum": [ "leftShift", "rightShift" ] },
+          "args": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "$ref": "#/$defs/bitwiseOperand" }
+          }
+        }
+      },
+      "bitwiseOperand": {
+        "if": { "$ref": "../../1-core/schemas/CartoSym-JSON.schema.json#/$defs/hasOp" },
+        "then": { "$ref": "../../1-core/schemas/CartoSym-JSON.schema.json#/$defs/numericOperation" },
+        "else": {
+          "oneOf": [
+            { "type": "integer" },
+            { "$ref": "../../1-core/schemas/CartoSym-JSON.schema.json#/$defs/hexNumber" },
+            { "$ref": "../../1-core/schemas/CartoSym-JSON.schema.json#/$defs/propertyRef" },
+            { "$ref": "../../1-core/schemas/CartoSym-JSON.schema.json#/$defs/systemIdentifier" },
+            { "$ref": "../../1-core/schemas/CartoSym-JSON.schema.json#/$defs/variableRef" }
+          ]
+        }
+      }
     }
 }
