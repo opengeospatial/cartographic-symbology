@@ -1114,7 +1114,7 @@
       "enum": [ "and", "or", "not", "=", "<>", "<", ">", "<=", ">=", "like", "contains", "startsWith", "endsWith", "between", "in", "isNull", "a_containedBy", "a_contains", "a_equals", "a_overlaps" ]
     },
     "numericOperators": {
-      "enum": [ "+", "-", "*", "/", "^", "%", "div", "bitAnd", "bitOr", "bitXor", "leftShift", "rightShift", "bitNot" ]
+      "enum": [ "+", "-", "*", "/", "^", "%", "div" ]
     },
     "characterOperators": {
       "enum": [ "casei", "accenti", "lowerCase", "upperCase", "concatenate", "substitute", "format" ]
@@ -1132,9 +1132,6 @@
         { "if": { "properties": { "op": { "const": "isNull" } } }, "then": { "$ref": "#/$defs/isNullPredicate" } },
         { "if": { "properties": { "op": { "enum": [ "a_containedBy", "a_contains", "a_equals", "a_overlaps" ] } } }, "then": { "$ref": "#/$defs/arrayPredicate" } },
         { "if": { "properties": { "op": { "enum": [ "+", "-", "*", "/", "^", "%", "div" ] } } }, "then": { "$ref": "#/$defs/arithmeticExpression" } },
-        { "if": { "properties": { "op": { "enum": [ "bitAnd", "bitOr", "bitXor" ] } } }, "then": { "$ref": "#/$defs/bitwiseLogical" } },
-        { "if": { "properties": { "op": { "enum": [ "leftShift", "rightShift" ] } } }, "then": { "$ref": "#/$defs/bitwiseShift" } },
-        { "if": { "properties": { "op": { "const": "bitNot" } } }, "then": { "$ref": "#/$defs/bitwiseNot" } },
         { "if": { "properties": { "op": { "const": "casei" } } }, "then": { "$ref": "#/$defs/casei" } },
         { "if": { "properties": { "op": { "const": "accenti" } } }, "then": { "$ref": "#/$defs/accenti" } },
         { "if": { "properties": { "op": { "enum": [ "lowerCase", "upperCase" ] } } }, "then": { "$ref": "#/$defs/lowerUpperCase" } },
@@ -1156,7 +1153,7 @@
       "$ref": "#/$defs/operation"
     },
     "numericOperation": {
-      "$comment": "An arithmetic or bitwise operator, a conditional expression or a function call.",
+      "$comment": "An arithmetic operator, a conditional expression or a function call.",
       "properties": { "op": { "not": { "anyOf": [ { "$ref": "#/$defs/booleanOperators" }, { "$ref": "#/$defs/characterOperators" } ] } } },
       "$ref": "#/$defs/operation"
     },
@@ -1518,73 +1515,6 @@
        "type": "string",
        "pattern": "^([a-fA-F0-9])+$"
     },
-    "bitwiseLogical": {
-      "type": "object",
-      "required": [ "op", "args" ],
-      "properties": {
-        "op": {
-          "type": "string",
-          "enum": [ "bitAnd", "bitOr", "bitXor" ]
-        },
-        "args": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {
-              "$ref": "#/$defs/bitwiseOperand"
-            }
-        }
-      }
-    },
-    "bitwiseNot": {
-      "type": "object",
-      "required": [ "op", "args" ],
-      "properties": {
-        "op": {
-          "type": "string",
-          "enum": [ "bitNot" ]
-        },
-        "args": {
-            "type": "array",
-            "minItems": 1,
-            "maxItems": 1,
-            "items": {
-              "$ref": "#/$defs/bitwiseOperand"
-            }
-        }
-      }
-    },
-    "bitwiseShift": {
-      "type": "object",
-      "required": [ "op", "args" ],
-      "properties": {
-        "op": {
-          "type": "string",
-          "enum": [ "leftShift", "rightShift" ]
-        },
-        "args": {
-            "type": "array",
-            "minItems": 2,
-            "maxItems": 2,
-            "items": {
-              "$ref": "#/$defs/bitwiseOperand"
-            }
-        }
-      }
-    },
-    "bitwiseOperand": {
-      "if": { "$ref": "#/$defs/hasOp" },
-      "then": { "$ref": "#/$defs/numericOperation" },
-      "else": {
-        "oneOf": [
-          { "type": "integer" },
-          { "$ref": "#/$defs/hexNumber" },
-          { "$ref": "#/$defs/propertyRef" },
-          { "$ref": "#/$defs/systemIdentifier" },
-          { "$ref": "#/$defs/variableRef" }
-        ]
-      }
-    },
     "propertyRef": {
       "type": "object",
       "required": [ "property" ],
@@ -1773,7 +1703,6 @@
               "contains", "startsWith", "endsWith",
               "lowerCase", "upperCase", "concatenate", "substitute", "format",
               "a_containedBy", "a_contains", "a_equals", "a_overlaps",
-              "bitAnd", "bitOr", "bitXor", "bitNot",
               "div"
             ]
           }
