@@ -1,7 +1,7 @@
 .title 'Styling a land cover layer'
 .description 'This is a simple example of how to style a land cover layer using Style & Symbology Core.'
 
-Landcover[dataLayer.type = vector]
+Landcover[featureType.type = vector]
 {
    visibility: false;
 

@@ -1,7 +1,7 @@
 .title 'Styling polygon vector features'
 .description 'Basic vector features styling (polygons): land cover in Rondane, Norway (N50 Kartdata)'
 
-Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
+Landcover[featureType.type = vector and featureType.featuresGeometryDimension = 2]
 {
    // Do not show Landcover layer by default
    visibility: false;

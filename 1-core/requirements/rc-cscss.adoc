@@ -42,11 +42,11 @@ part:: A Renderer SHALL support symbolizer properties set further down in rules 
 ====
 [%metadata]
 identifier:: /req/cscss/selectors
-part:: A Consumer SHALL support parsing selectors defined either as expressions enclosed within `[` `]`, or as a short-hand data layer name.
-part:: A Renderer SHALL support combining multiple expression selectors of a rule with a logical AND, combining multiple short-hand data layer name selectors with a logical OR, and combining those two groups with a logical AND.
+part:: A Consumer SHALL support parsing selectors defined either as expressions enclosed within `[` `]`, or as a short-hand feature type name.
+part:: A Renderer SHALL support combining multiple expression selectors of a rule with a logical AND, combining multiple short-hand feature type name selectors with a logical OR, and combining those two groups with a logical AND.
 ====
 
-NOTE: Only the short-hand data layer names are combined with a logical OR. In `[dataLayer.id = 'Roads'][dataLayer.id = 'Railways']`, the two selectors are expressions, combined with a logical AND, so the rule never matches.
+NOTE: Only the short-hand feature type names are combined with a logical OR. In `[featureType.id = 'Roads'][featureType.id = 'Railways']`, the two selectors are expressions, combined with a logical AND, so the rule never matches.
 
 [[req-cscss-expressions]]
 ==== Expressions

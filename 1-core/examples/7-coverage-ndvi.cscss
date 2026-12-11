@@ -1,7 +1,7 @@
 .title 'sentinel-2 NDVI'
 .description 'Styling a Sentinel-2 L2A coverage for NDVI with Style & Symbology Basic Coverage Styling'
 
-"sentinel2-l2a"[dataLayer.type = coverage]
+"sentinel2-l2a"[featureType.type = gridCell]
 {
    visibility: false;
 

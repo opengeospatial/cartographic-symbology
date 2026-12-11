@@ -15,7 +15,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_wgs84_bounding_box"
         ]
@@ -37,7 +37,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_admin_0_countries"
         ]
@@ -5400,7 +5400,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_urban_areas"
         ]
@@ -5427,7 +5427,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_graticules_10"
         ]
@@ -5446,7 +5446,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_graticules_30"
         ]
@@ -5465,7 +5465,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_populated_places"
         ]
@@ -5532,7 +5532,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_geography_regions_polys"
         ]
@@ -5625,7 +5625,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_I_2000"
         ]
@@ -5651,7 +5651,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_L_0"
         ]
@@ -5677,7 +5677,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_K_200"
         ]
@@ -5703,7 +5703,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_J_1000"
         ]
@@ -5729,7 +5729,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_H_3000"
         ]
@@ -5755,7 +5755,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_G_4000"
         ]
@@ -5781,7 +5781,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_F_5000"
         ]
@@ -5807,7 +5807,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_E_6000"
         ]
@@ -5833,7 +5833,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_D_7000"
         ]
@@ -5859,7 +5859,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_C_8000"
         ]
@@ -5885,7 +5885,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_B_9000"
         ]
@@ -5911,7 +5911,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_bathymetry_A_10000"
         ]
@@ -5937,7 +5937,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_playas"
         ]
@@ -5959,7 +5959,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_ocean"
         ]
@@ -5984,7 +5984,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_admin_1_states_provinces"
         ]
@@ -6006,7 +6006,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_rivers_lake_centerlines"
         ]
@@ -6025,7 +6025,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_rivers_europe"
         ]
@@ -6044,7 +6044,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_reefs"
         ]
@@ -6066,7 +6066,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_lakes_pluvial"
         ]
@@ -6087,7 +6087,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_lakes_north_america"
         ]
@@ -6108,7 +6108,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_lakes_europe"
         ]
@@ -6129,7 +6129,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_lakes"
         ]
@@ -6150,7 +6150,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_glaciated_areas"
         ]
@@ -6172,7 +6172,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ne_10m_geographic_lines"
         ]
@@ -6209,7 +6209,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "SRTM_ViewFinderPanorama"
         ]

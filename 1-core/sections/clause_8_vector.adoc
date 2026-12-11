@@ -52,12 +52,12 @@ Feature : id: string
 Feature : geometryDimension: integer
 Feature : pass: integer
 
-DataLayer : featuresGeometryDimension: integer
-DataLayer "1" *-- "*" Feature : features
+FeatureType : featuresGeometryDimension: integer
+FeatureType "1" *-- "*" Feature : features
 @enduml
 ....
 
-In addition, this requirements class defines the `feature` System Identifier, which refers to the Feature being portrayed (for example `feature.id`), and adds properties to the DataLayer class:
+In addition, this requirements class defines the `feature` System Identifier, which refers to the Feature being portrayed (for example `feature.id`), and adds properties to the FeatureType class:
 
 .Feature class
 [cols="3,4,3",width="90%",options="header"]
@@ -68,7 +68,7 @@ In addition, this requirements class defines the `feature` System Identifier, wh
 | pass | Current rendering pass for the same feature | integer
 |===
 
-.DataLayer properties added by this requirements class
+.FeatureType properties added by this requirements class
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value

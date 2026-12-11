@@ -65,9 +65,9 @@ Standard.
 | viz.timeInterval               | N/A
 | viz.pass                       | Order of `<FeatureTypeStyles>` in a `<UserStyle>` (sortBy and sortByGroup vendor options in GeoServer for additional control)
 | feature.pass                   | Order of symbolizers in the `<Rule>`
-| dataLayer                      | N/A
-| dataLayer.id                   | `<se:FeatureTypeName>` or `<se:CoverageName>`, in `<sld:LayerFeatureConstraints>` / `<sld:LayerCoverageConstraints>` or in the `<se:FeatureTypeStyle>` / `<se:CoverageStyle>` (`<FeatureTypeName>` in SLD 1.0); `<Name>` of the `<NamedLayer>` or `<UserLayer>` only as a fallback, for compatibility
-| dataLayer.type                 | N/A
+| featureType                    | N/A
+| featureType.id                 | `<se:FeatureTypeName>` or `<se:CoverageName>`, in `<sld:LayerFeatureConstraints>` / `<sld:LayerCoverageConstraints>` or in the `<se:FeatureTypeStyle>` / `<se:CoverageStyle>` (`<FeatureTypeName>` in SLD 1.0); `<Name>` of the `<NamedLayer>` or `<UserLayer>` only as a fallback, for compatibility
+| featureType.type               | N/A
 |===
 
 [[sldse-operators-maping]]
@@ -281,7 +281,7 @@ Parameter Values are always supported everywhere in SLD/SE and you can assign an
 | contrastEnhancement          | `<ContrastEnhancement>`
 |===
 
-NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSymbolizer>` (in a `<CoverageStyle>` for SE 1.1.0), also when it only sets `opacity` and the coverage is drawn with the default channels. A rule that only sets `opacity` and does not select `dataLayer.type = coverage` has no `<RasterSymbolizer>`. Reading SLD/SE, a `<RasterSymbolizer>` or a `<CoverageStyle>` gives `dataLayer.type = coverage`.
+NOTE: A rule whose selector has `featureType.type = gridCell` maps to a `<RasterSymbolizer>` (in a `<CoverageStyle>` for SE 1.1.0), also when it only sets `opacity` and the coverage is drawn with the default channels. A rule that only sets `opacity` and does not select `featureType.type = gridCell` has no `<RasterSymbolizer>`. Reading SLD/SE, a `<RasterSymbolizer>` or a `<CoverageStyle>` gives `featureType.type = gridCell`.
 
 .SLD Example encoding style rendering DEM with a color map using "Basic Coverage Styling" requirements class
 ====

@@ -8,7 +8,7 @@
 
 // A light tint over the context, a soft band along each boundary with a crisp line in its center,
 // and a texture for the kinds of protection other than the national park
-ProtectedAreas[dataLayer.type = vector]
+ProtectedAreas[featureType.type = vector]
 {
    visibility: true;
    zOrder: 1;

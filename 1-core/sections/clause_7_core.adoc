@@ -351,10 +351,10 @@ NOTE: The Symbolizer `opacity` does not apply to labels.
 ====
 [%metadata]
 identifier:: /rec/core/opacity-together
-part:: A Renderer SHOULD apply the Symbolizer `opacity` to the fill, the stroke and the graphics of markers together, so that they do not show through each other where they overlap, either for each feature or for all features of a data layer with the same `zOrder` drawn at once.
+part:: A Renderer SHOULD apply the Symbolizer `opacity` to the fill, the stroke and the graphics of markers together, so that they do not show through each other where they overlap, either for each feature or for all features of a feature type with the same `zOrder` drawn at once.
 ====
 
-NOTE: Applying the opacity per feature lets overlapping features of the same data layer show through each other, but can be costly for many features; applying it to all features of a data layer and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `viz.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
+NOTE: Applying the opacity per feature lets overlapping features of the same feature type show through each other, but can be costly for many features; applying it to all features of a feature type and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `viz.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
 
 [[req-core-z-order]]
 ==== Symbolizer `zOrder` property
@@ -470,7 +470,7 @@ include::../examples/requirements/core-expressions-field-identifiers.adoc[]
 class SystemIdentifierExpression
 SystemIdentifierExpression --|> IdentifierExpression
 SystemIdentifierExpression --> Visualization : viz
-SystemIdentifierExpression --> DataLayer : dataLayer
+SystemIdentifierExpression --> FeatureType : featureType
 SystemIdentifierExpression --> Capabilities : capabilities
 SystemIdentifierExpression --> VendorIdentifiers : vendor
 
@@ -484,14 +484,14 @@ Visualization *-- TimeOfDay : timeOfDay
 class VendorIdentifiers
 VendorIdentifiers : vendorName.identifier
 
-class DataLayer
-DataLayer : id: string
-DataLayer *-- DataLayerType : type
+class FeatureType
+FeatureType : id: string
+FeatureType *-- FeatureTypeKind : type
 
-enum DataLayerType
-DataLayerType : map
-DataLayerType : vector
-DataLayerType : coverage
+enum FeatureTypeKind
+FeatureTypeKind : map
+FeatureTypeKind : vector
+FeatureTypeKind : gridCell
 
 class TimeInstant
 TimeInstant *-- Date : date
@@ -529,7 +529,7 @@ Month : december
 One specific type of identifier expressions use System Identifiers.
 A System Identifier refers to an internal state of the system, or a particular aspect of the data being portrayed.
 
-This requirements class defines three System Identifiers, each referring to an object: `viz`, the Visualization being rendered; `dataLayer`, the DataLayer being portrayed; and `capabilities`, the Capabilities of the Renderer. The properties of these objects are accessed with a dot, for example `viz.sd` or `dataLayer.id` in CartoSym-CSS and CartoSym-JSON. The subsections below describe each of them, with a table of the properties of its class.
+This requirements class defines three System Identifiers, each referring to an object: `viz`, the Visualization being rendered; `featureType`, the FeatureType being portrayed; and `capabilities`, the Capabilities of the Renderer. The properties of these objects are accessed with a dot, for example `viz.sd` or `featureType.id` in CartoSym-CSS and CartoSym-JSON. The subsections below describe each of them, with a table of the properties of its class.
 
 [[req-core-expressions-system-identifiers]]
 [requirement]
@@ -693,7 +693,7 @@ include::../examples/requirements/core-time.adoc[]
 
 Setting up symbolization rules for a selector on a visualization pass allows to render all data of
 the map using different set of symbolizers.
-A later pass will only begin after all data layers and their features / coverage cells have been rendered
+A later pass will only begin after all feature types and their features / coverage cells have been rendered
 with the symbolizers set for earlier visualization passes.
 
 See also the _feature pass_ introduced in
@@ -702,33 +702,35 @@ with different symbolizers before rendering the next feature.
 
 The order in which `zOrder`, visualization passes and feature passes apply is described in <<rendering-order>>.
 
-===== Data Layer
+===== Feature Type
 
-.DataLayer class
+.FeatureType class
 [cols="3,4,3",width="90%",options="header"]
 |===
 | Name | Definition | Data type and value
-| id | Identifier of data layers | string
-| type | Data type of data layers | enumeration: map, vector, coverage
+| id | Identifier of the feature type | string
+| type | Kind of feature type | enumeration: map, vector, gridCell
 |===
+
+The `type` is `vector` for features with vector geometries, `gridCell` for the cells of a gridded coverage, and `map` for cells that are ready to draw as they are, with the sRGB color in fields `r`, `g` and `b` and optionally an opacity in `a`, such as a map from OGC API - Maps or natural-color imagery already scaled to sRGB.
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers
 ====
 [source,cscss]
 ----
-[dataLayer.type = vector]
+[featureType.type = vector]
 {
    // Display vector layers at 60% opacity by default
    opacity: 0.6;
 
-   [dataLayer.id = 'Landuse']
+   [featureType.id = 'Landuse']
    {
       // Except for Landuse that should show at 80% opacity
       opacity: 0.8;
    }
 
    // In CSCSS, the <layerid> syntax is equivalent
-   // to [dataLayer.id = '<layerid>']
+   // to [featureType.id = '<layerid>']
    Roads
    {
       opacity: 1.0; // and roads at 100% opacity
@@ -743,8 +745,8 @@ The order in which `zOrder`, visualization passes and feature passes apply is de
 ////
 TODO: In other req classes:
 
-* dataLayer.features                    -- for advanced comparison of feature against all other features
-* dataLayer.featuresGeometry            -- for advanced comparison of feature against all other features
+* featureType.features                    -- for advanced comparison of feature against all other features
+* featureType.featuresGeometry            -- for advanced comparison of feature against all other features
 * feature.geometry                      -- for spatial operators
 ////
 
@@ -753,8 +755,8 @@ TODO: In other req classes:
 ====
 [%metadata]
 identifier:: /req/core/layers
-part:: An Encoding SHALL support defining expressions using the `dataLayer` System Identifier and its `id` and `type` properties.
-part:: A Renderer SHALL support resolving the `id` property of the `dataLayer` System Identifier to the identifier of the data layer being portrayed, and its `type` property to the type of that data layer (`map`, `vector` or `coverage`).
+part:: An Encoding SHALL support defining expressions using the `featureType` System Identifier and its `id` and `type` properties.
+part:: A Renderer SHALL support resolving the `id` property of the `featureType` System Identifier to the identifier of the feature type being portrayed, and its `type` property to the kind of that feature type (`map`, `vector` or `gridCell`).
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -1368,21 +1370,21 @@ Together, they give the following order, where the elements of a feature (fill, 
 
 * For each visualization pass, in increasing order (<<req-core-passes>>):
 ** For each `zOrder`, in increasing order (<<req-core-z-order>>), taken from feature pass 0 (<<req-vector-feature-passes>>):
-*** For each data layer, its features and coverage cells with that `zOrder`:
+*** For each feature type, its features and coverage cells with that `zOrder`:
 **** If a rule that tests `feature.pass` selects one of those features, feature by feature (<<req-vector-feature-passes>>):
 ***** For each feature, each of its feature passes in increasing order: its fill, casing, main stroke, center line and marker.
 **** Otherwise, element by element:
 ***** The fills of all those features, then their casings, main strokes, center lines and markers (<<req-vector-stroke>>, <<req-vector-marker>>, <<req-casing-casing>>, <<req-casing-center>>).
 * Labels, on top of all features and coverage cells (<<rc-labels>>).
 
-NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all data layers are drawn in a pass before the next pass begins. Data layers whose features are drawn feature by feature and data layers drawn element by element can share a `zOrder`, each being drawn in its own way.
+NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all feature types are drawn in a pass before the next pass begins. Feature types whose features are drawn feature by feature and feature types drawn element by element can share a `zOrder`, each being drawn in its own way.
 
 .Cartographic Symbology Visual Ordering Constructs
 [width="90%",options="header"]
 |===
 | Construct          | Construct type                   | Data type |Behavior description
 | zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
-| pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of data layers
+| pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of feature types
                                                                       more than once with different symbolization,
                                                                       or after whole map drawn in previous pass
 | pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
@@ -1401,7 +1403,7 @@ In each pass, the selectors are evaluated with `viz.pass` set to that pass, and 
 ====
 [%metadata]
 identifier:: /req/core/passes
-part:: A Renderer SHALL support rendering visualization pass 0 and each visualization pass whose number a selector of the style compares `viz.pass` to with the `=` operator, in increasing order, drawing all data layers in a pass before the next pass begins.
+part:: A Renderer SHALL support rendering visualization pass 0 and each visualization pass whose number a selector of the style compares `viz.pass` to with the `=` operator, in increasing order, drawing all feature types in a pass before the next pass begins.
 part:: A Renderer SHALL support resolving the Symbolizer of a feature or coverage cell in each visualization pass from all the StylingRules that select it with `viz.pass` set to that pass, using the same default values in every pass.
 part:: A Renderer SHALL support portraying every feature and coverage cell in visualization pass 0, as specified by <<req-core-symbolizer>>.
 part:: A Renderer SHALL support portraying a feature or coverage cell in a visualization pass other than 0 only if at least one StylingRule that selects it in that pass sets a Symbolizer property and has a `selector`, or a parent rule with a `selector`, that refers to `viz.pass`.

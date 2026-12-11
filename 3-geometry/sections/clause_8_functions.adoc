@@ -73,16 +73,16 @@ class Feature
 
 Feature : geometry: Geometry
 
-DataLayer : features: Feature[*]
-DataLayer : featuresGeometry: Geometry[*]
+FeatureType : features: Feature[*]
+FeatureType : featuresGeometry: Geometry[*]
 
 SystemIdentifierExpression : feature.geometry
-SystemIdentifierExpression : dataLayer.featuresGeometry
+SystemIdentifierExpression : featureType.featuresGeometry
 
 SystemIdentifierExpression --> Feature
-DataLayer *-- Geometry
-DataLayer *-- Feature
-DataLayer --o Geometry
+FeatureType *-- Geometry
+FeatureType *-- Feature
+FeatureType --o Geometry
 Feature *-- Geometry
 ....
 

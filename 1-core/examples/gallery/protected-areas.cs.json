@@ -18,7 +18,7 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.id"
+                "sysId": "featureType.id"
               },
               "ProtectedAreas"
             ]
@@ -27,7 +27,7 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.type"
+                "sysId": "featureType.type"
               },
               "vector"
             ]

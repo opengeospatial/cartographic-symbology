@@ -9,7 +9,7 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.id"
+                "sysId": "featureType.id"
               },
               "Landcover"
             ]

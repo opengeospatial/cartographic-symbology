@@ -12,7 +12,7 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.id"
+                "sysId": "featureType.id"
               },
               "sentinel2-l2a"
             ]
@@ -21,9 +21,9 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.type"
+                "sysId": "featureType.type"
               },
-              "coverage"
+              "gridCell"
             ]
           }
         ]
