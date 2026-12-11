@@ -15,7 +15,7 @@ Symbolizer "1" *-- "0..1" Label : label
 Label --|> MultiGraphic
 Label *-- LabelPlacement : placement
 
-LabelPlacement : at: Place [1..*]
+LabelPlacement : at: Place [0..*]
 LabelPlacement : turnsWithLine: boolean
 LabelPlacement : priority: number
 LabelPlacement : minSpacing: number
