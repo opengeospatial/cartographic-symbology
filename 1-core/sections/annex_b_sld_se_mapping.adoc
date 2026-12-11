@@ -1013,10 +1013,10 @@ version="1.0.0">
 | TextManipulationFunctions    | `<ogc:Function>`
 | casei                        | `<ogc:Function>`
 | accenti                      | `<ogc:Function>`
-| lowerCase                    | `<ogc:Function>`
-| upperCase                    | `<ogc:Function>`
-| concatenate                  | `<ogc:Function>`
-| substitute                   | `<ogc:Function>`
+| lower                        | `<ogc:Function>`
+| upper                        | `<ogc:Function>`
+| concat                       | `<ogc:Function>`
+| replace                      | `<ogc:Function>`
 | format                       | `<ogc:Function>`
 |===
 

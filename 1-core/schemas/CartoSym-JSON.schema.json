@@ -1124,7 +1124,7 @@
       "enum": [ "+", "-", "*", "/", "^", "%", "div" ]
     },
     "characterOperators": {
-      "enum": [ "casei", "accenti", "lowerCase", "upperCase", "concatenate", "substitute", "format" ]
+      "enum": [ "casei", "accenti", "lower", "upper", "concat", "replace", "format" ]
     },
     "operation": {
       "$comment": "Checks an object with an op: an operator of this Part against its own definition, any other op as a function call.",
@@ -1141,9 +1141,9 @@
         { "if": { "properties": { "op": { "enum": [ "+", "-", "*", "/", "^", "%", "div" ] } } }, "then": { "$ref": "#/$defs/arithmeticExpression" } },
         { "if": { "properties": { "op": { "const": "casei" } } }, "then": { "$ref": "#/$defs/casei" } },
         { "if": { "properties": { "op": { "const": "accenti" } } }, "then": { "$ref": "#/$defs/accenti" } },
-        { "if": { "properties": { "op": { "enum": [ "lowerCase", "upperCase" ] } } }, "then": { "$ref": "#/$defs/lowerUpperCase" } },
-        { "if": { "properties": { "op": { "const": "concatenate" } } }, "then": { "$ref": "#/$defs/concatenate" } },
-        { "if": { "properties": { "op": { "const": "substitute" } } }, "then": { "$ref": "#/$defs/substitute" } },
+        { "if": { "properties": { "op": { "enum": [ "lower", "upper" ] } } }, "then": { "$ref": "#/$defs/lowerUpper" } },
+        { "if": { "properties": { "op": { "const": "concat" } } }, "then": { "$ref": "#/$defs/concat" } },
+        { "if": { "properties": { "op": { "const": "replace" } } }, "then": { "$ref": "#/$defs/replace" } },
         { "if": { "properties": { "op": { "const": "format" } } }, "then": { "$ref": "#/$defs/format" } },
         { "if": { "properties": { "op": { "const": "?:" } } }, "then": { "$ref": "#/$defs/conditionalExpression" } },
         { "if": { "properties": { "op": { "const": "." } } }, "then": { "$ref": "#/$defs/memberAccess" } },
@@ -1587,13 +1587,13 @@
         }
       }
     },
-    "lowerUpperCase": {
+    "lowerUpper": {
       "type": "object",
       "required": [ "op", "args" ],
       "properties": {
          "op": {
            "type": "string",
-           "enum": [ "lowerCase", "upperCase" ]
+           "enum": [ "lower", "upper" ]
          },
          "args": {
            "type": "array",
@@ -1603,14 +1603,14 @@
          }
       }
     },
-    "concatenate": {
+    "concat": {
       "type": "object",
       "required": [ "op", "args" ],
       "properties":
       {
          "op": {
            "type": "string",
-           "enum": [ "concatenate" ]
+           "enum": [ "concat" ]
          },
          "args": {
            "type": "array",
@@ -1619,14 +1619,14 @@
          }
       }
     },
-    "substitute": {
+    "replace": {
       "type": "object",
       "required": [ "op", "args" ],
       "properties":
       {
          "op": {
            "type": "string",
-           "enum": [ "substitute" ]
+           "enum": [ "replace" ]
          },
          "args": {
            "type": "array",
@@ -1732,7 +1732,7 @@
               "like", "between", "in", "isNull",
               "casei", "accenti",
               "contains", "startsWith", "endsWith",
-              "lowerCase", "upperCase", "concatenate", "substitute", "format",
+              "lower", "upper", "concat", "replace", "format",
               "a_containedBy", "a_contains", "a_equals", "a_overlaps",
               "div"
             ]

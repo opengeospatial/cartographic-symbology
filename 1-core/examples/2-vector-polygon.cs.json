@@ -263,6 +263,32 @@
               },
               "nestedRules": [
                 {
+                  "$comment": "No text for a feature without a name: a NULL text would show <null>",
+                  "selector": {
+                    "op": "isNull",
+                    "args": [
+                      {
+                        "property": "name"
+                      }
+                    ]
+                  },
+                  "symbolizer": {
+                    "marker": {
+                      "alter": true,
+                      "elements": [
+                        {
+                          "index": 0,
+                          "value": {
+                            "type": "Text",
+                            "alter": true,
+                            "text": ""
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
                   "$comment": "Add icons at centroid based on land cover class property",
                   "selector": {
                     "op": "=",

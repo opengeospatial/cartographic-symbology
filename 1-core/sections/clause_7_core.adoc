@@ -93,7 +93,7 @@ identifier:: /req/core/rules
 part:: An Encoding SHALL support individually storing and preserving the order of each StylingRule constituting a Style.
 part:: A Renderer SHALL support considering in order each individual StylingRule constituting a style.
 part:: The Symbolizer properties specified in a StylingRule appearing later in a Style's list of rules and whose Selector
-evaluates to true SHALL be interpreted as overriding all Symbolizer properties set by earlier rules.
+selects the feature or coverage cell SHALL be interpreted as overriding all Symbolizer properties set by earlier rules.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -105,7 +105,7 @@ include::../examples/requirements/core-rules.adoc[]
 === Styling Rules
 
 A StylingRule specifies that a particular Symbolizer (defining how to portray data) should be applied if the rule is selected based on a Selector expression (e.g., feature-property conditions or map scales).
-A StylingRule can contain nested rules, which will only be applied if the the parent rule's Selector is evaluated to true, and whose Symbolizers will inherit from and override the parent StylingRule's Symbolizer.
+A StylingRule can contain nested rules, which will only be applied if the parent rule's Selector selects the feature or coverage cell, and whose Symbolizers will inherit from and override the parent StylingRule's Symbolizer.
 
 ////
 Do we need these? Should the style metadata be included in Core requirements class?
@@ -174,7 +174,7 @@ Roads    // Selector for this second rule
 [%metadata]
 identifier:: /req/core/selector
 part:: An Encoding SHALL support defining an optional `selector` for a StylingRule as an Expression evaluating to a boolean value.
-part:: A Renderer SHALL support applying the Symbolizer of a StylingRule to a feature or coverage cell only if the rule has no `selector` or if its `selector` evaluates to true for that feature or coverage cell.
+part:: A Renderer SHALL support applying the Symbolizer of a StylingRule to a feature or coverage cell only if the rule has no `selector` or if its `selector` evaluates, for that feature or coverage cell, to a value other than NULL, `false`, 0, the empty string or an empty array.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -183,7 +183,9 @@ part:: A Renderer SHALL support applying the Symbolizer of a StylingRule to a fe
 include::../examples/requirements/core-selector.adoc[]
 ====
 
-NOTE: A `selector` evaluating to null does not evaluate to true, so it does not select the feature or coverage cell, the same as a `selector` evaluating to false.
+NOTE: A `selector` evaluating to NULL does not select the feature or coverage cell, the same as a `selector` evaluating to `false`.
+
+NOTE: A `selector` made of a single data property, such as `[name]`, selects the features whose value for it is none of these. So `[name] { label: ... }` labels only the features that have a name, where without the selector a Text whose `text` is NULL would show `<null>` (<<table-parameter-values-null>>). For a number, `[x is not null]` is the better test, since `[x]` also leaves out the features whose `x` is 0, such as a place at an elevation of 0 m.
 
 [[req-core-nested]]
 ==== StylingRule `nestedRules` property
@@ -862,6 +864,37 @@ The basic data types are named after the types that the `/functions` resource of
 Other data types, such as Color, enumerations, arrays and the classes in the UML diagrams, are named after their classes.
 
 The `round`, `floor` and `ceil` functions of the <<rc-math,Math Functions>> requirements class return an `integer`, so they can be used to convert a `number` to an `integer`. When `x` is NaN or infinite, or the result is outside the range of an `integer`, they return NULL.
+
+[[values-as-text]]
+===== Values as text
+
+Where a `string` is expected, such as the `text` of a Text or a `string` parameter of a Function, a value of another data type is converted to text as given in <<table-values-as-text>>.
+The text is meant to be read on a map, not parsed: text inside an array or an instance is not quoted.
+A NULL value is not converted: <<req-parameter-values-null>> gives the value of a Symbolizer property whose Expression evaluates to NULL, and each Function says what it returns for a NULL argument.
+
+[[table-values-as-text]]
+.A value converted to text
+[width="90%",options="header"]
+|===
+| Value | As text | Example (CartoSym-CSS value, then its text)
+| `string` | the text itself | `'Rondane'`: `Rondane`
+| `integer`, or a `number` without a fractional part in the range of an `integer` | its decimal digits, preceded by `-` if it is negative, without a decimal point | `2614`: `2614`; `-3.0`: `-3`
+| Any other `number` | the shortest decimal form that reads back as the same number | `0.1`: `0.1`; `-2.25`: `-2.25`
+| `boolean` | `true` or `false` | `true`: `true`
+| Enumeration value | its name | `left`: `left`
+| Array | its elements as text, separated by `, `; an element that is itself an array is enclosed in `[ ]`, one that is an instance in `{ }` | `(1, (2, 3))`: `1, [ 2, 3 ]`
+| Instance | its members as `name: value`, sorted by name, separated by `, `, with arrays and instances in its members enclosed as in an array | `{ b: 'x', a: 1 }`: `a: 1, b: x`
+| Geometry | `<geometry>` |
+| NULL, inside an array or an instance | `<null>` | `(1, null, 3)`: `1, <null>, 3`
+|===
+
+[[req-core-text-conversion]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/text-conversion
+part:: A Renderer SHALL support converting a value of a data type other than `string`, where a `string` is expected, to the text given in <<table-values-as-text>>.
+====
 
 [[literal-expressions]]
 ==== Literal Expressions

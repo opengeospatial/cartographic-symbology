@@ -143,10 +143,10 @@ interface TextManipulationFunctions
 TextManipulationFunctions --|> Function : standard functions
 TextManipulationFunctions : casei(string s) string
 TextManipulationFunctions : accenti(string s) string
-TextManipulationFunctions : lowerCase(string s) string
-TextManipulationFunctions : upperCase(string s) string
-TextManipulationFunctions : concatenate(string a, string b) string
-TextManipulationFunctions : substitute(string s, string a, string b) string
+TextManipulationFunctions : lower(string s) string
+TextManipulationFunctions : upper(string s) string
+TextManipulationFunctions : concat(string a, string b, ...) string
+TextManipulationFunctions : replace(string s, string a, string b) string
 TextManipulationFunctions : format(string f, ...) string
 @enduml
 ....
@@ -157,10 +157,10 @@ TextManipulationFunctions : format(string f, ...) string
 | Name               | Parameters                     | Return type  | Definition
 | casei              | (string s)                     | string       | `s` made suitable for case-insensitive comparison
 | accenti            | (string s)                     | string       | `s` with accents stripped and diacritics folded
-| lowerCase          | (string s)                     | string       | `s` converted to lowercase
-| upperCase          | (string s)                     | string       | `s` converted to uppercase
-| concatenate        | (string a, string b)           | string       | `a` followed by `b`
-| substitute         | (string s, string a, string b) | string       | `s` with occurrences of `a` replaced by `b`
+| lower              | (string s)                     | string       | `s` converted to lowercase
+| upper              | (string s)                     | string       | `s` converted to uppercase
+| concat             | (string a, string b, ...)      | string       | The arguments joined in order, with nothing added between them; NULL if any argument is NULL
+| replace            | (string s, string a, string b) | string       | `s` with occurrences of `a` replaced by `b`
 | format             | (string f, ...)                | string       | The remaining arguments formatted according to the format string `f`
 |===
 
