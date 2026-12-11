@@ -1,0 +1,33 @@
+[[req-vector-stroke]]
+==== Symbolizer `stroke` property
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/vector/stroke
+part:: An Encoding SHALL support defining a `stroke` Symbolizer property as an object including a `color` and a units of measure-qualified ("uom-qualified") `width`.
+part:: A Renderer SHALL support drawing the stroke of vector geometry based on a `stroke` property specifying a `color` and a uom-qualified `width`.
+part:: A Renderer SHALL support drawing strokes with round joins at their vertices.
+part:: A Renderer SHALL support drawing nothing for a stroke whose `width` is 0 or less.
+part:: A Renderer SHALL support drawing, within a single visualization pass, the strokes of all features of a data layer with the same `zOrder` on top of the fills of all those features, unless those features are drawn feature by feature (<<req-vector-feature-passes>>).
+part:: A Renderer SHALL support drawing no stroke, and neither a casing nor a center line (<<rc-casing>>), for a `stroke` property set to `null`.
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/vector/stroke`, in CartoSym-CSS
+====
+include::../examples/requirements/vector-stroke.adoc[]
+====
+
+[[req-vector-stroke-cap]]
+==== Stroke `cap` property
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/vector/stroke-cap
+part:: An Encoding SHALL support defining a `cap` property of a StrokeStyling object as one of `butt`, `round` or `square`.
+part:: A Renderer SHALL support drawing the ends of open lines with the cap given by the `cap` property of the stroke (as `stroke-linecap` in SVG and SE 1.1): with `butt`, the stroke ends at the end of the line; with `round`, a half circle whose diameter is the width of the stroke is added at the end; with `square`, the stroke is extended beyond the end by half its width.
+part:: A Renderer SHALL support drawing round caps for a stroke without a `cap` property.
+part:: A Renderer SHALL support drawing the casing and the center line of a stroke (<<rc-casing>>) with the cap of the main stroke when their own StrokeStyling has no `cap` property.
+====

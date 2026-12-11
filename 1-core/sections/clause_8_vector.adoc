@@ -5,7 +5,7 @@ This requirements class adds support for defining how to Fill and render the Str
 In addition, it defines the ability to specify a Marker consisting of one or more Graphic, to be
 rendered at the exact location of point geometry and, where its placement says so, at the vertices of line geometry or at the centroid of polygon geometry.
 
-include::../requirements/rc-vector.adoc[tag=class]
+include::../requirements/rc-vector.adoc[]
 
 === Vector Symbolizer
 
@@ -79,7 +79,7 @@ In addition, this requirements class defines the `feature` System Identifier, wh
 | featuresGeometryDimension | Dimension of feature geometry (if same for all features) | 0 (points), 1 (lines), 2 (polygons), 3 (polyhedrons), `null` (mixed)
 |===
 
-include::../requirements/rc-vector.adoc[tag=feature-passes]
+include::../requirements/rc-vector-feature-passes.adoc[]
 
 === Colors
 
@@ -129,7 +129,7 @@ Separate conformance classes can extend this Fill class with additional properti
 | opacity | Opacity of the fill | number  | 0..1
 |===
 
-include::../requirements/rc-vector.adoc[tag=fill]
+include::../requirements/rc-vector-fill.adoc[]
 
 === Stroke
 
@@ -180,9 +180,7 @@ A Stroke object inherits from a base _StrokeStyling_ class, which is re-used in 
 | square     | The stroke is extended beyond the end of the line by half its width
 |===
 
-include::../requirements/rc-vector.adoc[tag=stroke]
-
-include::../requirements/rc-vector.adoc[tag=stroke-cap]
+include::../requirements/rc-vector-stroke.adoc[]
 
 [[graphical-units-of-measure]]
 === Graphical Units of Measure
@@ -226,7 +224,7 @@ Consequently, either the unit of measure is determined through the uom code dire
 (e.g., an uom code defined at the Symbolizer level implies that this unit is applied for all sizing and positioning values inside the Symbolizer).
 ////
 
-include::../requirements/rc-vector.adoc[tag=units]
+include::../requirements/rc-vector-units.adoc[]
 
 === Marker
 
@@ -336,9 +334,7 @@ or by a three-dimensional cube. The GraphicSize properties are documented in the
 | y         | Vertical position    | number (uom-qualified) | 1
 |===
 
-include::../requirements/rc-vector.adoc[tag=marker]
-
-include::../requirements/rc-vector.adoc[tag=graphics]
+include::../requirements/rc-vector-marker.adoc[]
 
 === Dot Graphic
 
@@ -380,7 +376,7 @@ A Dot inherits from a Shape class allowing to define a `stroke` which controls t
 | stroke     | Stroke with which to render the shape outline | Stroke | 0..1
 |===
 
-include::../requirements/rc-vector.adoc[tag=dot]
+include::../requirements/rc-vector-dot.adoc[]
 
 === Image Graphic
 
@@ -437,7 +433,7 @@ The actual image content is defined by a Resource, which can be specified by one
 | sprite         | Name of source sprite file                  | string   | 0..1
 |===
 
-include::../requirements/rc-vector.adoc[tag=image]
+include::../requirements/rc-vector-image.adoc[]
 
 === Text Graphic
 
@@ -547,8 +543,4 @@ The FontClass describes the font properties to apply for the rendering of a text
 (a) Any number of FontFamily parameters may be given and they are assumed to be in preferred order. (b) The size unit is specified by the uom code if defined or by the innermost parent unit of measure definition otherwise.  
 ////
 
-include::../requirements/rc-vector.adoc[tag=text]
-
-include::../requirements/rc-vector.adoc[tag=fonts]
-
-include::../requirements/rc-vector.adoc[tag=font-inheritance]
+include::../requirements/rc-vector-text.adoc[]

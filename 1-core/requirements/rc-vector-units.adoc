@@ -1,0 +1,14 @@
+[[req-vector-units]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/vector/units
+part:: An Encoding SHALL support qualifying distance properties identified as "uom-qualified" with a unit of measure (pixel, millimeter, centimeter, inch, point, em, percentage, meter, foot).
+part:: A Renderer SHALL support applying the appropriate unit transformation when rendering elements specifying a uom-qualified distances.
+====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/vector/units`, in CartoSym-CSS
+====
+include::../examples/requirements/vector-units.adoc[]
+====
