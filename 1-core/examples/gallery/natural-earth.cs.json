@@ -5538,6 +5538,7 @@
         ]
       },
       "symbolizer": {
+        "$comment": "Natural Earth names the whole range Kjølen, a name Norwegians use only for its northern part",
         "visibility": true,
         "zOrder": 64,
         "fill": {
@@ -5551,7 +5552,22 @@
             {
               "type": "Text",
               "text": {
-                "property": "name"
+                "op": "?:",
+                "args": [
+                  {
+                    "op": "=",
+                    "args": [
+                      {
+                        "property": "name"
+                      },
+                      "KJØLEN MOUNTAINS"
+                    ]
+                  },
+                  "SCANDINAVIAN MOUNTAINS",
+                  {
+                    "property": "name"
+                  }
+                ]
               },
               "font": {
                 "face": "Times New Roman",
