@@ -35,8 +35,8 @@ ArithmeticOperator : pow
 | neg      | Arithmetic negation | number            | 1..1
 | mul      | Multiplication   | number               | 1..1
 | div      | Division         | number               | 1..1
-| intDiv   | Integer Division | number               | 1..1
-| mod      | Modulus          | number               | 1..1
+| integral division | Integral division | number     | 1..1
+| modulo   | Modulo           | number               | 1..1
 | pow      | Power            | number               | 1..1
 |===
 

@@ -14,7 +14,7 @@ include::../requirements/rc-parameter-values.adoc[]
 === Requirements Class "Any right-hand operands"
 ==== Overview
 
-This requirements class removes the restriction that right-hand side operands of RelationExpressions are limited to LiteralExpressions.
+This requirements class removes the restriction that right-hand side operands of relational operation expressions are limited to LiteralExpressions.
 For expressions encoded using CQL2, it is analogous to the _CQL2 Property-Property comparison_ requirements class.
 
 ==== Requirements
