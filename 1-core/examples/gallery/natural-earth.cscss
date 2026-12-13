@@ -329,9 +329,10 @@ ne_10m_geography_regions_polys
    visibility: true;
    fill: { opacity: 0 };
    stroke: { width: 0 };
+   // Natural Earth names the whole range Kjølen, a name Norwegians use only for its northern part
    label: { elements: [
       Text {
-         text: name,
+         text: name = 'KJØLEN MOUNTAINS' ? 'SCANDINAVIAN MOUNTAINS' : name,
          font: { face: 'Times New Roman'; size: 12; italic: true; color: papayaWhip; outline: { size: 3, color: black, opacity: 0.35 } },
          alignment: { center, middle }
       }
