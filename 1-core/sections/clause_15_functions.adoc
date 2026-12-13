@@ -122,7 +122,7 @@ ArrayRelationFunctions --> ArrayExpression
 | Name            | Parameters         | Return type  | Definition
 | a_containedBy   | (array a, array b) | boolean      | True if every element of `a` is also an element of `b`
 | a_contains      | (array a, array b) | boolean      | True if every element of `b` is also an element of `a`
-| a_equals        | (array a, array b) | boolean      | True if `a` and `b` have the same elements in the same order
+| a_equals        | (array a, array b) | boolean      | True if `a` and `b` have the same elements
 | a_overlaps      | (array a, array b) | boolean      | True if `a` and `b` have at least one element in common
 |===
 
