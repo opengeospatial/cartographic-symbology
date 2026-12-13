@@ -2,7 +2,7 @@
 [[rc-table-random-dot-fills]]
 
 [requirements_class]
-.Density random dot fills
+.Density Random Dot Fills
 ====
 [%metadata]
 identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/random-dot-fills

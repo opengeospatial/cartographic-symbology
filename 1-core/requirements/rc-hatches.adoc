@@ -2,7 +2,7 @@
 [[rc-table-hatches]]
 
 [requirements_class]
-.Hatch fills
+.Hatch Fills
 ====
 [%metadata]
 identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/hatches

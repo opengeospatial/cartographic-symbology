@@ -1,10 +1,10 @@
 // NOTE: Including an extra heading level for conformance class alone in their section
-==== Functions
+==== Function Expressions
 
 [[rc-table-functions]]
 
 [requirements_class]
-.Functions
+.Function Expressions
 ====
 [%metadata]
 identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/functions
