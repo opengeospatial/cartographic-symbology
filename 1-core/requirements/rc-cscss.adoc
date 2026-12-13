@@ -86,6 +86,17 @@ part:: A Consumer SHALL support parsing C-style multi-line comments (between `/\
 part:: A Renderer SHALL support ignoring comments when interpreting a style sheet.
 ====
 
+[[rec-cscss-comments]]
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/cscss/comments
+part:: A Producer converting a style from CartoSym-CSS to CartoSym-JSON SHOULD keep the comments on the lines just before a styling rule as the `$comment` of that rule, and the comments on the lines just before a symbolizer property assignment as the `$comment` of the symbolizer of its rule.
+part:: A Producer converting a style from CartoSym-JSON to CartoSym-CSS SHOULD write the `$comment` of a styling rule as a comment just before that rule, and the `$comment` of a symbolizer as a comment just before the first property assignment of its rule.
+====
+
+NOTE: Comments can appear anywhere in a style sheet, and CartoSym-JSON has no place for most of them: the other comments can be lost in a conversion. Several comments kept as one `$comment` can be separated by line breaks.
+
 [[req-cscss-variables]]
 ==== Variables
 
