@@ -529,7 +529,7 @@ Month : december
 One specific type of identifier expressions use System Identifiers.
 A System Identifier refers to an internal state of the system, or a particular aspect of the data being portrayed.
 
-This requirements class defines three System Identifiers, each referring to an object: `viz`, the Visualization being rendered; `dataLayer`, the DataLayer being portrayed; and `capabilities`, the Capabilities of the Renderer. The properties of these objects are accessed with a dot, for example `viz.sd` or `dataLayer.id` in CartoSym-CSS and CartoSym-JSON. The subsections below describe each of them, with a table of the properties of its class.
+This requirements class defines four System Identifiers, each referring to an object: `viz`, the Visualization being rendered; `dataLayer`, the DataLayer being portrayed; `capabilities`, the Capabilities of the Renderer; and `vendor`, the identifiers defined by <<vendor-extensions,vendor extensions>>. The properties of these objects are accessed with a dot, for example `viz.sd` or `dataLayer.id` in CartoSym-CSS and CartoSym-JSON. The subsections below describe each of them, with a table of the properties of its class.
 
 [[req-core-expressions-system-identifiers]]
 [requirement]
@@ -1345,7 +1345,7 @@ NOTE: A property set to `null` by a selected StylingRule is set, so the default 
 [[vendor-extensions]]
 === Vendor Extensions
 
-This core requirements class specifies two ways to extend the model to custom vendor extensions. First, new Symbolizer properties can be defined. Second, System Identifiers can be extended with new identifiers and capabilities (see the Vendor extensions subsection of System Identifiers).
+This core requirements class specifies two ways to extend the model to custom vendor extensions. First, new properties can be defined, on a Symbolizer or on any other object of the model (for example a Fill, a Stroke, a Graphic or a Font). Second, System Identifiers can be extended with new identifiers and capabilities (see the Vendor extensions subsection of System Identifiers).
 
 In both cases, the vendor extension needs to be prefixed with: `vendor.<vendor name>` followed by the custom property or identifier name.
 
