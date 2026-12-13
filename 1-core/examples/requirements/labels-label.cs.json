@@ -85,7 +85,7 @@
           "symbolizer": {
             "visibility": true,
             "label": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Text",
                   "text": {

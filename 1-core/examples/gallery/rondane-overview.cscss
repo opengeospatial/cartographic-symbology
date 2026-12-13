@@ -10,7 +10,7 @@ Municipalities
    opacity: 0.3686275;
    marker: null;
 
-   label: { elements: [ Text { text: name,
+   label: { graphics: [ Text { text: name,
                                alignment: center middle,
                                font: { face: 'Tahoma',
                                        size: 14 pt,
@@ -119,7 +119,7 @@ ProtectedAreas
    zOrder: 87;
    [class = 'nationalPark']
    {
-      label: { elements: [ Text {
+      label: { graphics: [ Text {
                      text: name,
                      font: { face: 'Times New Roman',
                      size: 12 pt,
@@ -143,7 +143,7 @@ Places
 
    [type = 'mountain' and elevation >= 2100]
    {
-      label: { elements: [
+      label: { graphics: [
          Dot { color: white, size: 10 },
          Dot { color: darkOrange, size: 6 },
          Text { text: name,

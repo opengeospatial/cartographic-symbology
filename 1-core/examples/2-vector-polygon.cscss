@@ -39,7 +39,7 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
          // Change stroke width to 2 pixels
          stroke.width: 2.0 px;
          // Add a text marker (positioned at centroid + horizontal offset) showing name property
-         marker: {elements: [
+         marker: {graphics: [
             Text(
                position: 20 0; // Offset 20 pixels to the right
                text: name;
@@ -56,11 +56,11 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
          ];
          placement: { at: [ centroids ] } };
          // No text for a feature without a name: a NULL text would show <null>
-         [name is null] { marker.elements[0].text: ''; }
+         [name is null] { marker.graphics[0].text: ''; }
          // Add icons at centroid based on land cover class property
          [class = 'bog']
          {
-            marker.elements[1]:
+            marker.graphics[1]:
                Image {
                   image: {url: 'http://example.com/icons/bog.svg'; path: 'icons/bog.svg'; id: 'bog'; type: 'image/svg+xml'; ext: 'svg'};
                   hotSpot: 50 pc 50 pc; tint: white; blackTint: #6b5f2a; alphaThreshold: 0.1;
@@ -68,7 +68,7 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
          }
          [class = 'forest']
          {
-            marker.elements[1]:
+            marker.graphics[1]:
                Image {
                   image: {url: 'http://example.com/icons/forest.svg'; path: 'icons/forest.svg'; id: 'forest'; type: 'image/svg+xml'; ext: 'svg'};
                   hotSpot: 50 pc 50 pc; tint: white; blackTint: #2f5d2a; alphaThreshold: 0.1;
@@ -76,7 +76,7 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
          }
          [class = 'lake']
          {
-            marker.elements[1]:
+            marker.graphics[1]:
                Image {
                   image: {url: 'http://example.com/icons/lake.svg'; path: 'icons/lake.svg'; id: 'lake'; type: 'image/svg+xml'; ext: 'svg'};
                   hotSpot: 50 pc 50 pc; tint: white; blackTint: #1f4e79; alphaThreshold: 0.1;

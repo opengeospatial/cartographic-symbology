@@ -6,6 +6,6 @@ Places
    [type = 'mountain']
    {
       visibility: true;
-      marker: { elements: [ Dot { size: 6 px, color: #b8322a } ] };
+      marker: { graphics: [ Dot { size: 6 px, color: #b8322a } ] };
    }
 }

@@ -94,7 +94,7 @@
             "opacity": 0.9,
             "zOrder": 3,
             "marker": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Dot",
                   "size": {
@@ -124,7 +124,7 @@
               "symbolizer": {
                 "$comment": "Replace it with a double-Dot marker (positioned at centroid)",
                 "marker": {
-                  "elements": [
+                  "graphics": [
                     {
                       "type": "Dot",
                       "size": {
@@ -169,7 +169,7 @@
                     "$comment": "Add a Text graphic to Marker at 1:5000",
                     "marker": {
                       "alter": true,
-                      "elements": [
+                      "graphics": [
                         {
                           "index": 2,
                           "value": {

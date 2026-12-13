@@ -40,7 +40,7 @@ Roads[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 1]
          // Change stroke width to 8 meters (12 meters for the main roads)
          stroke.width: 8.0 m;
          // Add Dot at each segment end-point
-         marker: { elements: [
+         marker: { graphics: [
             Dot {
                size: 4 m; // Alias for base Shape class stroke width
                color: white;

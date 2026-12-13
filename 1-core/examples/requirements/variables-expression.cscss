@@ -7,7 +7,7 @@ Places
    [type = 'mountain']
    {
       visibility: true;
-      marker: { elements: [ Dot { size: 4 px, color: #9a958b } ] };
-      [elevation >= 1900] { marker: { elements: [ Dot { size: @dotSize, color: #b8322a } ] }; }
+      marker: { graphics: [ Dot { size: 4 px, color: #9a958b } ] };
+      [elevation >= 1900] { marker: { graphics: [ Dot { size: @dotSize, color: #b8322a } ] }; }
    }
 }
