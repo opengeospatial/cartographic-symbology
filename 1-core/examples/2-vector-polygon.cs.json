@@ -224,7 +224,7 @@
                   }
                 },
                 "marker": {
-                  "elements": [
+                  "graphics": [
                     {
                       "type": "Text",
                       "position": {
@@ -275,7 +275,7 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": [
+                      "graphics": [
                         {
                           "index": 0,
                           "value": {
@@ -302,7 +302,7 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": [
+                      "graphics": [
                         {
                           "index": 1,
                           "value": {
@@ -348,7 +348,7 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": [
+                      "graphics": [
                         {
                           "index": 1,
                           "value": {
@@ -394,7 +394,7 @@
                   "symbolizer": {
                     "marker": {
                       "alter": true,
-                      "elements": [
+                      "graphics": [
                         {
                           "index": 1,
                           "value": {

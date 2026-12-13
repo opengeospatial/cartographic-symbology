@@ -30,12 +30,12 @@ or none is. All the updates of one array within a styling rule are written in th
 This mechanism can be combined with the partial update of objects
 to only modify some properties of an object array element, or to partially modify an array inside of an object property.
 For example, the following is equivalent to the _CartoSym CSS_ representation of
-`marker.elements[1]: Text { text: "Marker" }; marker.elements[2]: Text { text: "Marker2" };`:
+`marker.graphics[1]: Text { text: "Marker" }; marker.graphics[2]: Text { text: "Marker2" };`:
 
 ```json
 "marker": {
    "alter": true,
-   "elements": [
+   "graphics": [
       {
          "index": 1,
          "value": { "type": "Text", "text": "Marker" }

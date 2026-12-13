@@ -81,7 +81,7 @@
               }
             },
             "label": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Text",
                   "text": {
@@ -193,7 +193,7 @@
               }
             },
             "label": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Text",
                   "text": {
@@ -275,7 +275,7 @@
               }
             },
             "label": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Text",
                   "text": {

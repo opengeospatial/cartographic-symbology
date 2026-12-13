@@ -67,7 +67,7 @@
               }
             },
             "label": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Text",
                   "text": {

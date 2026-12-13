@@ -12,7 +12,7 @@ Places
    [type = 'pond' or type = 'lake']
    {
       visibility: true;
-      label: { elements: [ Text { text: name, alignment: center middle,
+      label: { graphics: [ Text { text: name, alignment: center middle,
                                   font: { face: 'Arial', size: 9 pt, italic: true, color: #1f4e79 } } ] };
    }
 }

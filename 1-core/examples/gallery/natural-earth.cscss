@@ -16,7 +16,7 @@ ne_10m_admin_0_countries
    zOrder: 1;
    opacity: 0.3686275;
 
-   label: { elements: [
+   label: { graphics: [
       Text {
             text: name,
             font: {
@@ -311,7 +311,7 @@ ne_10m_populated_places
 
    [scalerank = 0]
    {
-      label: { elements: [
+      label: { graphics: [
          Dot { color: white; size: 10 },
          Dot { color: darkOrange; size: 6 },
          Text {
@@ -330,7 +330,7 @@ ne_10m_geography_regions_polys
    fill: { opacity: 0 };
    stroke: { width: 0 };
    // Natural Earth names the whole range Kjølen, a name Norwegians use only for its northern part
-   label: { elements: [
+   label: { graphics: [
       Text {
          text: name = 'KJØLEN MOUNTAINS' ? 'SCANDINAVIAN MOUNTAINS' : name,
          font: { face: 'Times New Roman'; size: 12; italic: true; color: papayaWhip; outline: { size: 3, color: black, opacity: 0.35 } },
@@ -528,7 +528,7 @@ ne_10m_geographic_lines
 {
    visibility: true;
    stroke: { color: lavenderBlush };
-   label: { elements: [
+   label: { graphics: [
       Text {
          text: name;
          font: { face: 'Tahoma'; size: 12; outline: { size: 3; opacity: 0.75; color: white } }

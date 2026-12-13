@@ -28,7 +28,7 @@
           "symbolizer": {
             "visibility": true,
             "marker": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Dot",
                   "size": {
@@ -56,7 +56,7 @@
               },
               "symbolizer": {
                 "marker": {
-                  "elements": [
+                  "graphics": [
                     {
                       "type": "Dot",
                       "size": {

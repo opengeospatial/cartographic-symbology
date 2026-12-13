@@ -13,7 +13,7 @@
       },
       "symbolizer": {
         "marker": {
-          "elements": [
+          "graphics": [
             {
               "type": "Dot",
               "size": {

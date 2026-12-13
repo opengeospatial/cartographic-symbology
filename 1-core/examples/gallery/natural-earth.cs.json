@@ -47,7 +47,7 @@
         "opacity": 0.3686275,
         "zOrder": 1,
         "label": {
-          "elements": [
+          "graphics": [
             {
               "type": "Text",
               "text": {
@@ -5487,7 +5487,7 @@
           },
           "symbolizer": {
             "label": {
-              "elements": [
+              "graphics": [
                 {
                   "type": "Dot",
                   "color": "white",
@@ -5548,7 +5548,7 @@
           "width": 0.0
         },
         "label": {
-          "elements": [
+          "graphics": [
             {
               "type": "Text",
               "text": {
@@ -6184,7 +6184,7 @@
           "color": "lavenderBlush"
         },
         "label": {
-          "elements": [
+          "graphics": [
             {
               "type": "Text",
               "text": {

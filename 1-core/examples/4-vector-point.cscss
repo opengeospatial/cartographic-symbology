@@ -11,13 +11,13 @@ Huts[dataLayer.type = 'vector' and dataLayer.featuresGeometryDimension = 0]
       opacity: 0.9;
       zOrder: 3;
       // A small Dot (positioned at the point)
-      marker: { elements: [ Dot { size: 7 px; color: #b8322a } ] };
+      marker: { graphics: [ Dot { size: 7 px; color: #b8322a } ] };
 
       // If zoomed in more than 1:10,000
       [viz.sd < 10000]
       {
          // Replace it with a double-Dot marker (positioned at centroid)
-         marker: { elements: [
+         marker: { graphics: [
             Dot {  // larger white dot underneath
                size: 14 px; // Alias for base Shape class stroke width
                position: 0 0;
@@ -32,7 +32,7 @@ Huts[dataLayer.type = 'vector' and dataLayer.featuresGeometryDimension = 0]
          [viz.sd < 5000]
          {
             // Add a Text graphic to Marker at 1:5000
-            marker.elements[2]:
+            marker.graphics[2]:
                Text {
                   position: 12 0; // Offset 12 pixels to the right
                   text: name; // Name of the cabin

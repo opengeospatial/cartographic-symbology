@@ -6,7 +6,7 @@ Places
    [type = 'mountain']
    {
       visibility: true;
-      marker: { elements: [
+      marker: { graphics: [
          Dot { size: 4 px, color: #b8322a },
          Text { text: name, alignment: center bottom, position: 0 -4,
                 font: { face: 'Arial', size: 9 pt, color: #2b2b2b } }

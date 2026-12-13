@@ -192,12 +192,12 @@
        ]
     },
     "marker": {
-       "$comment": "An expression, a MultiGraphic if it has elements, otherwise null or properties overriding those of the graphic (see graphic). Its placement says where it is drawn (/req/vector/marker).",
+       "$comment": "An expression, a MultiGraphic if it has graphics, otherwise null or properties overriding those of the graphic (see graphic). Its placement says where it is drawn (/req/vector/marker).",
        "properties": { "placement": { "$ref": "#/$defs/markerPlacement" } },
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
        "else": {
-          "if": { "type": "object", "required": [ "elements" ] },
+          "if": { "type": "object", "required": [ "graphics" ] },
           "then": { "$ref": "#/$defs/multiGraphicObject" },
           "else": {
              "anyOf": [
@@ -229,10 +229,10 @@
           { "$ref": "#/$defs/abstractGraphic" },
           {
              "type": "object",
-             "required": [ "elements" ],
+             "required": [ "graphics" ],
              "properties":
              {
-                "elements": { "$ref": "#/$defs/graphicArray" },
+                "graphics": { "$ref": "#/$defs/graphicArray" },
                 "font": { "$ref": "#/$defs/font" }
              }
           }
@@ -348,11 +348,11 @@
        }
     },
     "graphic": {
-       "$comment": "Checks a graphic against one definition: an expression, a MultiGraphic if it has elements, otherwise the graphic named by its type. Trying every kind of graphic instead, a validator could only report that none matched, not where the error is.",
+       "$comment": "Checks a graphic against one definition: an expression, a MultiGraphic if it has graphics, otherwise the graphic named by its type. Trying every kind of graphic instead, a validator could only report that none matched, not where the error is.",
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
        "else": {
-          "if": { "type": "object", "required": [ "elements" ] },
+          "if": { "type": "object", "required": [ "graphics" ] },
           "then": { "$ref": "#/$defs/multiGraphicObject" },
           "else": {
              "$comment": "A partial update (alter: true) changes only the members it lists: its type and the members required by its type are those of the graphic it alters, so they are not required again.",
