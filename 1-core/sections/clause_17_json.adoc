@@ -7,6 +7,60 @@ This requirements class defines a JSON encoding for the Cartographic Symbology L
 The primary objective of this encoding is to be readily parsable and writable by machines using a standard JSON parser.
 Styles encoded with this encoding are not easily hand-edited by cartographers.
 
+A style is encoded as a JSON object. Its `"stylingRules"` member is the array of its styling rules, in order, and its optional `"metadata"` member is an object with the Metadata properties: `id`, `title`, `description`, `authors`, `keywords` and `geoDataClasses`.
+
+Each styling rule is an object with these optional members:
+
+* `"name"`, the name of the rule;
+* `"selector"`, one boolean expression, into which the selectors that CartoSym-CSS writes one after the other are combined;
+* `"symbolizer"`, an object with one member for each Symbolizer property which the rule sets, named after the property, such as `"visibility"`, `"zOrder"`, `"fill"` or `"stroke"`;
+* `"nestedRules"`, an array of styling rules.
+
+The value of a property is a JSON string, number, boolean, array or object, or an expression. An enumeration value is a string. An instance of a class, such as a Stroke or a Fill, is an object with one member for each property it sets, without a class name; a Graphic also gives its `"type"`. A length with a unit is an object whose member is named after the unit, such as `{ "px": 2 }` or `{ "m": 0.5 }`.
+
+As in CQL2-JSON, an operation or a function call is an object with an `"op"` member and an `"args"` array, a property is referenced as `{ "property": "name" }`, and dates, timestamps, intervals and geometries are written as CQL2-JSON literals. CartoSym-JSON extends CQL2-JSON as follows:
+
+.CartoSym-JSON extensions to CQL2-JSON
+[width="90%",options="header"]
+|===
+| Expression | Encoding
+| System identifier (<<req-core-expressions-system-identifiers,/req/core/expressions-system-identifiers>>) | `{ "sysId": "viz.sd" }`
+| Variable (<<rc-variables,Variables>>) | `{ "variable": "myVariable" }`
+| Conditional expression (<<rc-conditional,Conditional Expressions>>) | `"op": "?:"`, with the condition and the two expressions as arguments
+| Member access (<<member-access-expressions>>) | `"op": "."`, with the expression and the name of the member as arguments
+| Indexing (<<member-access-expressions>>) | `"op": "[]"`, with the expression and the index as arguments
+| Arithmetic negation (<<rc-arithmetic,Arithmetic Operators>>) | `"op": "-"` with one argument
+| `in` with an empty array | `"op": "in"`, with `[]` as second argument
+| Comparison of boolean expressions | an operation as an argument of a comparison operator
+|===
+
+For example, this style draws the `Roads` data layer in gray, with a width which depends on a feature property at scales larger than 1:50,000:
+
+[source,json]
+----
+{
+   "metadata": { "title": "Roads" },
+   "stylingRules": [
+      {
+         "name": "roads",
+         "selector": { "op": "=", "args": [ { "sysId": "dataLayer.id" }, "Roads" ] },
+         "symbolizer": { "stroke": { "color": "gray", "width": { "px": 1 } } },
+         "nestedRules": [
+            {
+               "selector": { "op": "<", "args": [ { "sysId": "viz.sd" }, 50000 ] },
+               "symbolizer": {
+                  "stroke": {
+                     "alter": true,
+                     "width": { "px": { "op": "?:", "args": [ { "op": "=", "args": [ { "property": "class" }, "highway" ] }, 6, 3 ] } }
+                  }
+               }
+            }
+         ]
+      }
+   ]
+}
+----
+
 The encoding of expressions for both selectors and symbolizer parameter values in this encoding is based on the CQL2-JSON encoding.
 
 In order to represent a partial update to an object property of a symbolizer, an object with all the modified properties is
