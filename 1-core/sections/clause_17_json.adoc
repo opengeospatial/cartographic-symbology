@@ -7,7 +7,7 @@ This requirements class defines a JSON encoding for the Cartographic Symbology L
 The primary objective of this encoding is to be readily parsable and writable by machines using a standard JSON parser.
 Styles encoded with this encoding are not easily hand-edited by cartographers.
 
-A style is encoded as a JSON object. Its `"stylingRules"` member is the array of its styling rules, in order, and its optional `"metadata"` member is an object with the Metadata properties: `id`, `title`, `description`, `authors`, `keywords` and `geoDataClasses`.
+A style is encoded as a JSON object. Its `"stylingRules"` member is the array of its styling rules, in order, and its optional `"metadata"` member is an object with the Metadata properties: `id`, `title`, `description`, `authors`, `keywords` and `geoDataClasses`. It can also have `"$include"`, `"$variables"` and `"$variableControls"` members, for included style sheets, variable definitions and variable controls, which are described further below.
 
 Each styling rule is an object with these optional members:
 
