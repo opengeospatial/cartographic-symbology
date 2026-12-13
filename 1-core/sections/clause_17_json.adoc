@@ -9,6 +9,12 @@ Styles encoded with this encoding are not easily hand-edited by cartographers.
 
 The encoding of expressions for both selectors and symbolizer parameter values in this encoding is based on the CQL2-JSON encoding.
 
+A number that CartoSym-CSS writes in hexadecimal (see <<cscss-hexadecimal-numbers>>) can be written in the same form as an object
+with a `"hex"` property, such as `{ "hex": "#88888888" }`, wherever a number is expected. A color can be written as a string
+of the `#RRGGBB` form, such as `"#FF0000"`, and also as a number, either decimal (`16711680`) or hexadecimal (`{ "hex": "#FF0000" }`).
+When converting from CartoSym-CSS, a six-digit color is written as the string, and any other value written with `#` as an object
+with a `"hex"` property, so that it keeps its hexadecimal form.
+
 In order to represent a partial update to an object property of a symbolizer, an object with all the modified properties is
 specified, as well as setting the `"alter"` property to `true`. For example, the following is equivalent to the _CartoSym CSS_ representation of
 `fill.color.r: 100`, and will preserve the values of the other fill properties as well as the green and blue component of the fill color set

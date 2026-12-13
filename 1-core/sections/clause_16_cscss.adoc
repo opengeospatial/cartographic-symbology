@@ -139,7 +139,7 @@ A single quote within a text literal is written as two single quotes (`''`) or a
 [[cscss-hexadecimal-numbers]]
 ==== Hexadecimal numbers
 
-A `#` followed by hexadecimal digits is a number written in hexadecimal: `#FF` is 255. Where a color is expected, it is a color (see <<cscss-colors>>). Elsewhere it is the integer it writes, as in the rows of a `stipple` (<<rc-stipple-fills>>), where `#AAAAAAAA` is 2863311530.
+A `#` followed by hexadecimal digits is a number written in hexadecimal: `#FF` is 255. Digits that are omitted are zeros on the left, also where a color is expected: there, the number is a color (see <<cscss-colors>>). Elsewhere it is the integer it writes, as in the rows of a `stipple` (<<rc-stipple-fills>>), where `#AAAAAAAA` is 2863311530.
 
 [[cscss-operator-priority]]
 ==== Operator priority
@@ -362,9 +362,13 @@ Color values can be expressed using any of the forms allowed for instantiations,
 * `{r: 255; g: 100; b: 50;}`
 * `255 100 50`
 
-Colors can also be expressed as a hexadecimal value prefixed by a `#` symbol, as in Web CSS:
+Colors can also be expressed as a hexadecimal value prefixed by a `#` symbol, as in the full `#RRGGBB` form of Web CSS or similar:
 
 * `#FF6432`
+
+It is recommended to write a color with all six digits.
+
+CAUTION: A shorter form is padded with zeros on the left, and its digits are not doubled as in Web CSS: `#F0F` is `#000F0F`, not `#FF00FF`.
 
 Finally, colors can also be expressed as an enumeration value for https://www.w3.org/wiki/CSS/Properties/color/keywords[named web colors]:
 
