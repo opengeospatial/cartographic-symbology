@@ -469,6 +469,7 @@ HAlignment : right
 enum VAlignment
 VAlignment : top
 VAlignment : middle
+VAlignment : baseline
 VAlignment : bottom
 @enduml
 ....
@@ -509,6 +510,7 @@ This allows to display the value of feature properties with a Text Marker.
 | Name     | Definition
 | top      | Top alignment
 | middle   | Middle alignment
+| baseline | Baseline alignment
 | bottom   | Bottom alignment
 |===
 
