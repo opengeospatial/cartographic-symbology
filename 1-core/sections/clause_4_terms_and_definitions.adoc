@@ -22,13 +22,15 @@ NOTE: An OGC API collection is one data layer, or one data layer per feature typ
 NOTE: The features of one data layer can have different geometry types, such as points, lines and polygons. A style tells them apart in its selectors.
 
 === Style
-A sequence of rules of symbolizing instructions to be applied by a rendering engine on one or more features and/or coverages.
+A sequence of rules of symbolizing instructions to be applied by a renderer on one or more features and/or coverages.
 
-=== Rendering engine
-Automated process that produces graphics using a pipeline of layers and styles as inputs.
+=== Renderer
+alt:[rendering engine]
+
+Consumer that renders a style: an automated process that produces graphics using a pipeline of layers and styles as inputs.
 
 === Consumer
-Application taking a style as input, such as a rendering engine or a transcoder.
+Application taking a style as input, such as a renderer or a transcoder.
 
 === Producer
 Application generating a style, such as a style editor or a transcoder.
