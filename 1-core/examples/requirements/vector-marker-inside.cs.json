@@ -1,7 +1,7 @@
 {
   "stylingRules": [
     {
-      "$comment": "/req/vector/marker (centroids): the marker is inside the polygon, also where the centroid is not (a curved lake, a lake with islands)",
+      "$comment": "/req/vector/marker (insidePolygon): the marker is inside the polygon, also where the centroid is not (a curved lake, a lake with islands)",
       "selector": {
         "op": "=",
         "args": [
@@ -81,7 +81,7 @@
               ],
               "placement": {
                 "at": [
-                  "centroids"
+                  "insidePolygon"
                 ]
               }
             }

@@ -577,13 +577,12 @@
        }
     },
     "places": {
-       "$comment": "Where a marker or a label is placed (/req/vector/marker, /req/labels/placement); lines is for labels only.",
-       "type": "array",
-       "minItems": 1,
-       "items": { "enum": [ "points", "lines", "vertices", "interior", "first", "last", "centroids" ] }
+       "$comment": "Where a marker or a label is placed (/req/vector/marker, /req/labels/placement); alongLine is for labels only; an empty list or null places nothing.",
+       "type": [ "array", "null" ],
+       "items": { "enum": [ "points", "alongLine", "lineVertices", "polygonVertices", "lineInnerVertices", "lineStart", "lineEnd", "insidePolygon" ] }
     },
     "labelPlacement": {
-       "$comment": "Where and how a label is placed (/req/labels/placement, /req/labels/line); without at, at [ points, lines, centroids ].",
+       "$comment": "Where and how a label is placed (/req/labels/placement, /req/labels/line); without at, at [ points, alongLine, insidePolygon ].",
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
        "else": {

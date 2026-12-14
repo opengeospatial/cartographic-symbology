@@ -7,6 +7,6 @@ Roads
       visibility: true;
       stroke: { color: #b8442f; width: 1 px };
       marker: { elements: [ Text { text: '►', alignment: center middle, font: { face: 'Arial', size: 16, color: #1f4e79 } } ],
-                placement: { at: [ first, last ], turnsWithLine: true } };
+                placement: { at: [ lineStart, lineEnd ], turnsWithLine: true } };
    }
 }

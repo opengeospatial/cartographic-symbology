@@ -54,7 +54,7 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
                };
             )
          ];
-         placement: { at: [ centroids ] } };
+         placement: { at: [ insidePolygon ] } };
          // No text for a feature without a name: a NULL text would show <null>
          [name is null] { marker.elements[0].text: ''; }
          // Add icons at centroid based on land cover class property

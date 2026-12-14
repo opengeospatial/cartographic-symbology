@@ -247,7 +247,7 @@
                   ],
                   "placement": {
                     "at": [
-                      "vertices"
+                      "lineVertices"
                     ]
                   }
                 }
