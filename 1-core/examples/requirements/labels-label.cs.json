@@ -100,7 +100,7 @@
                     "size": {
                       "pt": 9
                     },
-                    "italic": true,
+                    "style": "italic",
                     "color": [
                       31,
                       78,

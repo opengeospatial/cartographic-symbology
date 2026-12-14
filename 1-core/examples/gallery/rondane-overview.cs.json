@@ -507,7 +507,7 @@
                     "size": {
                       "pt": 12
                     },
-                    "italic": true,
+                    "style": "italic",
                     "color": "papayaWhip",
                     "outline": {
                       "size": 3,

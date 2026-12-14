@@ -243,8 +243,8 @@
                         "size": {
                           "pt": 14
                         },
-                        "bold": false,
-                        "italic": true,
+                        "weight": "normal",
+                        "style": "italic",
                         "opacity": 1.0,
                         "color": [
                           31,

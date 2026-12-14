@@ -96,8 +96,8 @@
                     "size": {
                       "pt": 13
                     },
-                    "bold": true,
-                    "italic": true,
+                    "weight": "bold",
+                    "style": "italic",
                     "color": [
                       47,
                       93,
@@ -208,7 +208,7 @@
                     "size": {
                       "pt": 8.5
                     },
-                    "italic": true,
+                    "style": "italic",
                     "color": [
                       110,
                       74,
@@ -290,7 +290,7 @@
                     "size": {
                       "pt": 8.5
                     },
-                    "italic": true,
+                    "style": "italic",
                     "color": [
                       126,
                       42,
