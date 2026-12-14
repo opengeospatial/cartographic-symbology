@@ -534,7 +534,7 @@ The `font` property of a Text Graphic, of a MultiGraphic and of the Symbolizer u
 [width="90%",options="header"]
 |===
 | Name           | Definition            | Data type and value   | Multiplicity
-| face           | Face name             | string                | 0..1
+| face           | Typeface name         | string                | 0..1
 | size           | Size of the font      | UnitValue             | 0..1
 | weight         | Weight of the font    | FontWeight            | 0..1
 | style          | Style of the font     | FontStyle             | 0..1

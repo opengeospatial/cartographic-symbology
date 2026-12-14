@@ -234,7 +234,7 @@ include::../examples/requirements/vector-text.adoc[]
 ====
 [%metadata]
 identifier:: /req/vector/fonts
-part:: An Encoding SHALL support defining Fonts with a `face` property indicating the face name (also known as the font _family_), a uom-qualified `size` (in pixels when no unit is given, as for any uom-qualified property), a `weight` that is `normal` (the same as 400), `bold` (the same as 700) or a number from 1 (the thinnest) to 1000 (the heaviest), and a `style` that is `normal`, `italic` or `oblique`.
+part:: An Encoding SHALL support defining Fonts with a `face` property indicating the typeface name (also known as the font _family_), a uom-qualified `size` (in pixels when no unit is given, as for any uom-qualified property), a `weight` that is `normal` (the same as 400), `bold` (the same as 700) or a number from 1 (the thinnest) to 1000 (the heaviest), and a `style` that is `normal`, `italic` or `oblique`.
 part:: A Renderer SHALL support drawing text using the fonts specified.
 ====
 
@@ -261,7 +261,7 @@ part:: Where the font `face` has no italic face, a Renderer MAY draw an `italic`
 
 [NOTE]
 ====
-This is how the font matching of https://www.w3.org/TR/css-fonts-4/#font-matching-algorithm[CSS Fonts Module Level 4] selects a face for `font-weight` and `font-style`. With it, a Renderer whose font has only a normal and a bold face draws a `weight` above 500 in bold and any other `weight` in the normal face, which is also how a `weight` maps to the two values of SLD/SE. Fonts name their weights in different ways. These are the common names that CSS Fonts Level 4 gives, with regular, the name that many fonts use for 400:
+This is how the font matching of https://www.w3.org/TR/css-fonts-4/#font-matching-algorithm[CSS Fonts Module Level 4] selects a face for `font-weight` and `font-style`. With it, a Renderer whose font has only a normal and a bold face draws a `weight` above 500 in bold and any other `weight` in the normal face, which is also how a `weight` maps to the two values of SLD/SE. Fonts name their weights in different ways. These are the common names that CSS Fonts Level 4 gives up to 900, with regular, the name that many fonts use for 400, and extra black, a weight of 950 that some platforms define:
 
 [width="60%",options="header"]
 |===
@@ -275,10 +275,11 @@ This is how the font matching of https://www.w3.org/TR/css-fonts-4/#font-matchin
 | 700      | bold
 | 800      | extra bold (ultra bold)
 | 900      | black (heavy)
+| 950      | extra black (ultra black)
 |===
 ====
 
-NOTE: The `face` corresponds to the `font-family` of CSS Fonts (<<W3C_CSS_Fonts>>): a family that includes the faces of its different weights and styles. Unlike `font-family`, which is a list of families in order of preference, `face` names one family.
+NOTE: The `face` corresponds to the `font-family` of CSS Fonts (<<W3C_CSS_Fonts>>): a family that includes the faces of its different weights and styles. Unlike `font-family`, which is a list of families in order of preference, `face` names one family. It names the family alone, without a weight or style: `font: { face: 'Arial'; weight: bold; style: italic }`, not `font: { face: 'Arial Bold Italic' }`. Where a format names a font by family, weight and style together, as MapLibre's `text-font` does (e.g. `Open Sans Bold`), a converter builds that name from the three properties.
 // end::fonts[]
 
 // tag::font-inheritance[]
