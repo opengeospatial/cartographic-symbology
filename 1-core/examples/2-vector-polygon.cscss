@@ -38,7 +38,7 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
       {
          // Change stroke width to 2 pixels
          stroke.width: 2.0 px;
-         // Add a text marker (positioned at centroid + horizontal offset) showing name property
+         // Add a text marker (positioned inside the polygon + horizontal offset) showing name property
          marker: {elements: [
             Text(
                position: 20 0; // Offset 20 pixels to the right
@@ -54,10 +54,10 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
                };
             )
          ];
-         placement: { at: [ centroids ] } };
+         placement: { at: [ insidePolygon ] } };
          // No text for a feature without a name: a NULL text would show <null>
          [name is null] { marker.elements[0].text: ''; }
-         // Add icons at centroid based on land cover class property
+         // Add icons inside the polygon based on land cover class property
          [class = 'bog']
          {
             marker.elements[1]:

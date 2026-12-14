@@ -3,7 +3,7 @@
 
 This requirements class adds support for defining how to Fill and render the Stroke of vector geometry.
 In addition, it defines the ability to specify a Marker consisting of one or more Graphic, to be
-rendered at the exact location of point geometry and, where its placement says so, at the vertices of line geometry or at the centroid of polygon geometry.
+rendered at the exact location of point geometry and, where its placement says so, at the vertices, the start or the end of line geometry, at the vertices of polygon geometry or at a point inside it.
 
 include::../requirements/rc-vector.adoc[tag=class]
 
@@ -30,7 +30,7 @@ The following four new Symbolizer properties are defined by this requirements cl
 | Name   | Definition                                                       | Data type and value  | Multiplicity
 | fill   | Fill to fill inside of geometries                                | Fill                 | 0..1
 | stroke | Stroke to render geometry outlines                               | Stroke               | 0..1
-| marker | Marker to render at the points, vertices or centroids of the geometry, as its `placement` says | Marker | 0..1
+| marker | Marker to render at the points or vertices of the geometry or inside its polygons, as its `placement` says | Marker | 0..1
 | font   | Font of the Text graphics of the marker and label, for the properties they don't set (<<req-vector-font-inheritance>>) | Font | 0..1
 |===
 
@@ -244,15 +244,18 @@ include::../requirements/rc-vector.adoc[tag=units]
 Marker --|> MultiGraphic
 Marker : placement: MarkerPlacement [0..1]
 Marker *-- MarkerPlacement
-MarkerPlacement : at: MarkerPlace [1..*]
+MarkerPlacement : at: Place [0..*]
+MarkerPlacement : turnsWithLine: boolean [0..1]
 
-enum MarkerPlace {
+enum Place {
   points
-  vertices
-  interior
-  first
-  last
-  centroids
+  alongLine
+  lineVertices
+  polygonVertices
+  lineInnerVertices
+  lineStart
+  lineEnd
+  insidePolygon
 }
 
 MultiGraphic "1" *-- "0..*" Graphic : elements
@@ -269,17 +272,18 @@ A Marker adds where it is drawn to a MultiGraphic:
 [width="90%",options="header"]
 |===
 | Name      | Definition        | Data type and value   | Multiplicity
-| placement | Where the marker is drawn (<<req-vector-marker>>); `{ at: [ points ] }` if not set | MarkerPlacement | 0..1
+| placement | Where the marker is drawn (<<req-vector-marker>>); `{ at: [ points ], turnsWithLine: true }` if not set | MarkerPlacement | 0..1
 |===
 
 .MarkerPlacement class
 [width="90%",options="header"]
 |===
 | Name      | Definition        | Data type and value   | Multiplicity
-| at        | The places at which the marker is drawn: `points` (point geometry), `vertices` (each vertex of line geometry and of polygon rings), `interior` (the vertices of line geometry other than its first and last), `first` and `last` (the first and the last vertex of line geometry), `centroids` (the centroid of polygon geometry) | MarkerPlace | 1..*
+| at        | The places at which the marker is drawn: `points` (point geometry), `lineVertices` (each vertex of line geometry), `polygonVertices` (each vertex of polygon rings), `lineInnerVertices` (the vertices of line geometry other than its first and last), `lineStart` and `lineEnd` (the first and the last vertex of line geometry), `insidePolygon` (the centroid of polygon geometry, or a point inside the polygon where the centroid lies outside it); `alongLine` (no marker: it places a label along a line, <<req-labels-placement>>); `[ points ]` if not set; an empty list or `null` draws the marker nowhere | Place | 0..*
+| turnsWithLine | Whether the marker is turned to the direction of the line at `lineVertices`, `polygonVertices`, `lineInnerVertices`, `lineStart` and `lineEnd`; `true` if not set | boolean | 0..1
 |===
 
-The graphics of a marker are placed as a whole at each place, as for a single point.
+The graphics of a marker are placed as a whole at each place, as for a single point, and turned with the line at the vertices of lines and polygon rings unless `turnsWithLine` is `false`.
 
 A Marker inherits from a MultiGraphic which can contain multiple graphical elements:
 

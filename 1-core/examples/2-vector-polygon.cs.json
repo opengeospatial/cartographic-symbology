@@ -216,7 +216,7 @@
                 ]
               },
               "symbolizer": {
-                "$comment": "Change stroke width to 2 pixels\nAdd a text marker (positioned at centroid + horizontal offset) showing name property",
+                "$comment": "Change stroke width to 2 pixels\nAdd a text marker (positioned inside the polygon + horizontal offset) showing name property",
                 "stroke": {
                   "alter": true,
                   "width": {
@@ -256,7 +256,7 @@
                   ],
                   "placement": {
                     "at": [
-                      "centroids"
+                      "insidePolygon"
                     ]
                   }
                 }
@@ -289,7 +289,7 @@
                   }
                 },
                 {
-                  "$comment": "Add icons at centroid based on land cover class property",
+                  "$comment": "Add icons inside the polygon based on land cover class property",
                   "selector": {
                     "op": "=",
                     "args": [

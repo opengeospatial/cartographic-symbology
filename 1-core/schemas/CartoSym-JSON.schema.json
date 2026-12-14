@@ -571,15 +571,18 @@
           "type": "object",
           "properties":
           {
-             "at": {
-                "type": "array",
-                "minItems": 1,
-                "items": { "enum": [ "points", "vertices", "interior", "first", "last", "centroids" ] }
-             }
+             "at": { "$ref": "#/$defs/places" },
+             "turnsWithLine": { "$ref": "#/$defs/boolExpression" }
           }
        }
     },
+    "places": {
+       "$comment": "Where a marker or a label is placed (/req/vector/marker, /req/labels/placement); alongLine places a label but draws no marker; an empty list or null places nothing.",
+       "type": [ "array", "null" ],
+       "items": { "enum": [ "points", "alongLine", "lineVertices", "polygonVertices", "lineInnerVertices", "lineStart", "lineEnd", "insidePolygon" ] }
+    },
     "labelPlacement": {
+       "$comment": "Where and how a label is placed (/req/labels/placement, /req/labels/line); without at, at [ points, alongLine, insidePolygon ].",
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
        "else": {
@@ -587,6 +590,8 @@
           "properties":
           {
              "alter": { "type": "boolean" },
+             "at": { "$ref": "#/$defs/places" },
+             "turnsWithLine": { "$ref": "#/$defs/boolExpression" },
              "priority": { "$ref": "#/$defs/numericExpression" },
              "minSpacing": { "$ref": "#/$defs/numericExpression" },
              "maxSpacing": { "$ref": "#/$defs/numericExpression" },

@@ -1,7 +1,7 @@
 {
   "stylingRules": [
     {
-      "$comment": "/req/vector/marker: the same marker at a point (the cabin), the vertices of a line (the path), and the vertices and centroid of a polygon (the lake)",
+      "$comment": "/req/vector/marker: the same marker at a point (the cabin), the vertices of a line (the path), and the vertices of a polygon and a point inside it (the lake)",
       "selector": {
         "op": "=",
         "args": [
@@ -36,8 +36,9 @@
           "placement": {
             "at": [
               "points",
-              "vertices",
-              "centroids"
+              "lineVertices",
+              "polygonVertices",
+              "insidePolygon"
             ]
           }
         }
