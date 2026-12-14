@@ -577,7 +577,7 @@
        }
     },
     "places": {
-       "$comment": "Where a marker or a label is placed (/req/vector/marker, /req/labels/placement); alongLine is for labels only; an empty list or null places nothing.",
+       "$comment": "Where a marker or a label is placed (/req/vector/marker, /req/labels/placement); alongLine places a label but draws no marker; an empty list or null places nothing.",
        "type": [ "array", "null" ],
        "items": { "enum": [ "points", "alongLine", "lineVertices", "polygonVertices", "lineInnerVertices", "lineStart", "lineEnd", "insidePolygon" ] }
     },
