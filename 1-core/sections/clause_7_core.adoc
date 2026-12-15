@@ -38,7 +38,7 @@ StylingRule "1" *-- "0..1" Expression : selector
 
 Symbolizer : visibility: boolean[0..1]
 Symbolizer : opacity: number[0..1]
-Symbolizer : zOrder: integer[0..1]
+Symbolizer : zOrder: number[0..1]
 StylingRule "1" *-- "0..1" Symbolizer : symbolizer
 Symbolizer --> Expression : parameter values
 
@@ -254,7 +254,7 @@ Separate requirements classes and later parts will extend this Symbolizer class 
 | Name        | Definition                   | Data type and value  | Multiplicity
 | visibility | Whether to display the data  | boolean              | 0..1
 | opacity    | Degree of opacity            | number               | 0..1
-| zOrder     | Specify a rendering order    | integer              | 0..1
+| zOrder     | Specify a rendering order    | number               | 0..1
 |===
 
 .CSCSS Example showcasing the limited symbolization possible with this Core requirements class
@@ -363,9 +363,11 @@ NOTE: Applying the opacity per feature lets overlapping features of the same dat
 ====
 [%metadata]
 identifier:: /req/core/z-order
-part:: An Encoding SHALL support defining a `zOrder` Symbolizer property as an integer.
+part:: An Encoding SHALL support defining a `zOrder` Symbolizer property as a number.
 part:: A Renderer SHALL support portraying features and coverage cells of a single rendering pass in increasing order of their resolved `zOrder` property, so that portrayals with a higher `zOrder` are drawn on top of those with a lower `zOrder`.
 ====
+
+NOTE: A `zOrder` can have a fractional part, such as `1.5` to draw between `1` and `2`. Values of `zOrder` are compared exactly, without a tolerance: with double-precision values, `(0.1 + 0.2) * 10` is slightly more than `3`, so it is a different `zOrder`. Where a computed value is meant to equal another, a style can use the `round` function (<<rc-math>>), here `round((0.1 + 0.2) * 10)`.
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
 .Example style for `/req/core/z-order`, in CartoSym-CSS
@@ -1381,7 +1383,7 @@ NOTE: A `zOrder` can depend on feature properties, and the visualization pass wo
 [width="90%",options="header"]
 |===
 | Construct          | Construct type                   | Data type |Behavior description
-| zOrder             | Symbolizer property              | integer   | In a single pass, modify default order of features / layers
+| zOrder             | Symbolizer property              | number    | In a single pass, modify default order of features / layers
 | pass (Visualization) | Visualization property, used in selectors (`viz.pass`) | integer   | Render all selected geometry features / coverage cells of data layers
                                                                       more than once with different symbolization,
                                                                       or after whole map drawn in previous pass
