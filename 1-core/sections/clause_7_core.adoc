@@ -142,7 +142,7 @@ What actually needs i18n? Rule labels for legends? The choice between feature pr
 | nestedRules  | Additional styling rules to consider if this rule is selected partially overriding this rule's symbolizer | StylingRule              | 0..*
 |===
 
-NOTE: The `id` of a rule is recommended to be unique within a style. A Renderer that draws the map does not need `id`, `name` or `description`: none of them changes what is drawn.
+NOTE: An `id` that is unique within a style lets an editor find the rule again after it has been moved or renamed. A Renderer that draws the map does not need `id`, `name` or `description`: none of them changes what is drawn.
 
 
 [[req-core-selector]]

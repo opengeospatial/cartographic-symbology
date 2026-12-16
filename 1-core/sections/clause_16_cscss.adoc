@@ -69,6 +69,8 @@ The grammar for specifying a rule in this encoding is:
    [<nested rule>]*
 '`}`'
 
+The `.id`, `.name` and `.description` lines can be in any order, each at most once, before the symbolizer properties.
+
 The grammar for a symbolizer property assignment is:
 
 <symbolizer property name>
