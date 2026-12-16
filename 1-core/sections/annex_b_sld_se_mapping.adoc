@@ -522,16 +522,16 @@ NOTE: A rule whose selector has `dataLayer.type = coverage` maps to a `<RasterSy
 ----
 ====
 
-=== Requirements Class "Hatch fills"
+=== Requirements Class "Hatch Fills"
 
-.Mapping of the "Hatch fills" requirements class to SLD/SE constructs
+.Mapping of the "Hatch Fills" requirements class to SLD/SE constructs
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
 | hatch (Hatch)                | Extended (GeoServer) `<WellknownName>`  prefixed by shape:// (vertline, horline, slash, backslash, plus, times) inside `<Mark>` inside `<Graphic>` inside `<GraphicFill>` and `<SvgParameter>` (SE 1.1.0) or `<CssParameter>` (SLD 1.0.0) such as stroke, stroke-width etc
 |===
 
-.SLD Example encoding style using "Hatch fills" requirements class
+.SLD Example encoding style using "Hatch Fills" requirements class
 ====
 [source,sld]
 ----
@@ -581,9 +581,9 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 ====
 
 [[rc-random-dot-fills-sld]]
-=== Requirements Class "Density random dot fills"
+=== Requirements Class "Density Random Dot Fills"
 
-.Mapping of the "Density random dot fills" requirements class to SLD/SE constructs
+.Mapping of the "Density Random Dot Fills" requirements class to SLD/SE constructs
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
@@ -591,7 +591,7 @@ xmlns:xlink="http://www.w3.org/1999/xlink" version="1.0.0">
 | `density`                    | Extended (GeoServer): the `<VendorOption>` `random-symbol-count` divided by the area of the tile, for example 19661 symbols in a tile of 256 × 256 pixels for a `density` of 0.3. Only close to it, as GeoServer leaves out symbols that would overlap.
 |===
 
-.SLD Example encoding style using "Density random dot fills" requirements class
+.SLD Example encoding style using "Density Random Dot Fills" requirements class
 ====
 [source,sld]
 ----
@@ -639,16 +639,16 @@ version="1.0.0">
 ----
 ====
 
-=== Requirements Class "Stipple fills"
+=== Requirements Class "Stipple Fills"
 
-.Mapping of the "Stipple fills" requirements class to SLD/SE constructs
+.Mapping of the "Stipple Fills" requirements class to SLD/SE constructs
 [width="90%",options="header"]
 |===
 | Construct                    | SE Equivalent
 | `stipple`                    | N/A. An `<ExternalGraphic>` image of 32 × 32 pixels, transparent where the bits are not set, inside `<Graphic>` inside `<GraphicFill>` draws the same pattern, but in the colors of the image rather than in the `color` of the Fill.
 |===
 
-// === Requirements Class "Any right-hand operands"
+// === Requirements Class "Any Right-hand Operands"
 // Unnecessary, as the examples are already provided in the "Core" requirements class.
 
 === Requirements Class "Conditional Expressions"

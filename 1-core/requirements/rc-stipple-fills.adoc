@@ -2,7 +2,7 @@
 [[rc-table-stipple-fills]]
 
 [requirements_class]
-.Stipple fills
+.Stipple Fills
 ====
 [%metadata]
 identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/stipple-fills

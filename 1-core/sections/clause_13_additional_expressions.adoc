@@ -1,7 +1,7 @@
 == Requirements Classes for Additional expressions
 
 [[rc-parameter-values]]
-=== Requirements Class "Symbolizer Parameter Value Expressions"
+=== Requirements Class "Parameter Values"
 ==== Overview
 
 This requirements class adds support for using **ParameterValues** i.e., arbitrary **Expressions** (not only literals), for all **Symbolizer** properties.
@@ -11,7 +11,7 @@ This requirements class adds support for using **ParameterValues** i.e., arbitra
 include::../requirements/rc-parameter-values.adoc[]
 
 [[rc-right-hand]]
-=== Requirements Class "Any right-hand operands"
+=== Requirements Class "Any Right-hand Operands"
 ==== Overview
 
 This requirements class removes the restriction that right-hand side operands of RelationExpressions are limited to LiteralExpressions.

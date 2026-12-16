@@ -809,7 +809,7 @@ Capabilities   : vendor: VendorCapabilities
 | hatches | Support for <<rc-hatches,Hatch Fills>> | boolean (true if supported, false otherwise)
 | randomDots | Support for <<rc-random-dot-fills,Density Random Dot Fills>> | boolean (true if supported, false otherwise)
 | stipples | Support for <<rc-stipple-fills,Stipple Fills>> | boolean (true if supported, false otherwise)
-| dashes | Support for <<rc-dashes,Dashed Strokes>> | boolean (true if supported, false otherwise)
+| dashes | Support for <<rc-dashes,Dashes>> | boolean (true if supported, false otherwise)
 | casing | Support for <<rc-casing,Casing and Centerline>> | boolean (true if supported, false otherwise)
 | parameterValues | Support for <<rc-parameter-values,Parameter Values>> | boolean (true if supported, false otherwise)
 | functions | Support for <<rc-functions,Function Expressions>> | boolean (true if supported, false otherwise)
@@ -818,7 +818,7 @@ Capabilities   : vendor: VendorCapabilities
 | textManipulation | Support for <<rc-text-manipulation,Text Manipulation Functions>> | boolean (true if supported, false otherwise)
 | arithmetic | Support for <<rc-arithmetic,Arithmetic Operators>> | boolean (true if supported, false otherwise)
 | textRelation | Support for <<rc-text-relation,Text Relation Operators and Functions>> | boolean (true if supported, false otherwise)
-| rightHand | Support for <<rc-right-hand,Any right-hand operands>> | boolean (true if supported, false otherwise)
+| rightHand | Support for <<rc-right-hand,Any Right-hand Operands>> | boolean (true if supported, false otherwise)
 | conditional | Support for <<rc-conditional,Conditional Expressions>> | boolean (true if supported, false otherwise)
 | variables | Support for <<rc-variables,Variables>> | boolean (true if supported, false otherwise)
 |===
@@ -964,7 +964,7 @@ An Operation Expression performs an operation specified by an Operator on one, t
 This core requirements class defines only Logical and Relational operators.
 Implementations are also required to support prioritizing operations (typically encoded using parentheses: `(` `)`).
 Other requirements classes introduce support for additional operators for arithmetic, text and bitwise operations.
-Without support for the _Any right-hand operand_ requirements class, the right-hand operands of RelationExpressions are limited to LiteralExpressions.
+Without support for the _Any Right-hand Operands_ requirements class, the right-hand operands of RelationExpressions are limited to LiteralExpressions.
 
 .OperationExpression class
 [width="90%",options="header"]
