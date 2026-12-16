@@ -30,7 +30,7 @@ part:: A Consumer SHALL support parsing styles encoded as CartoSym-CSS.
 ====
 [%metadata]
 identifier:: /req/cscss/rules
-part:: A Consumer SHALL support parsing a style as a sequence of styling rules, each consisting of zero or more selectors, an optional `.name`, symbolizer property assignments and nested rules enclosed within `{` `}`.
+part:: A Consumer SHALL support parsing a style as a sequence of styling rules, each consisting of zero or more selectors, an optional `.id`, `.name` and `.description`, symbolizer property assignments and nested rules enclosed within `{` `}`.
 part:: A Consumer SHALL support parsing the assignment of a value to a member of an object property (using `.`) or to an element of an array property (using `[` `]`), overriding only that portion of the property.
 part:: A Renderer SHALL support symbolizer properties set further down in rules overriding those set by rules at the same level appearing earlier, and properties set in nested rules overriding those set in the parent rule.
 ====

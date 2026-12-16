@@ -32,7 +32,9 @@ Metadata : authors: string[0..*]
 Metadata : keywords: string[0..*]
 Metadata : geoDataClasses: string[0..*]
 
+StylingRule : id: string[0..1]
 StylingRule : name: string[0..1]
+StylingRule : description: string[0..1]
 StylingRule "1" *-- "0..*" StylingRule : nestedRules
 StylingRule "1" *-- "0..1" Expression : selector
 
@@ -132,11 +134,15 @@ What actually needs i18n? Rule labels for legends? The choice between feature pr
 [width="90%",options="header"]
 |===
 | Name         | Definition                                                      | Data type and value      | Multiplicity
+| id           | An identifier for the rule, for editors and other tools rather than for display | string                   | 0..1
 | name         | A name for the rule (useful for generating legends)             | string                   | 0..1
+| description  | What the rule portrays and how, for those reading or editing the style | string                   | 0..1
 | selector     | Selector defining the condition to apply the rule's symbolizer  | Expression               | 0..1
 | symbolizer   | Symbolizer to apply by the rendering engine                     | Symbolizer               | 0..1
 | nestedRules  | Additional styling rules to consider if this rule is selected partially overriding this rule's symbolizer | StylingRule              | 0..*
 |===
+
+NOTE: An `id` that is unique within a style lets an editor find the rule again after it has been moved or renamed. A Renderer that draws the map does not need `id`, `name` or `description`: none of them changes what is drawn.
 
 
 [[req-core-selector]]
