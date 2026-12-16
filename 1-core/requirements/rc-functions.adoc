@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Functions
-
+// tag::class[]
 [[rc-table-functions]]
 
 [requirements_class]
@@ -11,10 +9,10 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/functions
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
+// tag::call-expressions[]
 [[req-functions-call-expressions]]
-===== Function call expressions
-
 [requirement]
 ====
 [%metadata]
@@ -42,10 +40,10 @@ NOTE: A Function can define itself which arguments match its parameters. The arg
 identifier:: /per/functions/type-casts
 part:: A Renderer MAY convert arguments of other types to the type of a parameter that is not a `string`, as CQL2 Permission 2 (`/per/basic-cql2/type-casts`) allows. How such arguments are converted is not specified.
 ====
+// end::call-expressions[]
 
+// tag::standard-functions[]
 [[req-functions-standard-functions]]
-===== Standard functions
-
 [requirement]
 ====
 [%metadata]
@@ -53,3 +51,4 @@ identifier:: /req/functions/standard-functions
 part:: An Encoding SHALL support identifying standard functions by their name, with the name mapping to the URI of the standard function.
 part:: A Renderer SHALL support standard functions as specified by the requirements class defining them, with the parameters, return type and behavior defined there.
 ====
+// end::standard-functions[]

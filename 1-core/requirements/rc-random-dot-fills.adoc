@@ -1,4 +1,4 @@
-
+// tag::class[]
 [[rc-table-random-dot-fills]]
 
 [requirements_class]
@@ -9,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/random-dot-fills
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 .Fill class extended for random dot fills
 [width="90%",options="header"]

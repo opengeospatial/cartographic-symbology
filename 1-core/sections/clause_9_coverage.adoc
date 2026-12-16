@@ -2,6 +2,8 @@
 == Requirements Classes for Coverage styling
 
 === Requirements Class "Basic Coverage Styling"
+include::../requirements/rc-coverage.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds support for defining how to portray coverage data by mapping
@@ -97,9 +99,7 @@ and would apply wherever this basic RGB Color class is used.
 | b	   | Blue         | number                | 1
 |===
 
-==== Requirements
-
-include::../requirements/rc-coverage.adoc[]
+include::../requirements/rc-coverage.adoc[tags=**;!class,leveloffset=-1]
 
 ==== Examples
 
@@ -107,6 +107,8 @@ include::../requirements/rc-coverage.adoc[]
 
 [[rc-hill-shading]]
 === Requirements Class "Hill Shading"
+include::../requirements/rc-hillshading.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-hilldhading]
@@ -161,9 +163,7 @@ The `sun` property is specified using this AzimuthElevation class:
 | elevation                      | Elevation angle relative to the ground              | Angle                 | 0..1
 |===
 
-==== Requirements
-
-include::../requirements/rc-hillshading.adoc[]
+include::../requirements/rc-hillshading.adoc[tags=**;!class,leveloffset=-1]
 
 ==== Examples
 

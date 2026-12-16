@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Variables
-
+// tag::class[]
 [[rc-table-variables]]
 
 [requirements_class]
@@ -11,10 +9,10 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/variables
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
+// tag::definitions[]
 [[req-variables-definition]]
-===== Variable definitions
-
 [requirement]
 ====
 [%metadata]
@@ -33,10 +31,10 @@ NOTE: Variables are resolved once the whole style sheet is read, not while it is
 ====
 include::../examples/requirements/variables-definition.adoc[]
 ====
+// end::definitions[]
 
+// tag::expression[]
 [[req-variables-expression]]
-===== Variable expressions
-
 [requirement]
 ====
 [%metadata]
@@ -50,10 +48,10 @@ part:: A Renderer SHALL support resolving a VariableExpression to the current va
 ====
 include::../examples/requirements/variables-expression.adoc[]
 ====
+// end::expression[]
 
+// tag::controls[]
 [[req-variables-controls]]
-===== Variable controls
-
 [requirement]
 ====
 [%metadata]
@@ -64,3 +62,4 @@ part:: A Renderer SHALL support ignoring VariableControls when portraying a styl
 ====
 
 NOTE: An application can override a variable that has no VariableControl (<<req-variables-definition,/req/variables/definition>>), and it can choose to offer users only the variables that have one. The `override` member is a hint, not a restriction: it says whom an override is meant for. A theme that includes a style sheet can change the value of a variable without repeating its VariableControl, and give a VariableControl of its own without repeating the value.
+// end::controls[]

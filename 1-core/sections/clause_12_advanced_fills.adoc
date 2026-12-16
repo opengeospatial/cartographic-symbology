@@ -2,6 +2,8 @@
 
 [[rc-hatches]]
 === Requirements Class "Hatch fills"
+include::../requirements/rc-hatches.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds capabilities for defining hatch fills as a pattern of lines controlled by:
@@ -25,12 +27,12 @@ Hatch : distance: UnitValue
 @enduml
 ....
 
-==== Requirements
-
-include::../requirements/rc-hatches.adoc[]
+include::../requirements/rc-hatches.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-random-dot-fills]]
 === Requirements Class "Density random dot fills"
+include::../requirements/rc-random-dot-fills.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds support for random dot fills: dots of one pixel placed at random over the area to be filled, covering a given fraction of it (the `density`).
@@ -48,12 +50,12 @@ RandomDots : density: number
 @enduml
 ....
 
-==== Requirements
-
-include::../requirements/rc-random-dot-fills.adoc[]
+include::../requirements/rc-random-dot-fills.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-stipple-fills]]
 === Requirements Class "Stipple fills"
+include::../requirements/rc-stipple-fills.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds support for stipple fills: a bitmask of 32 × 32 pixels, repeated over the area to be filled, in which each bit that is set paints one pixel in the color of the Fill. The bitmask is given as 32 integers, one per row, or by one of six names, from `faint` to `veryHeavy`.
@@ -82,6 +84,4 @@ StippleName : veryHeavy
 @enduml
 ....
 
-==== Requirements
-
-include::../requirements/rc-stipple-fills.adoc[]
+include::../requirements/rc-stipple-fills.adoc[tags=**;!class,leveloffset=-1]

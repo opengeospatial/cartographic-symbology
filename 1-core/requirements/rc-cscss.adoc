@@ -1,6 +1,7 @@
 // NOTE: Including an extra heading level for conformance class alone in their section
 === Requirements
 
+// tag::class[]
 [[rc-table-cscss]]
 
 [requirements_class]
@@ -11,6 +12,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/cscss
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Consumers and Producers of styles encoded as CartoSym-CSS
 ====
+// end::class[]
 
 [[req-cscss-grammar]]
 ==== Grammar

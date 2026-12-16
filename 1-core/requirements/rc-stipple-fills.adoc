@@ -1,4 +1,4 @@
-
+// tag::class[]
 [[rc-table-stipple-fills]]
 
 [requirements_class]
@@ -9,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/stipple-fills
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 .Fill class extended for stipple fills
 [width="90%",options="header"]

@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-=== Requirements
-
+// tag::class[]
 [[rc-table-json]]
 
 [requirements_class]
@@ -11,10 +9,9 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/json
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Consumers and Producers of styles encoded as CartoSym-JSON
 ====
+// end::class[]
 
 [[req-json-schema]]
-==== JSON Schema
-
 [requirement]
 ====
 [%metadata]

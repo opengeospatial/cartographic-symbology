@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Text Manipulation Functions
-
+// tag::class[]
 [[rc-table-text-manipulation]]
 
 [requirements_class]
@@ -11,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/text-manipulation
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 [[req-text-manipulation-case-insensitize]]
 ===== Text `casei` function

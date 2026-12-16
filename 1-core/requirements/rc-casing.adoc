@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Casing and Centerline
-
+// tag::class[]
 [[rc-table-casing]]
 
 [requirements_class]
@@ -11,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/casing
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 [[req-casing-casing]]
 ===== Stroke `casing` property

@@ -2,6 +2,8 @@
 
 [[rc-arithmetic]]
 === Requirements Class "Arithmetic Operators"
+include::../requirements/rc-arithmetic.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds support for arithmetic operations.
@@ -40,12 +42,12 @@ ArithmeticOperator : pow
 | pow      | Power            | number               | 1..1
 |===
 
-==== Requirements
-
-include::../requirements/rc-arithmetic.adoc[]
+include::../requirements/rc-arithmetic.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-text-relation]]
 === Requirements Class "Text Relation Operators and Functions"
+include::../requirements/rc-text-relation.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-text-relation]
@@ -79,6 +81,4 @@ and the _contains_, _starts with_ and _ends with_ functions. Their negations are
 | endsWith     | Ends With           | string                | 1..1
 |===
 
-==== Requirements
-
-include::../requirements/rc-text-relation.adoc[]
+include::../requirements/rc-text-relation.adoc[tags=**;!class,leveloffset=-1]

@@ -1,5 +1,6 @@
 [[rc-cscss]]
 == Requirements Class "Cartographic Symbology Cascading Style Sheets"
+include::../requirements/rc-cscss.adoc[tag=class]
 
 This requirements class defines an encoding for the Cartographic Symbology Logical Model inspired from Web Cascading Style Sheets (CSS) and other CSS-like cartographic symbology encodings.
 The primary objective of this encoding is expressiveness so as to facilitate hand-edition by cartographers.
@@ -604,4 +605,4 @@ The following grammar for ANTLR4 can be used to generate a parser for the encodi
 include::../schemas/CartoSymCSSParser.g4[]
 ----
 
-include::../requirements/rc-cscss.adoc[]
+include::../requirements/rc-cscss.adoc[tags=**;!class]

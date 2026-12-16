@@ -2,6 +2,8 @@
 
 [[rc-dashes]]
 === Requirements Class "Dashes"
+include::../requirements/rc-dashes.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-dashes]
@@ -11,12 +13,12 @@ This requirements class adds capabilities for strokes with the possibility to de
 * the pattern of dashes and gaps used to paint the stroke
 * an offset on the rendering of the associated dash array.
 
-==== Requirements
-
-include::../requirements/rc-dashes.adoc[]
+include::../requirements/rc-dashes.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-casing]]
 === Requirements Class "Casing and Centerline"
+include::../requirements/rc-casing.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-casing-centerline]
@@ -40,6 +42,4 @@ This requirements class adds support for Strokes with a casing and centerline.
 | center    | Style of stroke center line | StrokeStyling   | 0..1
 |===
 
-==== Requirements
-
-include::../requirements/rc-casing.adoc[]
+include::../requirements/rc-casing.adoc[tags=**;!class,leveloffset=-1]

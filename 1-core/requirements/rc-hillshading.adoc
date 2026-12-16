@@ -1,4 +1,4 @@
-
+// tag::class[]
 [[rc-table-hill-shading]]
 
 [requirements_class]
@@ -9,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/hill-shading
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/coverage
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 [[req-hill-shading-hill-shading]]
 ===== Symbolizer `hillShading` property
