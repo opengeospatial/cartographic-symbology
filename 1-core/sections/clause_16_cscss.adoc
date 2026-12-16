@@ -62,7 +62,9 @@ The grammar for specifying a rule in this encoding is:
 
 [<selector>]*
 '`{`'
+   ['`.id`' <single-quoted styling rule identifier>]
    ['`.name`' <single-quoted styling rule name>]
+   ['`.description`' <single-quoted styling rule description>]
    [<symbolizer property assignment>]*
    [<nested rule>]*
 '`}`'

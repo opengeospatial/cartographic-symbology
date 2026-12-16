@@ -26,7 +26,7 @@ variableControl: variable LCBR propertyAssignmentList? SEMI? RCBR SEMI;
 metadata:
     '.' (IDENTIFIER | WKT_TYPE) CHARACTER_LITERAL;
 
-// NOTE: Only .name is valid for stylingRuleName
+// NOTE: Only .id, .name and .description are valid for stylingRuleName
 stylingRuleName:
     '.' IDENTIFIER CHARACTER_LITERAL;
 
@@ -37,7 +37,7 @@ stylingRuleList:
 stylingRule:
    ( selector )*
    LCBR
-      stylingRuleName?
+      stylingRuleName*
       (propertyAssignmentList SEMI)?
       stylingRuleList?
    RCBR;

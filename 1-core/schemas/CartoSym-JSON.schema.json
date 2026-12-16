@@ -45,7 +45,9 @@
       "type": "object",
       "properties":
       {
+         "id": { "type": "string" },
          "name": { "type": "string" },
+         "description": { "type": "string" },
          "$comment": { "type": "string" },
          "selector": { "$ref": "#/$defs/boolExpression" },
          "symbolizer": { "$ref": "#/$defs/symbolizer" },
