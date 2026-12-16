@@ -105,13 +105,13 @@ part:: A Renderer SHALL support evaluating a `pow` operation expression to NULL 
 ====
 
 [[req-arithmetic-integer-result]]
-===== Arithmetic operators on two integers
+===== Arithmetic operators on integers
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/arithmetic/integer-result
-part:: A Renderer SHALL support evaluating an `add`, `sub` or `mul` operation expression whose two operands are `integer` values to an `integer` when the result is in the range of an `integer`, and to a `number` otherwise.
+part:: A Renderer SHALL support evaluating an `add`, `sub`, `mul` or `neg` operation expression whose operands are all `integer` values to an `integer` when the result is in the range of an `integer`, and to a `number` otherwise.
 ====
 
-NOTE: For example, with a signed 64-bit `integer`, `9223372036854775806 + 1` is the `integer` `9223372036854775807`, and `9223372036854775807 + 1` is the `number` `9223372036854775808`. The result does not wrap around. Where an `integer` is required, such as an argument of `seededRandom`, a result that is a `number` is a type mismatch.
+NOTE: For example, with a signed 64-bit `integer`, `9223372036854775806 + 1` is the `integer` `9223372036854775807`, and `9223372036854775807 + 1` is the `number` `9223372036854775808`. The result does not wrap around.
