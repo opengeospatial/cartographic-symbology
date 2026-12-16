@@ -19,8 +19,8 @@ subject:: Style encodings and Renderers
 ====
 [%metadata]
 identifier:: /req/right-hand/operands
-part:: An Encoding SHALL support defining the right-hand operands of RelationExpressions using any type of Expression (e.g., Identifier Expressions or Function call Expressions), not only Literal Expressions.
-part:: A Renderer SHALL support evaluating RelationExpressions whose right-hand operands are any type of Expression.
+part:: An Encoding SHALL support defining the right-hand operands of relational operation expressions using any type of Expression (e.g., Identifier Expressions or Function call Expressions), not only Literal Expressions.
+part:: A Renderer SHALL support evaluating relational operation expressions whose right-hand operands are any type of Expression.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
