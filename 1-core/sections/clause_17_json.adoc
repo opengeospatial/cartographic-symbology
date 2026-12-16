@@ -16,7 +16,7 @@ Each styling rule is an object with these optional members:
 * `"symbolizer"`, an object with one member for each Symbolizer property which the rule sets, named after the property, such as `"visibility"`, `"zOrder"`, `"fill"` or `"stroke"`;
 * `"nestedRules"`, an array of styling rules.
 
-The value of a property is a JSON string, number, boolean, array or object, or an expression. An enumeration value is a string. An instance of a class, such as a Stroke or a Fill, is an object with one member for each property it sets, without a class name; a Graphic also gives its `"type"`. A length with a unit is an object whose member is named after the unit, such as `{ "px": 2 }` or `{ "m": 0.5 }`.
+The value of a property is a JSON string, number, boolean, array or object, or an expression. An enumeration value is a string. An instance of a class, such as a Stroke or a Fill, is an object with one member for each property it sets, without a class name; a Graphic also gives its `"type"`. A length with a unit is an object whose member is named after the unit, such as `{ "px": 2 }` or `{ "m": 0.5 }`. An angle is a number, in degrees. A style, a styling rule and a symbolizer can also have a `"$comment"` member, a string that does not affect the rendering.
 
 As in CQL2-JSON, an operation or a function call is an object with an `"op"` member and an `"args"` array, a property is referenced as `{ "property": "name" }`, and dates, timestamps, intervals and geometries are written as CQL2-JSON literals. CartoSym-JSON extends CQL2-JSON as follows:
 
@@ -60,8 +60,6 @@ For example, this style draws the `Roads` data layer in gray, with a width which
    ]
 }
 ----
-
-The encoding of expressions for both selectors and symbolizer parameter values in this encoding is based on the CQL2-JSON encoding.
 
 In order to represent a partial update to an object property of a symbolizer, an object with all the modified properties is
 specified, as well as setting the `"alter"` property to `true`. For example, the following is equivalent to the _CartoSym CSS_ representation of
