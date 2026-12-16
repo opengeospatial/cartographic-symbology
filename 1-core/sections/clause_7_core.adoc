@@ -857,13 +857,13 @@ Every value has a data type: literal values in the style, the values of System I
 The basic data types are named after the types that the `/functions` resource of OGC API - Features - Part 3: Filtering (<<OGC19-079r2>>) uses for the arguments and return values of functions, so that a Function described in this Standard reads the same as its description in `/functions`:
 
 * `string`: a sequence of Unicode characters (text).
-* `integer`: a whole number, in the range of a signed 64-bit integer.
-* `number`: a real number, with or without a fractional part. Every `integer` value is also a `number` value. A `number` is generally represented as a double-precision floating-point value, but this Standard does not require that representation.
+* `integer`: a whole number, in at least the range of a signed 64-bit integer.
+* `number`: a real number, with or without a fractional part. Every `integer` value is also a `number` value. A `number` has at least the range and precision of an IEEE 754 double-precision floating-point value, and an implementation may represent it with more.
 * `boolean`: `true` or `false`.
 
 Other data types, such as Color, enumerations, arrays and the classes in the UML diagrams, are named after their classes.
 
-The `round`, `floor` and `ceil` functions of the <<rc-math,Math Functions>> requirements class return an `integer`, so they can be used to convert a `number` to an `integer`. When `x` is NaN or infinite, or the result is outside the range of an `integer`, they return NULL.
+The `round`, `floor` and `ceil` functions of the <<rc-math,Math Functions>> requirements class return an `integer`, so they can be used to convert a `number` to an `integer`. When `x` is NaN or infinite, they return `x`; when the result is outside the range of an `integer`, they return it as a `number`.
 
 [[values-as-text]]
 ===== Values as text
