@@ -1345,7 +1345,7 @@ NOTE: A property set to `null` by a selected StylingRule is set, so the default 
 [[vendor-extensions]]
 === Vendor Extensions
 
-This core requirements class specifies two ways to extend the model to custom vendor extensions. First, new properties can be defined, on a Symbolizer or on any other object of the model (for example a Fill, a Stroke, a Graphic or a Font). Second, System Identifiers can be extended with new identifiers and capabilities (see the Vendor extensions subsection of System Identifiers).
+This core requirements class specifies two ways to extend the model to custom vendor extensions. First, new properties can be defined, on a Symbolizer or on an object within it other than a Color (for example a Fill, a Stroke, a Graphic or a Font). Second, System Identifiers can be extended with new identifiers and capabilities (see the Vendor extensions subsection of System Identifiers).
 
 In both cases, the vendor extension needs to be prefixed with: `vendor.<vendor name>` followed by the custom property or identifier name.
 
