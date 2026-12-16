@@ -103,3 +103,15 @@ part:: An Encoding SHALL support defining a `pow` operation expression taking tw
 part:: A Renderer SHALL support evaluating a `pow` operation expression as the first operand raised to the power of the second operand.
 part:: A Renderer SHALL support evaluating a `pow` operation expression to NULL when its first operand is 0 and its second operand is negative, or when its first operand is negative and its second operand is not an integer.
 ====
+
+[[req-arithmetic-integer-result]]
+===== Arithmetic operators on integers
+
+[requirement]
+====
+[%metadata]
+identifier:: /req/arithmetic/integer-result
+part:: A Renderer SHALL support evaluating an `add`, `sub`, `mul` or `neg` operation expression whose operands are all `integer` values to an `integer` when the result is in the range of an `integer`, and to a `number` otherwise.
+====
+
+NOTE: For example, with a signed 64-bit `integer`, `9223372036854775806 + 1` is the `integer` `9223372036854775807`, and `9223372036854775807 + 1` is the `number` `9223372036854775808`. The result does not wrap around.
