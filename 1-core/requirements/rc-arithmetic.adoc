@@ -57,39 +57,39 @@ part:: A Renderer SHALL support evaluating a `mul` operation expression as the p
 ====
 
 [[req-arithmetic-div]]
-===== Arithmetic `div` operator
+===== Arithmetic division operator (`/`)
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/arithmetic/div
-part:: An Encoding SHALL support defining a `div` operation expression taking two numeric operands.
-part:: A Renderer SHALL support evaluating a `div` operation expression as the real-valued quotient of the first operand divided by the second operand, including when both operands are integers.
-part:: A Renderer SHALL support evaluating a `div` operation expression whose second operand is 0 to NULL.
+part:: An Encoding SHALL support defining a division (`/`) operation expression taking two numeric operands.
+part:: A Renderer SHALL support evaluating a division (`/`) operation expression as the real-valued quotient of the first operand divided by the second operand, including when both operands are integers.
+part:: A Renderer SHALL support evaluating a division (`/`) operation expression whose second operand is 0 to NULL.
 ====
 
 [[req-arithmetic-int-div]]
-===== Arithmetic integral division operator
+===== Arithmetic integral division operator (`div`)
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/arithmetic/int-div
-part:: An Encoding SHALL support defining an integral division operation expression taking two numeric operands.
-part:: A Renderer SHALL support evaluating an integral division operation expression as the integer quotient of the first operand divided by the second operand, truncated toward zero.
-part:: A Renderer SHALL support evaluating an integral division operation expression whose second operand is 0 to NULL.
+part:: An Encoding SHALL support defining an integral division (`div`) operation expression taking two numeric operands.
+part:: A Renderer SHALL support evaluating an integral division (`div`) operation expression as the integer quotient of the first operand divided by the second operand, truncated toward zero.
+part:: A Renderer SHALL support evaluating an integral division (`div`) operation expression whose second operand is 0 to NULL.
 ====
 
 [[req-arithmetic-mod]]
-===== Arithmetic modulo operator
+===== Arithmetic modulo operator (`%`)
 
 [requirement]
 ====
 [%metadata]
 identifier:: /req/arithmetic/mod
-part:: An Encoding SHALL support defining a modulo operation expression taking two numeric operands.
-part:: A Renderer SHALL support evaluating a modulo operation expression as the remainder of the first operand divided by the second operand, consistent with the integral division operator (i.e., the result has the sign of the first operand).
-part:: A Renderer SHALL support evaluating a modulo operation expression whose second operand is 0 to NULL.
+part:: An Encoding SHALL support defining a modulo (`%`) operation expression taking two numeric operands.
+part:: A Renderer SHALL support evaluating a modulo (`%`) operation expression as the remainder of the first operand divided by the second operand, consistent with the integral division operator (i.e., the result has the sign of the first operand).
+part:: A Renderer SHALL support evaluating a modulo (`%`) operation expression whose second operand is 0 to NULL.
 ====
 
 [[req-arithmetic-pow]]

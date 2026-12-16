@@ -726,9 +726,9 @@ version="1.0.0">
 | sub                          | `<ogc:Sub>`
 | neg                          | `<ogc:Sub>` with `<ogc:Literal>0</ogc:Literal>` as the first operand
 | mul                         | `<ogc:Mul>`
-| div                          | `<ogc:Div>`
-| intDiv                       | `<ogc:Function>`
-| mod                          | `<ogc:Function>`
+| `/`                          | `<ogc:Div>`
+| `div`                          | `<ogc:Function>`
+| `%`                            | `<ogc:Function>`
 | pow                          | `<ogc:Function>`
 |===
 

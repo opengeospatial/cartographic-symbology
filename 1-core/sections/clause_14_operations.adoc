@@ -19,8 +19,8 @@ ArithmeticOperator : add
 ArithmeticOperator : sub
 ArithmeticOperator : neg
 ArithmeticOperator : mul
+ArithmeticOperator : divide
 ArithmeticOperator : div
-ArithmeticOperator : intDiv
 ArithmeticOperator : mod
 ArithmeticOperator : pow
 @enduml
@@ -34,9 +34,9 @@ ArithmeticOperator : pow
 | sub      | Subtraction      | number               | 1..1
 | neg      | Arithmetic negation | number            | 1..1
 | mul      | Multiplication   | number               | 1..1
-| div      | Division         | number               | 1..1
-| integral division | Integral division | number     | 1..1
-| modulo   | Modulo           | number               | 1..1
+| `/`      | Division         | number               | 1..1
+| `div`    | Integral division | number              | 1..1
+| `%`      | Modulo           | number               | 1..1
 | pow      | Power            | number               | 1..1
 |===
 
