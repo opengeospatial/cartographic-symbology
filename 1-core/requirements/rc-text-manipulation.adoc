@@ -93,6 +93,7 @@ identifier:: /req/text-manipulation/format
 part:: An Encoding SHALL support defining a `format` function that formats a string.
 part:: A Renderer SHALL support formatting a string using the `format` function, whose format string uses the conversion specifiers of the C `printf` function (ANSI C), except `%n` and `%p`.
 part:: A Renderer SHALL support formatting with the `format` function as in the `C.UTF-8` locale, with `.` as decimal separator, whatever the locale of the system.
+part:: A Renderer SHALL support any `integer` value as the argument of the `%d` and `%i` conversion specifiers of the `format` function, without a length modifier.
 part:: A Renderer SHALL support an argument of a data type other than `string` for the `%s` conversion specifier of the `format` function, converted to text as specified in <<req-core-text-conversion>>.
 ====
 
