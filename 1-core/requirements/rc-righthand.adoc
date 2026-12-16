@@ -1,10 +1,10 @@
 // NOTE: Including an extra heading level for conformance class alone in their section
-==== Any right-hand operands
+==== Any Right-hand Operands
 
 [[rc-table-right-hand]]
 
 [requirements_class]
-.Any right-hand operands
+.Any Right-hand Operands
 ====
 [%metadata]
 identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/right-hand
@@ -13,7 +13,7 @@ subject:: Style encodings and Renderers
 ====
 
 [[req-right-hand-operands]]
-===== Any right-hand operands
+===== Any Right-hand Operands
 
 [requirement]
 ====

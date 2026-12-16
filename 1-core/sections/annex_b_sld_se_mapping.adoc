@@ -648,7 +648,7 @@ version="1.0.0">
 | `stipple`                    | N/A. An `<ExternalGraphic>` image of 32 × 32 pixels, transparent where the bits are not set, inside `<Graphic>` inside `<GraphicFill>` draws the same pattern, but in the colors of the image rather than in the `color` of the Fill.
 |===
 
-// === Requirements Class "Any right-hand operands"
+// === Requirements Class "Any Right-hand Operands"
 // Unnecessary, as the examples are already provided in the "Core" requirements class.
 
 === Requirements Class "Conditional Expressions"

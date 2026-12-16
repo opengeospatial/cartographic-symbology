@@ -82,9 +82,9 @@ TODO: Clarify how this differs to using a Stroke with a casing on the Shape, and
 
 The Parameter Values Requirements Class specifies requirements for using an Expression to define any property of a Symbolizer.
 
-*<<rc-right-hand,Requirements Class "Any right-hand operands">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/right-hand)
+*<<rc-right-hand,Requirements Class "Any Right-hand Operands">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/right-hand)
 
-The Any right-hand operands Requirements Class specifies requirements for defining operation expressions with identifiers on the right-hand side.
+The Any Right-hand Operands Requirements Class specifies requirements for defining operation expressions with identifiers on the right-hand side.
 
 *<<rc-conditional,Requirements Class "Conditional Expressions">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/conditional)
 
@@ -104,7 +104,7 @@ The Text Relation Operators and Functions Requirements Class specifies requireme
 
 *<<rc-functions,Requirements Class "Function Expressions">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/functions)
 
-The Functions Requirements Class specifies requirements for defining function call expressions.
+The Function Expressions Requirements Class specifies requirements for defining function call expressions.
 
 *<<rc-math,Requirements Class "Math Functions">>* (http://www.opengis.net/spec/cartosym-1/2.0/req/math)
 
@@ -157,7 +157,7 @@ is declared by appending `-partial-concept` to the conformance URI.
 |<<rc-random-dot-fills,Density Random Dot Fills>>                  |http://www.opengis.net/spec/cartosym-1/2.0/conf/random-dot-fills
 |<<rc-stipple-fills,Stipple Fills>>                                |http://www.opengis.net/spec/cartosym-1/2.0/conf/stipple-fills
 |<<rc-parameter-values,Parameter Values>>                          |http://www.opengis.net/spec/cartosym-1/2.0/conf/parameter-values
-|<<rc-right-hand,Any right-hand operands>>                         |http://www.opengis.net/spec/cartosym-1/2.0/conf/right-hand
+|<<rc-right-hand,Any Right-hand Operands>>                         |http://www.opengis.net/spec/cartosym-1/2.0/conf/right-hand
 |<<rc-conditional,Conditional Expressions>>                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/conditional
 |<<rc-variables,Variables>>                                       |http://www.opengis.net/spec/cartosym-1/2.0/conf/variables
 |<<rc-arithmetic,Arithmetic Operators>>                           |http://www.opengis.net/spec/cartosym-1/2.0/conf/arithmetic
