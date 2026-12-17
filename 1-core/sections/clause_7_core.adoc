@@ -712,7 +712,7 @@ The order in which `zOrder`, visualization passes and feature passes apply is de
 | type | Kind of feature type | enumeration: map, vector, gridCell
 |===
 
-The `type` is `vector` for features with vector geometries, `gridCell` for the cells of a gridded coverage, and `map` for cells that are ready to draw as they are, with the sRGB color in fields `r`, `g` and `b` and optionally an opacity in `a`, such as a map from OGC API - Maps or natural-color imagery already scaled to sRGB.
+The `type` is `vector` for features with vector geometries, `gridCell` for the cells of a gridded coverage, and `map` for cells that are ready to draw as they are, with their colors already scaled to sRGB, such as a map from OGC API - Maps or natural-color imagery.
 
 .CSCSS Example showcasing selectors depending on layer identifiers and data type using system identifiers
 ====
