@@ -1,12 +1,12 @@
 {
   "stylingRules": [
     {
-      "$comment": "/req/core/layers: a rule selecting by the identifier or the type of the data layer",
+      "$comment": "/req/core/layers: a rule selecting by the `id` or the `type` of the feature type",
       "selector": {
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Roads"
         ]
@@ -60,7 +60,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Rivers"
         ]
@@ -84,7 +84,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Rivers"
         ]

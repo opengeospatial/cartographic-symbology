@@ -78,11 +78,11 @@ The grammar for a symbolizer property assignment is:
 A selector is either:
 
 * an expression as described in the <<cscss,section below>> (combined together as a logical AND),
-* or a short-hand form for selecting a data layer (combined between them as a logical OR, but combined with other selectors as a logical AND):
+* or a short-hand form for selecting a feature type (combined between them as a logical OR, but combined with other selectors as a logical AND):
 
-<data layer name>
+<feature type name>
 
-For example, the following rule applies to the features of the `Roads` data layer and to those of the `Railways` data layer, when the scale denominator is below 10,000 and the `level` property is below 4:
+For example, the following rule applies to the features of the `Roads` feature type and to those of the `Railways` feature type, when the scale denominator is below 10,000 and the `level` property is below 4:
 
 [source,cscss]
 ----
@@ -311,7 +311,7 @@ The following abbreviations are used, following a value, to qualify it with a un
 They qualify a _UnitValue_: the coordinates of a _UnitPoint_, or a length such as the width of a stroke or the radius of a circle.
 
 An abbreviation is a unit only when it follows a number (`10 m`, `2 px`).
-Elsewhere it is an identifier like any other, so a property or a data layer can be named `m`, `mm` or `pt` without quotes.
+Elsewhere it is an identifier like any other, so a property or a feature type can be named `m`, `mm` or `pt` without quotes.
 The CQL2-Text keywords, such as `in`, remain reserved: a property with such a name is written between double quotes.
 
 .Units of measure abbreviations

@@ -3,7 +3,7 @@
 
 // This type of intensity-based hill shading can be overlaid on top of imagery or vector maps
 
-Elevation[dataLayer.type = coverage]
+Elevation[featureType.type = gridCell]
 {
    visibility: false;
 

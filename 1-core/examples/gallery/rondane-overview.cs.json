@@ -14,7 +14,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Municipalities"
         ]
@@ -184,7 +184,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Elevation"
         ]
@@ -231,7 +231,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Landcover"
         ]
@@ -305,7 +305,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Rivers"
         ]
@@ -329,7 +329,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Roads"
         ]
@@ -462,7 +462,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "ProtectedAreas"
         ]
@@ -531,7 +531,7 @@
         "op": "=",
         "args": [
           {
-            "sysId": "dataLayer.id"
+            "sysId": "featureType.id"
           },
           "Places"
         ]

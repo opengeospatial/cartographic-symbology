@@ -12,7 +12,7 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.id"
+                "sysId": "featureType.id"
               },
               "Roads"
             ]
@@ -24,7 +24,7 @@
                 "op": "=",
                 "args": [
                   {
-                    "sysId": "dataLayer.type"
+                    "sysId": "featureType.type"
                   },
                   "vector"
                 ]
@@ -33,7 +33,7 @@
                 "op": "=",
                 "args": [
                   {
-                    "sysId": "dataLayer.featuresGeometryDimension"
+                    "sysId": "featureType.featuresGeometryDimension"
                   },
                   1
                 ]

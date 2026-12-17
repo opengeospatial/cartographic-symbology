@@ -1020,12 +1020,12 @@
       "anyOf": [
                { "pattern": "^(capabilities\\.)?vendor\\.[^.]+\\..+$" },
                { "enum": [
-               "dataLayer",
-               "dataLayer.id",
-               "dataLayer.type",
-               "dataLayer.features",
-               "dataLayer.featuresGeometry",
-               "dataLayer.featuresGeometryDimension",
+               "featureType",
+               "featureType.id",
+               "featureType.type",
+               "featureType.features",
+               "featureType.featuresGeometry",
+               "featureType.featuresGeometryDimension",
                "feature",
                "feature.id",
                "feature.geometry",

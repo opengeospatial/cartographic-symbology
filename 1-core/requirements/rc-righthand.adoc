@@ -29,4 +29,4 @@ part:: A Renderer SHALL support evaluating RelationExpressions whose right-hand 
 include::../examples/requirements/right-hand-operands.adoc[]
 ====
 
-NOTE: Where an enumeration is expected, such as for the `dataLayer.type` System Identifier in `[dataLayer.type = coverage]`, a bare word on the right-hand side is an enumeration value rather than an Identifier Expression (see <<cscss-enumeration-values,Enumeration values>>).
+NOTE: Where an enumeration is expected, such as for the `featureType.type` System Identifier in `[featureType.type = gridCell]`, a bare word on the right-hand side is an enumeration value rather than an Identifier Expression (see <<cscss-enumeration-values,Enumeration values>>).

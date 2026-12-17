@@ -13,7 +13,7 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.id"
+                "sysId": "featureType.id"
               },
               "Elevation"
             ]
@@ -22,9 +22,9 @@
             "op": "=",
             "args": [
               {
-                "sysId": "dataLayer.type"
+                "sysId": "featureType.type"
               },
-              "coverage"
+              "gridCell"
             ]
           }
         ]
