@@ -538,6 +538,8 @@ The `font` property of a Text Graphic, of a MultiGraphic and of the Symbolizer u
 | size           | Size of the font      | UnitValue             | 0..1
 | weight         | Weight of the font    | FontWeight            | 0..1
 | style          | Style of the font     | FontStyle             | 0..1
+| color          | Color of the glyphs   | Color                 | 0..1
+| opacity        | Opacity of the glyphs | number                | 0..1
 |===
 
 .FontWeight union

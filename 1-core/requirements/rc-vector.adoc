@@ -234,8 +234,8 @@ include::../examples/requirements/vector-text.adoc[]
 ====
 [%metadata]
 identifier:: /req/vector/fonts
-part:: An Encoding SHALL support defining Fonts with a `face` property indicating the typeface name (also known as the font _family_), a uom-qualified `size` (in pixels when no unit is given, as for any uom-qualified property), a `weight` that is `normal` (the same as 400), `bold` (the same as 700) or a number from 1 (the thinnest) to 1000 (the heaviest), and a `style` that is `normal`, `italic` or `oblique`.
-part:: A Renderer SHALL support drawing text using the fonts specified.
+part:: An Encoding SHALL support defining Fonts with a `face` property indicating the typeface name (also known as the font _family_), a uom-qualified `size` (in pixels when no unit is given, as for any uom-qualified property), a `weight` that is `normal` (the same as 400), `bold` (the same as 700) or a number from 1 (the thinnest) to 1000 (the heaviest), and a `style` that is `normal`, `italic` or `oblique`, a `color` and an `opacity` (a number between 0, fully transparent, and 1, fully opaque).
+part:: A Renderer SHALL support drawing text using the fonts specified, filling the glyphs with the `color` of the font at its `opacity`.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
