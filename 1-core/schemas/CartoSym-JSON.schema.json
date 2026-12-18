@@ -1679,10 +1679,22 @@
           "maxItems": 3,
           "prefixItems": [
              { "$ref": "#/$defs/boolExpression" },
-             { "$ref": "#/$defs/anyExpression" },
-             { "$ref": "#/$defs/anyExpression" }
+             { "$ref": "#/$defs/conditionalBranch" },
+             { "$ref": "#/$defs/conditionalBranch" }
           ]
         }
+      }
+    },
+    "conditionalBranch": {
+      "$comment": "A branch of a conditional expression: any expression, null, a length with a unit or an instance of a class (an object without op), as the value of the property it stands for.",
+      "if": { "$ref": "#/$defs/hasOp" },
+      "then": { "$ref": "#/$defs/operation" },
+      "else": {
+        "anyOf": [
+          { "$ref": "#/$defs/anyExpression" },
+          { "$ref": "#/$defs/unitValue" },
+          { "type": "object" }
+        ]
       }
     },
     "memberAccess": {
