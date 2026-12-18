@@ -5,7 +5,6 @@
   "$defs": {
     "openStyle": {
       "type": "object",
-      "required": [ "stylingRules" ],
       "properties": {
          "$comment": { "type": "string" },
          "$include": {
