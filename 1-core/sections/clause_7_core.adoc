@@ -1321,6 +1321,15 @@ The following default values are defined by this encoding.
 | sun            | `azimuth` 315, `elevation` 45
 |===
 
+.FontOutline class default values
+[width="90%",options="header"]
+|===
+| Name           | Default value
+| size           | 1
+| opacity        | 1
+| color          | white
+|===
+
 [[req-core-default-values]]
 [requirement]
 ====
