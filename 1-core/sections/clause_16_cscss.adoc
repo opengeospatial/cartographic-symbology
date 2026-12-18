@@ -21,9 +21,13 @@ Because later rules allow to override earlier ones, this cascading allows to app
 * user styling preferences over default application styling,
 * application styling preferences over default data provider styling.
 
+include::../requirements/rc-cscss.adoc[tag=include]
+
 === Comments
 
 A style sheet can also contain comments either using C-style multi-line comments (between `/\*` and `*/`) or C++-style single-line comments (starting with `//`).
+
+include::../requirements/rc-cscss.adoc[tag=comments]
 
 === Metadata
 
@@ -74,6 +78,8 @@ The grammar for a symbolizer property assignment is:
    ['`.`' <member> | '`[`' <index> '`]`' ]*
    '`:`' <expression> '`;`'
 
+include::../requirements/rc-cscss.adoc[tag=rules]
+
 === Selectors
 
 A selector is either:
@@ -92,6 +98,8 @@ Roads Railways[viz.sd < 10000][level < 4]
    stroke: {color: gray; width: 2.0 px};
 }
 ----
+
+include::../requirements/rc-cscss.adoc[tag=selectors]
 
 === Variables
 
@@ -119,6 +127,10 @@ A variable can be described for the control an application offers to override it
 @breiteBand { title: 'Breite der Bänder'; description: 'In m, beim Grundmaßstab 1:1000'; minimum: 0.5; maximum: 5; step: 0.5; override: user };
 @farbeWohnbauflaeche { title: 'Wohnbauflächen'; options: [ { value: #E6A082; title: 'Standard' }, { value: #C0504D; title: 'Kräftig' } ] };
 ----
+
+include::../requirements/rc-cscss.adoc[tag=variables]
+
+include::../requirements/rc-cscss.adoc[tag=variable-controls]
 
 === Expressions
 
@@ -525,6 +537,8 @@ Finally, colors can also be expressed as an enumeration value for https://www.w3
    lightPink           |     `#ffb6c1` | 255, 182, 193
 |===
 
+include::../requirements/rc-cscss.adoc[tag=expressions]
+
 === Examples
 
 ==== Core
@@ -605,4 +619,4 @@ The following grammar for ANTLR4 can be used to generate a parser for the encodi
 include::../schemas/CartoSymCSSParser.g4[]
 ----
 
-include::../requirements/rc-cscss.adoc[tags=**;!class]
+include::../requirements/rc-cscss.adoc[tag=grammar]
