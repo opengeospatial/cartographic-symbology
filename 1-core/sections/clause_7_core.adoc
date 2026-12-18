@@ -1259,7 +1259,7 @@ The following default values are defined by this encoding.
 | singleChannel  | For single-field coverage: fields[0]
 |===
 
-NOTE: The default `colorChannels` reads the first three fields as they are, without scaling, while the components of `colorChannels` are in the range 0 to 1 (<<req-coverage-color-channels>>). Fields in another range are scaled in the style. The scale and offset that a data product declares for its bands are applied either before the data reaches the Renderer, or in the style; a Renderer does not look them up.
+NOTE: The default `colorChannels` reads the first three fields as the data gives them, without scaling, while the components of `colorChannels` are in the range 0 to 1 (<<req-coverage-color-channels>>). Fields in another range are scaled in the style. The scale and offset that a data product declares for its bands are applied either before the data reaches the Renderer, or in the style; a Renderer does not look them up.
 
 .Stroke class default values
 [width="90%",options="header"]
