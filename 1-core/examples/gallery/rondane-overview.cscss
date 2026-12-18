@@ -123,7 +123,7 @@ ProtectedAreas
                      text: name,
                      font: { face: 'Times New Roman',
                      size: 12 pt,
-                     italic: true,
+                     style: italic,
                      color: papayaWhip,
                      outline: { size: 3,
                                 color: black,

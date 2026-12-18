@@ -466,6 +466,25 @@
           }
        ]
     },
+    "fontWeight": {
+       "anyOf": [
+          { "$ref": "#/$defs/numericExpression", "not": { "type": "number" } },
+          { "type": "number", "minimum": 1, "maximum": 1000 },
+          {
+             "type": "string",
+             "enum": [ "normal", "bold" ]
+          }
+       ]
+    },
+    "fontStyle": {
+       "oneOf": [
+          { "$ref": "#/$defs/idOrFnExpression" },
+          {
+             "type": "string",
+             "enum": [ "normal", "italic", "oblique" ]
+          }
+       ]
+    },
     "font": {
        "if": { "$ref": "#/$defs/isExpressionObject" },
        "then": { "$ref": "#/$defs/idOrFnExpression" },
@@ -475,8 +494,8 @@
              "alter": { "type": "boolean" },
              "face": { "$ref": "#/$defs/characterExpression" },
              "size": { "$ref": "#/$defs/unitValue" },
-             "bold": { "$ref": "#/$defs/boolExpression" },
-             "italic": { "$ref": "#/$defs/boolExpression" },
+             "weight": { "$ref": "#/$defs/fontWeight" },
+             "style": { "$ref": "#/$defs/fontStyle" },
              "underline": { "$ref": "#/$defs/boolExpression" },
              "color": { "$ref": "#/$defs/color" },
              "opacity": { "$ref": "#/$defs/zeroToOne" },

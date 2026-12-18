@@ -452,11 +452,27 @@ Text --> IdentifierExpressions
 
 Font : face: string
 Font : size: UnitValue
-Font : bold: boolean
-Font : italic: boolean
+Font : weight: FontWeight
+Font : style: FontStyle
 Font : underline: boolean
 Font : opacity: number
 Font *-- Color : color
+Font *-- FontWeight
+Font -- FontStyle
+
+class FontWeight <<Union>>
+FontWeight : value: number
+FontWeight : name: FontWeightName
+FontWeight -- FontWeightName
+
+enum FontWeightName
+FontWeightName : normal
+FontWeightName : bold
+
+enum FontStyle
+FontStyle : normal
+FontStyle : italic
+FontStyle : oblique
 
 TextAlignment *-- HAlignment : horizontal
 TextAlignment *-- VAlignment : vertical
@@ -518,10 +534,29 @@ The `font` property of a Text Graphic, of a MultiGraphic and of the Symbolizer u
 [width="90%",options="header"]
 |===
 | Name           | Definition            | Data type and value   | Multiplicity
-| face           | Face name             | string                | 0..1
+| face           | Typeface name         | string                | 0..1
 | size           | Size of the font      | UnitValue             | 0..1
-| bold           | Use bold style        | boolean               | 0..1
-| italic         | Use italic style      | boolean               | 0..1
+| weight         | Weight of the font    | FontWeight            | 0..1
+| style          | Style of the font     | FontStyle             | 0..1
+| color          | Color of the glyphs   | Color                 | 0..1
+| opacity        | Opacity of the glyphs | number                | 0..1
+|===
+
+.FontWeight union
+[width="90%",options="header"]
+|===
+| Name     | Definition
+| value    | A number from 1 (the thinnest) to 1000 (the heaviest), 400 being a normal weight and 700 bold
+| name     | `normal`, the same as 400, or `bold`, the same as 700
+|===
+
+.FontStyle enumeration
+[width="90%",options="header"]
+|===
+| Name     | Definition
+| normal   | A face that is neither italic nor oblique
+| italic   | An italic face
+| oblique  | An oblique (slanted) face
 |===
 
 ////

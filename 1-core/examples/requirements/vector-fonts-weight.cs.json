@@ -1,0 +1,77 @@
+{
+  "stylingRules": [
+    {
+      "$comment": "/req/vector/fonts: the weight of the font of the peak names",
+      "selector": {
+        "op": "=",
+        "args": [
+          {
+            "sysId": "dataLayer.id"
+          },
+          "Places"
+        ]
+      },
+      "symbolizer": {
+        "visibility": false,
+        "marker": null
+      },
+      "nestedRules": [
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "type"
+              },
+              "mountain"
+            ]
+          },
+          "symbolizer": {
+            "visibility": true,
+            "marker": {
+              "elements": [
+                {
+                  "type": "Dot",
+                  "size": {
+                    "px": 4
+                  },
+                  "color": [
+                    184,
+                    50,
+                    42
+                  ]
+                },
+                {
+                  "type": "Text",
+                  "text": {
+                    "property": "name"
+                  },
+                  "alignment": [
+                    "center",
+                    "bottom"
+                  ],
+                  "position": {
+                    "x": 0.0,
+                    "y": -4.0
+                  },
+                  "font": {
+                    "face": "Segoe UI",
+                    "size": {
+                      "pt": 9
+                    },
+                    "weight": "bold",
+                    "color": [
+                      43,
+                      43,
+                      43
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

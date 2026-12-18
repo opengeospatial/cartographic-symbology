@@ -40,8 +40,8 @@ Huts[dataLayer.type = 'vector' and dataLayer.featuresGeometryDimension = 0]
                   font: {
                      face: 'Arial';
                      size: 12 pt;
-                     bold: true;
-                     italic: false;
+                     weight: bold;
+                     style: normal;
                      opacity: 1.0;
                      color: #2b2b2b;
                   }

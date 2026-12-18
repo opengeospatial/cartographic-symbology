@@ -1313,6 +1313,17 @@ The following default values are defined by this encoding.
 | alignment      | `left` `top`
 |===
 
+.Font class default values
+[width="90%",options="header"]
+|===
+| Name           | Default value
+| size           | 12 pt
+| weight         | `normal`
+| style          | `normal`
+| color          | black
+| opacity        | 1
+|===
+
 .HillShading class default values
 [width="90%",options="header"]
 |===

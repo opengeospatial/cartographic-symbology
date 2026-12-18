@@ -234,8 +234,8 @@ include::../examples/requirements/vector-text.adoc[]
 ====
 [%metadata]
 identifier:: /req/vector/fonts
-part:: An Encoding SHALL support defining Fonts with a `face` property indicating the face name (also known as the font _family_), a uom-qualified `size` (in pixels when no unit is given, as for any uom-qualified property), a `bold` flag indicating to use a bold weight if true, and an `italic` flag indicating to use an italic style if true.
-part:: A Renderer SHALL support drawing text using the fonts specified.
+part:: An Encoding SHALL support defining Fonts with a `face` property indicating the typeface name (also known as the font _family_), a uom-qualified `size` (in pixels when no unit is given, as for any uom-qualified property), a `weight` that is `normal` (the same as 400), `bold` (the same as 700) or a number from 1 (the thinnest) to 1000 (the heaviest), and a `style` that is `normal`, `italic` or `oblique`, a `color` and an `opacity` (a number between 0, fully transparent, and 1, fully opaque).
+part:: A Renderer SHALL support drawing text using the fonts specified, filling the glyphs with the `color` of the font at its `opacity`.
 ====
 
 // Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
@@ -243,6 +243,43 @@ part:: A Renderer SHALL support drawing text using the fonts specified.
 ====
 include::../examples/requirements/vector-fonts.adoc[]
 ====
+
+// Vignette placed by cartosym-draft-check (tools/place_vignettes.py)
+.Example style for `/req/vector/fonts`, in CartoSym-CSS
+====
+include::../examples/requirements/vector-fonts-weight.adoc[]
+====
+
+[[per-vector-font-matching]]
+[permission]
+====
+[%metadata]
+identifier:: /per/vector/font-matching
+part:: Where the font `face` has no face of the requested `weight`, a Renderer MAY draw the text with the closest weight it has: for a `weight` above 500, the closest heavier weight, or else the closest lighter one; for a `weight` below 400, the closest lighter weight, or else the closest heavier one; for a `weight` from 400 to 500, the closest heavier weight up to 500, or else the closest lighter one, or else the closest heavier one.
+part:: Where the font `face` has no italic face, a Renderer MAY draw an `italic` `style` with its oblique face, and where it has no oblique face, an `oblique` `style` with its italic face.
+====
+
+[NOTE]
+====
+This is how the font matching of https://www.w3.org/TR/css-fonts-4/#font-matching-algorithm[CSS Fonts Module Level 4] selects a face for `font-weight` and `font-style`. With it, a Renderer whose font has only a normal and a bold face draws a `weight` above 500 in bold and any other `weight` in the normal face, which is also how a `weight` maps to the two values of SLD/SE. Fonts name their weights in different ways. These are the common names that CSS Fonts Level 4 gives up to 900, with regular, the name that many fonts use for 400, and extra black, a weight of 950 that some platforms define:
+
+[width="60%",options="header"]
+|===
+| `weight` | Common name
+| 100      | thin
+| 200      | extra light (ultra light)
+| 300      | light
+| 400      | normal (regular)
+| 500      | medium
+| 600      | semi bold (demi bold)
+| 700      | bold
+| 800      | extra bold (ultra bold)
+| 900      | black (heavy)
+| 950      | extra black (ultra black)
+|===
+====
+
+NOTE: The `face` corresponds to the `font-family` of CSS Fonts (<<W3C_CSS_Fonts>>): a family that includes the faces of its different weights and styles. Unlike `font-family`, which is a list of families in order of preference, `face` names one family. It names the family alone, without a weight or style: `font: { face: 'Arial'; weight: bold; style: italic }`, not `font: { face: 'Arial Bold Italic' }`. Where a format names a font by family, weight and style together, as MapLibre's `text-font` does (e.g. `Open Sans Bold`), a converter builds that name from the three properties.
 // end::fonts[]
 
 // tag::font-inheritance[]
@@ -258,7 +295,7 @@ part:: A Renderer SHALL support font inheritance, property by property, in the S
 part:: A Renderer SHALL support lengths in `em`, one em being the `size` of the font in effect where the length is used: for a Font `size`, the font that this Font inherits from; for another length in a Text or a MultiGraphic, its own font; in another Graphic, the font of the MultiGraphic it is in; elsewhere, such as for a Stroke `width`, the font of the Symbolizer.
 ====
 
-NOTE: Each level can set some properties of the font and leave the others to the next one: a Symbolizer can set the `face` of all the Text Graphics of its `marker` and `label`, and a MultiGraphic only change their `size`. This holds however the font is written: on a Text, `font: { size: 8 pt }` and `font.size: 8 pt` both inherit `face`, `bold` and `italic` from the next level. The two forms differ only in the cascade, as for any object property: `font: { size: 8 pt }` replaces a `font` that an earlier rule set on the same Text, while `font.size: 8 pt` changes only its `size`.
+NOTE: Each level can set some properties of the font and leave the others to the next one: a Symbolizer can set the `face` of all the Text Graphics of its `marker` and `label`, and a MultiGraphic only change their `size`. This holds however the font is written: on a Text, `font: { size: 8 pt }` and `font.size: 8 pt` both inherit `face`, `weight` and `style` from the next level. The two forms differ only in the cascade, as for any object property: `font: { size: 8 pt }` replaces a `font` that an earlier rule set on the same Text, while `font.size: 8 pt` changes only its `size`.
 // end::font-inheritance[]
 
 // tag::feature-passes[]

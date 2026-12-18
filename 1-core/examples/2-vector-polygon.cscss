@@ -47,8 +47,8 @@ Landcover[dataLayer.type = vector and dataLayer.featuresGeometryDimension = 2]
                font: {
                   face: 'Arial';
                   size: 14 pt;
-                  bold: false;
-                  italic: true;
+                  weight: normal;
+                  style: italic;
                   opacity: 1.0;
                   color: #1f4e79;
                };

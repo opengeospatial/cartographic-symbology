@@ -333,7 +333,7 @@ ne_10m_geography_regions_polys
    label: { elements: [
       Text {
          text: name = 'KJØLEN MOUNTAINS' ? 'SCANDINAVIAN MOUNTAINS' : name,
-         font: { face: 'Times New Roman'; size: 12; italic: true; color: papayaWhip; outline: { size: 3, color: black, opacity: 0.35 } },
+         font: { face: 'Times New Roman'; size: 12; style: italic; color: papayaWhip; outline: { size: 3, color: black, opacity: 0.35 } },
          alignment: { center, middle }
       }
    ] };

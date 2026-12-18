@@ -101,7 +101,7 @@
                   "font": {
                     "face": "Arial",
                     "size": 8,
-                    "bold": true,
+                    "weight": "bold",
                     "color": [
                       184,
                       50,
