@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Conditional Expressions
-
+// tag::class[]
 [[rc-table-conditional]]
 
 [requirements_class]
@@ -11,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/conditional
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 [[req-conditional-condition]]
 ===== Conditional `condition` property

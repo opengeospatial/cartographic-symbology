@@ -1,5 +1,6 @@
 [[rc-json]]
 == Requirements Class "JSON Cartographic Symbology"
+include::../requirements/rc-json.adoc[tag=class]
 
 === Overview
 
@@ -124,4 +125,4 @@ The schema accepts any System Identifier of identifier form in a `sysId`, and ch
 include::../schemas/CartoSym-JSON.schema.json[]
 ----
 
-include::../requirements/rc-json.adoc[]
+include::../requirements/rc-json.adoc[tags=**;!class,leveloffset=-1]

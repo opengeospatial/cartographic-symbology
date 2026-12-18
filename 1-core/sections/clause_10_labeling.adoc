@@ -2,6 +2,8 @@
 
 [[rc-labels]]
 === Requirements Class "Basic Labeling"
+include::../requirements/rc-labels.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-labeling]
@@ -54,12 +56,12 @@ LabelClass properties are documented in the following table.
 |===
 ////
 
-==== Requirements
-
-include::../requirements/rc-labels.adoc[]
+include::../requirements/rc-labels.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-font-outlines]]
 === Requirements Class "Font Outlines"
+include::../requirements/rc-font-outlines.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-fontoutlines]
@@ -96,6 +98,4 @@ This requirements class adds support for Text font outlines to improve readabili
 | color     | Color of the outline     | Color                 | 0..1
 |===
 
-==== Requirements
-
-include::../requirements/rc-font-outlines.adoc[]
+include::../requirements/rc-font-outlines.adoc[tags=**;!class,leveloffset=-1]

@@ -1,10 +1,12 @@
 [[rc-functions]]
 === Requirements Class "Function Expressions"
+include::../requirements/rc-functions.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds support for function call expressions.
 
-===== Function call expressions
+==== Function call expressions
 
 [#img-uml-class-functions]
 .Functions UML Class Diagram
@@ -42,7 +44,9 @@ Function : returnType: type
 | returnType   | type                 | Return type                | 1
 |===
 
-===== Standard functions
+include::../requirements/rc-functions.adoc[tag=call-expressions]
+
+==== Standard functions
 
 A standard function is a Function with a pre-determined set of parameters, return value and behavior that may be registered with a URI.
 Requirements class in this section defines standard functions.
@@ -54,12 +58,12 @@ Requirements class in this section defines standard functions.
 | uri   | Function   | A URI allows to identify standard functions, even if identical function names are used in different encoding, extension or implementations for different behaviors.
 |===
 
-==== Requirements
-
-include::../requirements/rc-functions.adoc[]
+include::../requirements/rc-functions.adoc[tag=standard-functions]
 
 [[rc-math]]
 === Requirements Class "Math Functions"
+include::../requirements/rc-math.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-math-functions]
@@ -94,11 +98,12 @@ MathFunctions : tanh(x : number) number
 @enduml
 ....
 
-==== Requirements
-include::../requirements/rc-math.adoc[]
+include::../requirements/rc-math.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-array-relations]]
 === Requirements Class "Array Relation Functions"
+include::../requirements/rc-array-relations.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-array-relation-functions]
@@ -126,12 +131,12 @@ ArrayRelationFunctions --> ArrayExpression
 | a_overlaps      | (array a, array b) | boolean      | True if `a` and `b` have at least one element in common
 |===
 
-==== Requirements
-
-include::../requirements/rc-array-relations.adoc[]
+include::../requirements/rc-array-relations.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-text-manipulation]]
 === Requirements Class "Text Manipulation Functions"
+include::../requirements/rc-text-manipulation.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-text-manipulation-functions]
@@ -166,6 +171,4 @@ TextManipulationFunctions : format(string f, ...) string
 
 The `casei` and `accenti` functions are those of the same name in CQL2 (<<OGC20-065>>), which uses them for case-insensitive and accent-insensitive comparisons.
 
-==== Requirements
-
-include::../requirements/rc-text-manipulation.adoc[]
+include::../requirements/rc-text-manipulation.adoc[tags=**;!class,leveloffset=-1]

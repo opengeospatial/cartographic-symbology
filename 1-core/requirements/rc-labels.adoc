@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-==== Basic Labeling
-
+// tag::class[]
 [[rc-table-labels]]
 
 [requirements_class]
@@ -11,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/labels
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 [[req-labels-label]]
 ===== Symbolizer `label` property

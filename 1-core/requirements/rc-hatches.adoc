@@ -1,4 +1,4 @@
-
+// tag::class[]
 [[rc-table-hatches]]
 
 [requirements_class]
@@ -9,6 +9,7 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/hatches
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Style encodings and Renderers
 ====
+// end::class[]
 
 [[req-hatches-hatch]]
 ===== Fill `hatch` property

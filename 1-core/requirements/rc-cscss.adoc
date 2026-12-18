@@ -1,6 +1,4 @@
-// NOTE: Including an extra heading level for conformance class alone in their section
-=== Requirements
-
+// tag::class[]
 [[rc-table-cscss]]
 
 [requirements_class]
@@ -11,10 +9,10 @@ identifier:: http://www.opengis.net/spec/cartosym-1/2.0/req/cscss
 inherit:: http://www.opengis.net/spec/cartosym-1/2.0/req/core
 subject:: Consumers and Producers of styles encoded as CartoSym-CSS
 ====
+// end::class[]
 
+// tag::grammar[]
 [[req-cscss-grammar]]
-==== Grammar
-
 [requirement]
 ====
 [%metadata]
@@ -22,10 +20,10 @@ identifier:: /req/cscss/grammar
 part:: A Producer SHALL generate CartoSym-CSS conforming to the BNF grammar definition of this requirements class.
 part:: A Consumer SHALL support parsing styles encoded as CartoSym-CSS.
 ====
+// end::grammar[]
 
+// tag::rules[]
 [[req-cscss-rules]]
-==== Styling rules
-
 [requirement]
 ====
 [%metadata]
@@ -34,10 +32,10 @@ part:: A Consumer SHALL support parsing a style as a sequence of styling rules, 
 part:: A Consumer SHALL support parsing the assignment of a value to a member of an object property (using `.`) or to an element of an array property (using `[` `]`), overriding only that portion of the property.
 part:: A Renderer SHALL support symbolizer properties set further down in rules overriding those set by rules at the same level appearing earlier, and properties set in nested rules overriding those set in the parent rule.
 ====
+// end::rules[]
 
+// tag::selectors[]
 [[req-cscss-selectors]]
-==== Selectors
-
 [requirement]
 ====
 [%metadata]
@@ -47,10 +45,10 @@ part:: A Renderer SHALL support combining multiple expression selectors of a rul
 ====
 
 NOTE: Only the short-hand data layer names are combined with a logical OR. In `[dataLayer.id = 'Roads'][dataLayer.id = 'Railways']`, the two selectors are expressions, combined with a logical AND, so the rule never matches.
+// end::selectors[]
 
+// tag::expressions[]
 [[req-cscss-expressions]]
-==== Expressions
-
 [requirement]
 ====
 [%metadata]
@@ -59,10 +57,10 @@ part:: A Producer SHALL encode expressions using CQL2-Text, extended with instan
 part:: A Producer supporting the <<rc-text-relation,Text Relation Operators and Functions>> requirements class SHALL encode calls to the `contains`, `startsWith` and `endsWith` functions using the function call syntax (e.g., `contains(name, 'Oslo')`).
 part:: A Renderer SHALL support evaluating CQL2-Text expressions (including WKT geometry) used directly as a selector or symbolizer parameter value.
 ====
+// end::expressions[]
 
+// tag::include[]
 [[req-cscss-include]]
-==== Including style sheets
-
 [requirement]
 ====
 [%metadata]
@@ -74,10 +72,10 @@ part:: A Renderer SHALL support including style sheets encoded as CartoSym-CSS.
 ====
 
 NOTE: A style that includes a style sheet in another encoding is not guaranteed to work with all implementations.
+// end::include[]
 
+// tag::comments[]
 [[req-cscss-comments]]
-==== Comments
-
 [requirement]
 ====
 [%metadata]
@@ -85,10 +83,10 @@ identifier:: /req/cscss/comments
 part:: A Consumer SHALL support parsing C-style multi-line comments (between `/\*` and `*/`) and C++-style single-line comments (starting with `//`).
 part:: A Renderer SHALL support ignoring comments when interpreting a style sheet.
 ====
+// end::comments[]
 
+// tag::variables[]
 [[req-cscss-variables]]
-==== Variables
-
 [requirement]
 ====
 [%metadata]
@@ -97,10 +95,10 @@ part:: A Producer supporting the <<rc-variables,Variables>> requirements class S
 ====
 
 NOTE: Since included style sheets are merged section by section (<<req-cscss-include,/req/cscss/include>>), the variables of a style sheet come after those of the style sheets it includes, and the definition set last gives the variable its value everywhere (<<req-variables-definition,/req/variables/definition>>). A style sheet can thus include a base style sheet and redefine some of its variables.
+// end::variables[]
 
+// tag::variable-controls[]
 [[req-cscss-variable-controls]]
-==== Variable controls
-
 [requirement]
 ====
 [%metadata]
@@ -108,3 +106,4 @@ identifier:: /req/cscss/variable-controls
 part:: A Producer encoding a VariableControl (<<req-variables-controls,/req/variables/controls>>) SHALL define it at the top level of the style sheet, after its metadata lines and before its styling rules, as the variable followed by the properties of the VariableControl class within curly brackets and a semicolon: `@<identifier> { <property>: <value>; ... };`.
 part:: A Producer SHALL encode each option of a VariableControl as an instance with a `value` property and an optional `title` property.
 ====
+// end::variable-controls[]

@@ -2,27 +2,29 @@
 
 [[rc-parameter-values]]
 === Requirements Class "Symbolizer Parameter Value Expressions"
+include::../requirements/rc-parameter-values.adoc[tag=class]
+
 ==== Overview
 
 This requirements class adds support for using **ParameterValues** i.e., arbitrary **Expressions** (not only literals), for all **Symbolizer** properties.
 
-==== Requirements
-
-include::../requirements/rc-parameter-values.adoc[]
+include::../requirements/rc-parameter-values.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-right-hand]]
 === Requirements Class "Any right-hand operands"
+include::../requirements/rc-righthand.adoc[tag=class]
+
 ==== Overview
 
 This requirements class removes the restriction that right-hand side operands of RelationExpressions are limited to LiteralExpressions.
 For expressions encoded using CQL2, it is analogous to the _CQL2 Property-Property comparison_ requirements class.
 
-==== Requirements
-
-include::../requirements/rc-righthand.adoc[]
+include::../requirements/rc-righthand.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-conditional]]
 === Requirements Class "Conditional Expressions"
+include::../requirements/rc-conditional.adoc[tag=class]
+
 ==== Overview
 
 ==== Conditional expressions
@@ -52,12 +54,12 @@ ConditionalExpression *-- Expression
 
 In CartoSym-CSS, a ConditionalExpression is written `condition ? thenExp : elseExp`. In CartoSym-JSON, it is an object with `op` set to `?:` and `args` an array of its `condition`, `thenExp` and `elseExp`, in that order.
 
-==== Requirements
-
-include::../requirements/rc-conditional.adoc[]
+include::../requirements/rc-conditional.adoc[tags=**;!class,leveloffset=-1]
 
 [[rc-variables]]
 === Requirements Class "Variables"
+include::../requirements/rc-variables.adoc[tag=class]
+
 ==== Overview
 
 [#img-uml-class-variable-expression]
@@ -75,7 +77,11 @@ This requirements class adds support for defining variables that can be used
 to facilitate re-use of definitions in encodings, as well as to provide configurable
 elements that can be associated with application control such as a slider or drop-down control.
 
-===== Variable expressions
+==== Variable definitions
+
+include::../requirements/rc-variables.adoc[tag=definitions]
+
+==== Variable expressions
 .VariableExpression class
 [width="90%",options="header"]
 |===
@@ -85,7 +91,9 @@ elements that can be associated with application control such as a slider or dro
 
 // __NOTE:__ Consider adding a member and array element access expression
 
-===== Variable controls
+include::../requirements/rc-variables.adoc[tag=expression]
+
+==== Variable controls
 
 [#img-uml-class-variable-control]
 .Variable Controls UML Class Diagram
@@ -134,6 +142,4 @@ A VariableControl is associated with a variable by the name of the variable. It 
 | title       | Name of the value for display                  | string        | 0..1
 |===
 
-==== Requirements
-
-include::../requirements/rc-variables.adoc[]
+include::../requirements/rc-variables.adoc[tag=controls]
