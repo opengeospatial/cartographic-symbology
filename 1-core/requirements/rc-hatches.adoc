@@ -44,7 +44,6 @@ include::../examples/requirements/hatches-hatch.adoc[]
 | distance  | Distance between the centers of two consecutive hatch lines, measured across the lines     | UnitValue             | 0..1
 |===
 
-// TODO(review): the table said the hatch `angle` turns clockwise, but the figure of the default hatch (45 degrees) shows lines rising to the right, that is counter-clockwise, as for the gradient `angle`. The table now follows the figure (see #146).
 
 .Input shape to be hatched
 image::figures/hatches_empty.png[]
