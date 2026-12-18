@@ -137,7 +137,12 @@
             "type": "array",
             "minItems": 32,
             "maxItems": 32,
-            "items": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
+            "items": {
+              "anyOf": [
+                { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+                { "$ref": "#/$defs/hexNumber", "properties": { "hex": { "pattern": "^#0*[0-9a-fA-F]{1,8}$" } } }
+              ]
+            }
           },
           { "type": "string", "enum": [ "faint", "light", "medium", "dense", "heavy", "veryHeavy" ] }
         ]
@@ -862,7 +867,9 @@
             "maxItems": 3
          },
          { "$ref": "#/$defs/webColorName" },
-         { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+         { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+         { "type": "integer", "minimum": 0, "maximum": 16777215 },
+         { "$ref": "#/$defs/hexNumber", "properties": { "hex": { "pattern": "^#0*[0-9a-fA-F]{1,6}$" } } }
        ]
     },
     "color0to1":
@@ -1364,6 +1371,7 @@
     "numericPrimary": {
       "oneOf": [
         { "type": "number" },
+        { "$ref": "#/$defs/hexNumber" },
         { "$ref": "#/$defs/propertyRef" },
         { "$ref": "#/$defs/systemIdentifier" },
         { "$ref": "#/$defs/variableRef" }
@@ -1519,8 +1527,13 @@
       "items": { "$ref": "#/$defs/numericExpression" }
     },
     "hexNumber": {
-       "type": "string",
-       "pattern": "^([a-fA-F0-9])+$"
+      "$comment": "A number written in hexadecimal, accepted wherever a number is.",
+      "type": "object",
+      "required": [ "hex" ],
+      "properties": {
+        "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]+$" }
+      },
+      "additionalProperties": false
     },
     "propertyRef": {
       "type": "object",
