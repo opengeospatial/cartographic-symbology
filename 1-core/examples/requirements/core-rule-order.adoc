@@ -1,0 +1,13 @@
+// The figure is made by cartosym-draft-check (reports/rule-order-357/make_steps.py).
+[[fig-example-core-rule-order]]
+.The steps of the Rendering Order, for roads and a railway with a bridge in two data layers
+image::figures/examples/requirements/core-rule-order.jpg[]
+
+Illustrates `/req/core/rule-order`, `/req/vector/feature-passes`.
+
+Rendered by the draft renderer of cartosym-draft-check. Each panel adds one step to the one before, and the last is the finished map. The roads and the railway are made up for this example. The main road is given to the renderer before the minor roads, so only the order of the rules draws it over them.
+
+[source,cscss]
+----
+include::core-rule-order.cscss[]
+----

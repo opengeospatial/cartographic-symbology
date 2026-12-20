@@ -351,7 +351,7 @@ NOTE: The Symbolizer `opacity` does not apply to labels.
 ====
 [%metadata]
 identifier:: /rec/core/opacity-together
-part:: A Renderer SHOULD apply the Symbolizer `opacity` to the fill, the stroke and the graphics of markers together, so that they do not show through each other where they overlap, either for each feature or for all features of a data layer with the same `zOrder` drawn at once.
+part:: A Renderer SHOULD apply the Symbolizer `opacity` to the fill, the stroke and the graphics of markers together, so that they do not show through each other where they overlap, either for each feature or for all features of a data layer with the same `zOrder` drawn at once, in each visualization pass.
 ====
 
 NOTE: Applying the opacity per feature lets overlapping features of the same data layer show through each other, but can be costly for many features; applying it to all features of a data layer and `zOrder` at once can be done in a single drawing operation, but those features then no longer show through each other. Which of these to recommend is still under consideration. A style can select on `viz.pass` (as in the Visualization passes use case of <<annex-mapgallery>>) to control what is drawn in which pass.
@@ -1362,20 +1362,27 @@ NOTE: For this reason, the same property might be assigned different Parameter V
 [[rendering-order]]
 === Rendering Order
 
-Three constructs change the order in which features and coverage cells are drawn: the `zOrder` Symbolizer property (<<req-core-z-order>>), the visualization pass (the `pass` property of the `viz` System Identifier) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
+Four things decide the order in which features and coverage cells are drawn: the visualization pass (the `pass` property of the `viz` System Identifier), the `zOrder` Symbolizer property (<<req-core-z-order>>), the order of the StylingRules (<<req-core-rule-order>>) and, with <<rc-vector, Basic Vector Styling>>, the feature pass (the `pass` property of the `feature` System Identifier).
 
 Together, they give the following order, where the elements of a feature (fill, casing, main stroke, center line and marker) are those of <<rc-vector, Basic Vector Features Styling>> and <<rc-casing, Casing and Centerline>>:
 
 * For each visualization pass, in increasing order (<<req-core-passes>>):
-** For each `zOrder`, in increasing order (<<req-core-z-order>>), taken from feature pass 0 (<<req-vector-feature-passes>>):
-*** For each data layer, its features and coverage cells with that `zOrder`:
-**** If a rule that tests `feature.pass` selects one of those features, feature by feature (<<req-vector-feature-passes>>):
-***** For each feature, each of its feature passes in increasing order: its fill, casing, main stroke, center line and marker.
-**** Otherwise, element by element:
-***** The fills of all those features, then their casings, main strokes, center lines and markers (<<req-vector-stroke>>, <<req-vector-marker>>, <<req-casing-casing>>, <<req-casing-center>>).
+** For each `zOrder`, in increasing order (<<req-core-z-order>>), taken from feature pass 0 (<<req-vector-feature-passes>>), the coverage cells and features of all data layers together:
+*** The coverage cells.
+*** Then the features that no rule testing `feature.pass` selects, element by element: the fills of all those features, then all their casings, all their main strokes, all their center lines and all their markers (<<req-vector-stroke>>, <<req-vector-marker>>, <<req-casing-casing>>, <<req-casing-center>>).
+*** Then the features that a rule testing `feature.pass` selects, feature by feature (<<req-vector-feature-passes>>): for each feature, each of its feature passes in increasing order, with its fill, casing, main stroke, center line and marker in each.
 * Labels, on top of all features and coverage cells (<<rc-labels>>).
 
-NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all data layers are drawn in a pass before the next pass begins. Data layers whose features are drawn feature by feature and data layers drawn element by element can share a `zOrder`, each being drawn in its own way.
+Within each of these steps, the order of the rules decides what is drawn on top: among the coverage cells, among the fills, among the casings and so on, and among the features drawn feature by feature (<<req-core-rule-order>>).
+
+NOTE: A `zOrder` can depend on feature properties, and the visualization pass works like a `zOrder` of a higher order: all data layers are drawn in a pass before the next pass begins.
+
+<<fig-example-core-rule-order>> shows these steps for two data layers with the same `zOrder`. The casings of the roads and of the railway are drawn first, so that none of them is drawn over a main stroke where the lines meet. The main strokes follow in the order of the rules: those of the minor roads, then that of the main road, as the rule that selects it comes later, then the railway's, as its rule comes after those of the roads. The railway bridge is selected by a rule that tests `feature.pass`, so it is drawn last and whole, its wide white line in feature pass -1 before its own casing and main stroke in feature pass 0.
+
+.Example style for the steps of the Rendering Order, in CartoSym-CSS
+====
+include::../examples/requirements/core-rule-order.adoc[]
+====
 
 .Cartographic Symbology Visual Ordering Constructs
 [width="90%",options="header"]
@@ -1388,6 +1395,46 @@ NOTE: A `zOrder` can depend on feature properties, and the visualization pass wo
 | pass (Feature) | Feature property, used in selectors (`feature.pass`) | integer      | Render feature geometry / coverage cell more than once potentially with
                                                                       different symbolization before rendering next data point.
 |===
+
+[[rule-order]]
+==== Order of the rules
+
+Where features with the same `zOrder` overlap in a visualization pass, the style decides which one is on top by the order of its rules: the feature that a later rule selects is drawn over the others.
+
+[[req-core-rule-order]]
+[requirement]
+====
+[%metadata]
+identifier:: /req/core/rule-order
+part:: A Renderer SHALL support drawing, within a visualization pass, the coverage cells with a `zOrder` beneath the features with the same `zOrder`.
+part:: A Renderer SHALL support ordering the features with the same `zOrder` in a visualization pass, whichever data layers they belong to, by the StylingRules that set a Symbolizer property other than `label`: of two features, the last of these rules that selects only one of them in that pass decides, and the feature that it selects is drawn on top of the other.
+part:: A Renderer SHALL support ordering the coverage cells with the same `zOrder` in a visualization pass in the same way.
+part:: A Renderer SHALL support taking the StylingRules, for this order, in the order in which they are written, with the rules of included style sheets first (<<req-json-include>>, <<req-cscss-include>>) and each nested rule after its parent rule.
+part:: A Renderer SHALL support applying this order within each step of <<rendering-order>>, completing a step for all features before the next step.
+====
+
+[[rec-core-same-rules-order]]
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/core/same-rules-order
+part:: A Renderer SHOULD draw the features or coverage cells with the same `zOrder` in a visualization pass that the same StylingRules select in the order in which they are given to the Renderer, one data layer after the other, so that the first is drawn at the bottom.
+====
+
+NOTE: Only which rules select a feature counts, not the values that they set: a rule counts even if it sets a property to the value it already had, and a value computed from a feature property, such as a `color`, does not move a feature. A rule that selects all the features, such as one that tests only the scale, does not change their order. A feature that none of these rules selects is drawn beneath the others.
+
+NOTE: A Renderer can find this order by sorting the features by which rules select them, the last rule counting most. With three rules that set a Symbolizer property other than `label`, the features are sorted by whether rule 3 selects them, then by whether rule 2 does, then by whether rule 1 does, each time with those not selected first. Features that the same rules select get the same place. As the place of a feature does not depend on the other features, it is the same in every tile, and a Renderer can list the possible combinations of rules from the style alone.
+
+.CartoSym-CSS example: a fill in a later rule does not cover the strokes of an earlier one
+[source]
+----
+Roads { marker: null; stroke: { color: white; width: 8 px; casing: { color: black; width: 2 px; }; }; }
+
+// Drawn beneath the roads, as all fills are drawn before all casings and main strokes
+Zones { marker: null; fill: { color: lightGray; }; }
+----
+
+NOTE: For the zones of this example to cover the roads, the style gives them a higher `zOrder`, or draws them in a later visualization pass.
 
 [[visualization-passes]]
 ==== Visualization passes

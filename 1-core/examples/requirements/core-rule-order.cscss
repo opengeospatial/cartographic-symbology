@@ -1,0 +1,14 @@
+// /req/core/rule-order: all casings, then the main strokes in the order of the rules, then the railway bridge
+Roads
+{
+   marker: null;
+   stroke: { color: #fde7a0; width: 12 px; casing: { color: #8a6d3b; width: 2 px } };
+   [class = 'main'] { stroke.color: #f08a5d; }
+}
+Railways
+{
+   marker: null;
+   stroke: { color: #ffffff; width: 4 px; dashPattern: [ 8 px, 8 px ]; cap: butt; casing: { color: #3d4450; width: 2 px } };
+   // Selects the bridge only, which is therefore drawn whole, after everything else
+   [feature.pass = -1][bridge = true] { stroke: { color: #ffffff; width: 14 px; cap: butt; casing: { color: #3d4450; width: 2 px } }; }
+}
