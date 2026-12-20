@@ -1,0 +1,156 @@
+{
+  "stylingRules": [
+    {
+      "$comment": "/req/core/rule-order: all casings, then the main strokes in the order of the rules, then the railway bridge",
+      "selector": {
+        "op": "=",
+        "args": [
+          {
+            "sysId": "dataLayer.id"
+          },
+          "Roads"
+        ]
+      },
+      "symbolizer": {
+        "stroke": {
+          "color": [
+            253,
+            231,
+            160
+          ],
+          "width": {
+            "px": 12.0
+          },
+          "casing": {
+            "color": [
+              138,
+              109,
+              59
+            ],
+            "width": {
+              "px": 2.0
+            }
+          }
+        },
+        "marker": null
+      },
+      "nestedRules": [
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "class"
+              },
+              "main"
+            ]
+          },
+          "symbolizer": {
+            "stroke": {
+              "alter": true,
+              "color": [
+                240,
+                138,
+                93
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "selector": {
+        "op": "=",
+        "args": [
+          {
+            "sysId": "dataLayer.id"
+          },
+          "Railways"
+        ]
+      },
+      "symbolizer": {
+        "stroke": {
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "width": {
+            "px": 4.0
+          },
+          "casing": {
+            "color": [
+              61,
+              68,
+              80
+            ],
+            "width": {
+              "px": 2.0
+            }
+          },
+          "dashPattern": [
+            {
+              "px": 8.0
+            },
+            {
+              "px": 8.0
+            }
+          ],
+          "cap": "butt"
+        },
+        "marker": null
+      },
+      "nestedRules": [
+        {
+          "$comment": "Selects the bridge only, which is therefore drawn whole, after everything else",
+          "selector": {
+            "op": "and",
+            "args": [
+              {
+                "op": "=",
+                "args": [
+                  {
+                    "sysId": "feature.pass"
+                  },
+                  -1
+                ]
+              },
+              {
+                "op": "=",
+                "args": [
+                  {
+                    "property": "bridge"
+                  },
+                  true
+                ]
+              }
+            ]
+          },
+          "symbolizer": {
+            "stroke": {
+              "color": [
+                255,
+                255,
+                255
+              ],
+              "width": {
+                "px": 14.0
+              },
+              "casing": {
+                "color": [
+                  61,
+                  68,
+                  80
+                ],
+                "width": {
+                  "px": 2.0
+                }
+              },
+              "cap": "butt"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

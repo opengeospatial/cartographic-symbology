@@ -17,25 +17,23 @@
       },
       "symbolizer": {
         "visibility": false,
-        "opacity": {
-          "op": "?:",
-          "args": [
-            {
-              "op": "=",
-              "args": [
-                {
-                  "property": "tunnel"
-                },
-                true
-              ]
-            },
-            0.4,
-            1
-          ]
-        },
         "marker": null
       },
       "nestedRules": [
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "tunnel"
+              },
+              true
+            ]
+          },
+          "symbolizer": {
+            "opacity": 0.4
+          }
+        },
         {
           "$comment": "Within a pass, larger roads are drawn over smaller ones (zOrder)",
           "selector": {

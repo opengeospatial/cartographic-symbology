@@ -8,7 +8,7 @@ Transport
 {
    visibility: false;
    marker: null;
-   opacity: tunnel = true ? 0.4 : 1;
+   [tunnel = true] { opacity: 0.4; }
 
    // Within a pass, larger roads are drawn over smaller ones (zOrder)
    [viz.pass = 4 * z_order + 0]
