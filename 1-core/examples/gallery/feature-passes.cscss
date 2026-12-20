@@ -8,8 +8,8 @@ Transport
 {
    visibility: false;
    marker: null;
-   opacity: tunnel = true ? 0.4 : 1;
    zOrder: 2 * z_order + 1;
+   [tunnel = true] { opacity: 0.4; }
 
    [class in ('municipal','private')]  { visibility: true; stroke: { color: #ffffff; width: 3 px;   casing: { color: #b3a998; width: 0.75 px; cap: butt } }; }
    [class = 'county']                  { visibility: true; stroke: { color: #fde7a0; width: 4.5 px; casing: { color: #c49a3c; width: 0.75 px; cap: butt } }; }

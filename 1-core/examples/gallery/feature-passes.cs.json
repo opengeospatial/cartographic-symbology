@@ -17,22 +17,6 @@
       },
       "symbolizer": {
         "visibility": false,
-        "opacity": {
-          "op": "?:",
-          "args": [
-            {
-              "op": "=",
-              "args": [
-                {
-                  "property": "tunnel"
-                },
-                true
-              ]
-            },
-            0.4,
-            1
-          ]
-        },
         "zOrder": {
           "op": "+",
           "args": [
@@ -51,6 +35,20 @@
         "marker": null
       },
       "nestedRules": [
+        {
+          "selector": {
+            "op": "=",
+            "args": [
+              {
+                "property": "tunnel"
+              },
+              true
+            ]
+          },
+          "symbolizer": {
+            "opacity": 0.4
+          }
+        },
         {
           "selector": {
             "op": "in",
